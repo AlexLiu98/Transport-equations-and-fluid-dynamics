@@ -1,0 +1,4766 @@
+% !TeX program = pdflatex
+% Compile this document with pdfLaTeX until the references stabilize.
+% Keep assets/cover.jpg alongside this project.
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+% University of Bonn, V5B1, summer semester 2025.
+\newcommand{\titlebreak}{\space}
+\newcommand{\coursetitle}{Transport Equations\titlebreak and Fluid Dynamics}
+\newcommand{\notesauthor}{Jiaxin Liu}
+\newcommand{\lecturer}{Dimitri Cobb}
+\newcommand{\university}{University of Bonn}
+\newcommand{\programme}{V5B1 \enspace Advanced Topics in Analysis and PDEs}
+\newcommand{\academicterm}{Summer Semester 2025}
+\newcommand{\academicyear}{2024/2025}
+
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[hmargin=23mm,top=24mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage{fontsize}
+\usepackage{graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[titles]{tocloft}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\supp}{supp}
+\providecommand{\loc}{\mathrm{loc}}
+\setlength{\emergencystretch}{1.7em}
+\pdfimageresolution=72
+
+
+\definecolor{CoverPaper}{HTML}{FCE9E8}
+\definecolor{CoverRose}{HTML}{C5797E}
+\definecolor{ChapterBlue}{HTML}{3E7094}
+\definecolor{CoverInk}{HTML}{362328}
+\definecolor{CoverGray}{HTML}{704B50}
+\definecolor{TheoremBlue}{HTML}{346889}
+\definecolor{PropositionTeal}{HTML}{267D92}
+\definecolor{LemmaViolet}{HTML}{695C89}
+\definecolor{CorollaryOchre}{HTML}{946020}
+\definecolor{DefinitionGreen}{HTML}{3D7461}
+\definecolor{RemarkClay}{HTML}{9C5946}
+\definecolor{ExampleIndigo}{HTML}{54668B}
+\definecolor{ExerciseOlive}{HTML}{68703F}
+\definecolor{ReferenceRed}{HTML}{8A414A}
+\hypersetup{pdftitle={\coursetitle},pdfauthor={\notesauthor},
+  pdfsubject={Lecture notes, \university},pdflang={en},
+  colorlinks=true,linkcolor=ReferenceRed,citecolor=ReferenceRed,urlcolor=ChapterBlue}
+
+\colorlet{SprigInk}{ReferenceRed!54!CoverPaper}
+\colorlet{SprigPale}{CoverRose!24!CoverPaper}
+% Vector ornaments in millimetres. Remove the two calls to \coversprig
+% below to use the plain cover.
+\newcommand{\coverleaf}[4]{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4]
+    \path[draw=SprigInk,fill=SprigPale,line width=.38pt]
+      (0,0) .. controls (2,-2.35) and (6,-2.45) .. (10,-.5)
+            .. controls (6.6,.55) and (3.4,2.4) .. cycle;
+    \draw[line width=.30pt] (0,0) .. controls (3.3,-.56) and (5.6,-.87) .. (9.1,-.54);
+    \draw[line width=.24pt] (2.1,-.31) .. controls (3.1,-.85) .. (4.4,-1.36)
+                       (3.2,-.48) .. controls (4.8,-.25) .. (5.7,.32);
+  \end{scope}}
+\newcommand{\coverblossom}[4]{%
+  \begin{scope}[shift={(#1,#2)},scale=#4,rotate=#3]
+    \foreach \a in {0,72,...,288}{
+      \begin{scope}[rotate=\a]
+        \path[draw=SprigInk,fill=CoverRose!9!CoverPaper,line width=.41pt]
+          (.5,.1) .. controls (.7,-1.6) and (3.3,-3.3) .. (4.6,-2.4)
+          .. controls (6,-1.55) and (5.6,-.38) .. (5.05,.05)
+          .. controls (5.8,1) and (5,2.7) .. (3.55,2.27)
+          .. controls (2,2.1) and (1.1,1.3) .. cycle;
+        \draw[line width=.26pt] (1,0) .. controls (1.8,-.35) .. (3.7,-.22)
+          (1.15,-.34) .. controls (2,-.95) .. (2.95,-1.13)
+          (1.18,.27) .. controls (1.7,.81) .. (2.54,.99);
+      \end{scope}}
+    \fill[CoverRose!75!CoverPaper] (0,0) circle[radius=.78mm];
+    \foreach \a in {0,36,...,324}
+      {\fill[SprigInk] ({1.22*cos(\a)},{1.22*sin(\a)}) circle[radius=.16mm];}
+  \end{scope}}
+\newcommand{\coversprig}{%
+  \begin{scope}[draw=SprigInk,line cap=round,line join=round,line width=.52pt]
+    \draw (0,0) .. controls (-2,18) and (-16,38) .. (-50,45);
+    \draw (-2.7,10.92) .. controls (-9.6,18.3) and (-18.7,16.3) .. (-25,25);
+    \draw (-13,26.63) .. controls (-14,36.1) and (-11.4,41.6) .. (-19.6,50);
+    \draw (-25.97,36.39) .. controls (-32.4,38.3) and (-36,33.6) .. (-44.6,36.1);
+    \draw (-6.85,18.99) .. controls (-4,30.6) and (1.6,31.7) .. (-1.6,43);
+    \draw (-3.24,28.41) .. controls (-3.3,34.2) and (-5.25,36) .. (-8.4,38);
+    \coverleaf{-0.97}{5.45}{141}{0.95}
+    \coverleaf{-1.91}{8.73}{60}{.8}
+    \coverleaf{-4.4}{14.72}{89}{0.7}
+    \coverleaf{-8.21}{15.01}{130}{0.91}
+    \coverleaf{-15.48}{18.02}{156}{1.08}
+    \coverleaf{-9.79}{23.04}{166}{1.04}
+    \coverleaf{-13}{26.63}{-65}{0.81}
+    \coverleaf{-13.31}{34.08}{-123}{0.9}
+    \coverleaf{-13.6}{38.72}{-64}{0.96}
+    \coverleaf{-14.97}{43.54}{-82}{.82}
+    \coverleaf{-22.72}{34.45}{-96}{1.1}
+    \coverleaf{-29.01}{38}{-118}{1.01}
+    \coverleaf{-30.38}{36.8}{104}{0.82}
+    \coverleaf{-33.48}{36.25}{125}{.97}
+    \coverleaf{-3.85}{27.16}{-26}{0.85}
+    \coverleaf{-1.5}{32.24}{-52}{0.82}
+    \coverleaf{-36.36}{41.15}{-130}{1.04}
+    \coverleaf{-38.17}{41.79}{169}{0.67}
+    \coverleaf{-46.02}{44.1}{161}{1.02}
+    \coverleaf{-47.49}{44.45}{-118}{0.88}
+    \coverblossom{-25}{25}{8}{1.04}
+    \coverblossom{-44.6}{36.1}{-12}{.7}
+    \coverblossom{-19.6}{50}{31}{.72}
+    \coverblossom{-8.4}{38}{17}{.51}
+    \foreach \x/\y in {-50/45,-1.6/43,-33/26,-34/51,-6/46}{
+      \fill[SprigInk] (\x,\y) circle[radius=.59mm];}
+  \end{scope}}
+% A4 in mm. Clip the supplied still in TeX, keeping the original JPEG intact.
+\newcommand{\makecoursecover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \newcommand{\coverlabelsize}{\fontsize{10}{12}\selectfont}
+    \noindent\begin{tikzpicture}[remember picture,overlay,
+        every node/.style={inner sep=0pt,outer sep=0pt,anchor=north west}]
+      \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+        \fill[CoverPaper] (0,0) rectangle (210,297);
+        \begin{scope}[shift={(195,33)},xscale=.95,yscale=1.12]
+          \coversprig
+        \end{scope}
+        \begin{scope}[shift={(14,256)},xscale=-.83,yscale=-.89]
+          \coversprig
+        \end{scope}
+        \node[text=CoverInk,font=\coverlabelsize\scshape] at (18,16)
+          {\textls[85]{\university}};
+        \node[anchor=north east,text=CoverGray,font=\coverlabelsize] at (192,16)
+          {Academic Year \academicyear};
+        \draw[CoverRose,line width=.6pt] (18,24) -- (192,24);
+
+        \node[text=CoverInk] at (18,40)
+          {\parbox[t]{174mm}{\raggedright\renewcommand{\titlebreak}{\par}%
+           \fontsize{42}{46}\selectfont\coursetitle\par}};
+        \node[text=ReferenceRed,font=\fontsize{17}{21}\selectfont\itshape]
+          at (18,76) {Lecture Notes};
+
+        \fill[CoverRose!65!CoverPaper] (76,120) rectangle (192,236);
+        \node at (74,118) {\includegraphics[width=116mm,trim=590bp 0bp 530bp 0bp,clip]{assets/cover.jpg}};
+
+        \draw[CoverRose,line width=1.15pt] (18,145) -- (30,145);
+        \node[text=CoverGray,font=\coverlabelsize\scshape] at (18,152)
+          {\textls[85]{Author}};
+        \node[text=CoverInk,font=\fontsize{20}{23}\selectfont] at (18,159)
+          {\notesauthor};
+        \node[text=CoverGray,font=\coverlabelsize\scshape] at (18,185)
+          {\textls[85]{Lecturer}};
+        \node[text=CoverInk,font=\fontsize{13.5}{16}\selectfont] at (18,192)
+          {\lecturer};
+
+        \draw[CoverRose!58!CoverPaper,line width=.45pt] (18,262) -- (192,262);
+        \node[text=CoverGray,font=\coverlabelsize] at (18,267) {\programme};
+        \node[anchor=north east,text=CoverGray,font=\coverlabelsize] at (192,267)
+          {\academicterm};
+      \end{scope}
+    \end{tikzpicture}
+    \par
+  \end{titlepage}%
+}
+
+% Chapter and contents pages share the centred blue heading of the reference.
+\newcommand{\chapterheadingfont}{\centering\normalfont\bfseries
+  \fontsize{25}{30}\selectfont\color{ChapterBlue}}
+\titleformat{\chapter}[block]
+  {\chapterheadingfont}
+  {\chaptername~\thechapter}{.65em}{}
+\titleformat{name=\chapter,numberless}[block]
+  {\chapterheadingfont}
+  {}{0pt}{}
+\titlespacing*{\chapter}{0pt}{2mm}{11mm}
+\titleformat{\section}{\normalfont\bfseries\fontsize{18}{23}\selectfont
+  \color{ChapterBlue}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{20pt plus 3pt minus 2pt}{9pt}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{15.5}{20}\selectfont}
+  {\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{17pt plus 3pt minus 2pt}{8pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\cftchappresnum}{Chapter~}
+\renewcommand{\cftchapaftersnum}{\enspace}
+\renewcommand{\cftsecdotsep}{4.5}
+\pagestyle{plain}
+\raggedbottom
+\numberwithin{equation}{chapter}
+
+% Statement boxes share one sequence per chapter. Use the optional argument
+% for a title. A \label immediately after \begin gives the statement number.
+\newcounter{statement}[chapter]
+\renewcommand{\thestatement}{\thechapter.\arabic{statement}}
+% The box makes its hyperlink target in a separate group. Preserve the
+% printable value for ordinary \label commands inside the statement body.
+\makeatletter
+\newcommand{\statementlabelvalue}{\protected@edef\@currentlabel{\thestatement}}
+\makeatother
+\tcbset{statement box/.style={
+  before title={\hypersetup{citecolor=white,linkcolor=white}},
+  enhanced,breakable,boxrule=.5pt,arc=1.1mm,
+  colback=#1!4!white,colframe=#1!88!white,coltitle=white,
+  fonttitle=\normalfont\bfseries\fontsize{14}{17}\selectfont, fontupper=\normalfont,
+  left=4.4mm,right=4.4mm,top=4.8mm,bottom=3.1mm,
+  before skip=6mm plus 1mm,after skip=3.8mm plus .8mm,
+  before upper={\statementlabelvalue\setlength{\parindent}{0pt}},
+  attach boxed title to top left={xshift=4.4mm,yshift=-2.5mm},
+  boxed title style={sharp corners,colframe=#1,colback=#1,boxrule=0pt,
+    boxsep=0pt,left=2mm,right=2mm,top=.8mm,bottom=.7mm}
+}}
+\newcommand{\declarestatement}[3]{%
+  \newtcolorbox[use counter*=statement]{#1}[1][]{%
+    statement box=#3,
+    title={#2~\thestatement\IfBlankF{##1}{\enspace{\mdseries(##1)}}}}}
+\declarestatement{theorem}{Theorem}{TheoremBlue}
+\declarestatement{proposition}{Proposition}{PropositionTeal}
+\declarestatement{lemma}{Lemma}{LemmaViolet}
+\declarestatement{corollary}{Corollary}{CorollaryOchre}
+\declarestatement{definition}{Definition}{DefinitionGreen}
+\declarestatement{remark}{Remark}{RemarkClay}
+\declarestatement{example}{Example}{ExampleIndigo}
+\declarestatement{exercise}{Exercise}{ExerciseOlive}
+\addto\captionsenglish{\renewcommand{\proofname}{\textnormal{\bfseries\color{RemarkClay}Proof}}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\makecoursecover
+\frontmatter
+\changefontsize[19.5pt]{13.5pt}
+\setlength{\cftbeforechapskip}{1em}
+\setlength{\cftbeforesecskip}{.17em}
+\settowidth{\cftchapnumwidth}{\bfseries Chapter~99\enspace}
+\setlength{\cftsecindent}{1.4em}
+\setlength{\cftsecnumwidth}{2.65em}
+\setlength{\cftsubsecindent}{\dimexpr\cftsecindent+\cftsecnumwidth\relax}
+\setlength{\cftsubsecnumwidth}{3em}
+\setlength{\cftbeforesubsecskip}{.2em}
+\hypersetup{pageanchor=true}
+\begingroup
+  \hypersetup{linkcolor=black}
+  \linespread{1.08}\selectfont
+  \tableofcontents
+\endgroup
+\mainmatter
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\jot}{6pt}
+\clubpenalty=5000
+\widowpenalty=5000
+
+% ===== chapters/a =====
+% Source pp. 1--4
+\chapter{Transport of Particles and Smooth Theory}\label{ch:smooth}
+\section{Particle trajectories and the continuity equation}
+A scalar field \(\rho(t,x)\) is transported by a prescribed velocity
+\(u(t,x)\in\R^d\) if it solves the initial value problem
+\begin{equation}\label{eq:basic}
+  \partial_t\rho+u\cdot\nabla\rho=0,\qquad
+  \rho(0,x)=\rho_0(x),\qquad x\in\R^d.
+\end{equation}
+This is a linear evolution equation. It specifies how the spatial
+profile \(x\mapsto\rho(t,x)\) changes with time.
+Throughout, \(\nabla\), \(\diver\) and \(\Delta\) act on \(x\).
+We first describe the motion of a single particle, then ask how a
+distribution of particles evolves. The distinction between a transported
+quantity and a density will be important.
+
+\begin{definition}[Flow of a velocity field]\label{def:flow}
+For a smooth velocity \(u\) with global trajectories, the flow from time
+zero is the family of maps \(\varphi_t\) determined by
+\[
+  \frac{\dd}{\dd t}\varphi_t(x)=u(t,\varphi_t(x)),\qquad
+  \varphi_0(x)=x.
+\]
+We write \(\varphi_{t,s}(x)\) for the position at time \(t\) of the
+particle at \(x\) at time \(s\). Thus
+\(\varphi_{t,s}=\varphi_t\circ\varphi_s^{-1}\).
+\end{definition}
+
+Assume that \(\sup_{|t|\le T}\|\nabla u(t)\|_\infty<\infty\) for each
+\(T>0\). On every bounded time interval the field has at most linear
+growth in space. The Cauchy--Lipschitz theorem gives a unique global
+trajectory, and smooth dependence on initial conditions gives a
+diffeomorphism \(\varphi_t\) with inverse \(\varphi_{0,t}\).
+
+Let \(X_0\) be an \(\R^d\)-valued random variable of law \(\mu_0\).
+The position \(X_t=\varphi_t(X_0)\) has law \(\mu_t\). For any Borel set
+\(\Omega\),
+\[
+ \mu_t(\Omega)=\mathbb P(X_0\in\varphi_t^{-1}(\Omega))
+    =\int_{\R^d}\mathbf1_\Omega(\varphi_t(x))\,\dd\mu_0(x).
+\]
+By linearity and approximation the same identity holds for bounded
+Borel functions. In the language of measures this is the pushforward
+\begin{equation}\label{eq:push}
+ \mu_t=(\varphi_t)_\#\mu_0,\qquad
+ \int_{\R^d}\phi\,\dd\mu_t
+       =\int_{\R^d}\phi(\varphi_t(x))\,\dd\mu_0(x).
+\end{equation}
+For \(\phi\in\D(\R^d)=C_c^\infty(\R^d)\), differentiate \eqref{eq:push}
+in time. The integrand after differentiation is bounded on each finite
+time interval since \(\nabla\phi\) has compact support. Thus
+\begin{align*}
+ \frac{\dd}{\dd t}\int\phi\,\dd\mu_t
+  &=\int\nabla\phi(\varphi_t(x))\cdot u(t,\varphi_t(x))\,\dd\mu_0(x)\\
+  &=\int u(t,x)\cdot\nabla\phi(x)\,\dd\mu_t(x).
+\end{align*}
+If \(\dd\mu_0=f_0\,\dd x\) for a smooth integrable \(f_0\), the change of
+variables \(x=\varphi_t(y)\) gives the density
+\[
+ f(t,x)=f_0(\varphi_t^{-1}(x))\,|\det D\varphi_t^{-1}(x)|.
+\]
+Integration by parts yields
+\[
+ \int\phi\,\partial_t f\,\dd x
+ =\sum_{k=1}^d\int f u_k\partial_k\phi\,\dd x
+ =-\int\phi\,\diver(fu)\,\dd x.
+\]
+\begin{proposition}[Continuity equation]\label{prop:ce}
+The density of transported particles satisfies
+\[
+ \partial_t f+\diver(fu)=0,\qquad f(0)=f_0.
+\]
+More generally, for a finite initial measure, the pushforward
+\eqref{eq:push} satisfies \(\partial_t\mu_t+\diver(u\mu_t)=0\) in
+the sense of distributions.
+\end{proposition}
+
+% Source pp. 4--6
+\section{Incompressibility and volume preservation}
+The product rule gives \(\diver(fu)=u\cdot\nabla f+f\diver u\).
+Hence the continuity equation reduces to \eqref{eq:basic} when
+\(\diver u=0\). To interpret this condition, consider a region
+\(\Omega\) carried by the fluid.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick]
+ \draw[ReferenceRed,fill=ReferenceRed!7] (0,0) ellipse (1.32 and .58);
+ \draw[ReferenceRed,fill=ReferenceRed!7,rotate around={23:(6,1)}] (6,1) ellipse (.81 and .945);
+ \draw[->,ChapterBlue] (-.25,.25) .. controls (1,1.9) and (3,.1) .. (5.85,1.53);
+ \draw[->,ChapterBlue] (.55,-.24) .. controls (2.1,1.12) and (3.4,-.68) .. (6.28,.6);
+ \node at (0,-.96) {\(\Omega\)};
+ \node at (6,-.38) {\(\varphi_t(\Omega)\)};
+ \node[text=ChapterBlue] at (2.85,1.36) {\(\varphi_t\)};
+\end{tikzpicture}
+\end{center}
+\begin{theorem}[Jacobian of the flow]\label{thm:jac}
+For every \(x\in\R^d\),
+\[
+ J_t(x):=\det D\varphi_t(x)
+   =\exp\left(\int_0^t\diver u(s,\varphi_s(x))\,\dd s\right).
+\]
+In particular the flow preserves Lebesgue measure at all times if
+and only if \(\diver u=0\).
+\end{theorem}
+\begin{proof}
+Use the matrix convention \((D\varphi)_{ij}=\partial_j\varphi_i\)
+and put \(A=D\varphi_t(x)\), \(B=Du(t,\varphi_t(x))\). Differentiating
+the flow equation in \(x\) gives \(\dot A=BA\). Jacobi's formula and
+cyclicity of the trace imply
+\[
+ \dot J_t=\operatorname{tr}\big((\operatorname{cof} A)^{\mathsf T}BA\big)
+ =\operatorname{tr}\big(BA(\operatorname{cof} A)^{\mathsf T}\big)
+ =J_t\operatorname{tr} B.
+\]
+Since \(J_0=1\), integration gives the formula and \(J_t>0\). In
+particular \(|\varphi_t(\Omega)|=\int_\Omega J_t(x)\,\dd x\). If the
+divergence vanishes, \(J_t=1\). Conversely, preservation for every
+bounded measurable \(\Omega\) forces \(J_t=1\) everywhere by continuity.
+The differential equation and surjectivity of \(\varphi_t\) then give
+\(\diver u(t,\cdot)=0\).
+\end{proof}
+
+% Source pp. 6--8
+\section{Smooth solutions by characteristics}
+Let \(u\) be smooth, spatially Lipschitz uniformly on bounded time
+intervals, and divergence free. For smooth data \(\rho_0,F\) consider
+\begin{equation}\label{eq:forced}
+ \partial_t\rho+u\cdot\nabla\rho=F,\qquad \rho(0)=\rho_0.
+\end{equation}
+Along any smooth curve \(y(t)\) the derivative of
+\(\rho(t,y(t))\) is \(\partial_t\rho(t,y(t))+y'(t)\cdot\nabla\rho(t,y(t))\).
+Choosing \(y(t)=\varphi_t(x)\) turns this derivative into \(F(t,\varphi_t(x))\).
+
+\begin{theorem}[Characteristic formula]\label{thm:characteristics}
+Equation \eqref{eq:forced} has a unique smooth solution, given by
+\[
+ \rho(t,x)=\rho_0(\varphi_t^{-1}(x))
+       +\int_0^t F(s,\varphi_{s,t}(x))\,\dd s .
+\]
+\end{theorem}
+\begin{proof}
+Every solution must satisfy
+\[
+ \rho(t,\varphi_t(x))=\rho_0(x)+\int_0^t F(s,\varphi_s(x))\,\dd s.
+\]
+Replacing \(x\) by \(\varphi_t^{-1}(x)\) proves uniqueness. Conversely,
+the displayed formula along trajectories is differentiable and its
+derivative gives \eqref{eq:forced} at every point of the flow.
+\end{proof}
+
+\begin{proposition}[Transport estimate]\label{prop:transport}
+Assume also that \(\rho_0\in L^p(\R^d)\) and
+\(F\in L^1(\R;L^p(\R^d))\), \(1\le p\le\infty\). For \(t\ge0\),
+\[
+ \|\rho(t)\|_p\le \|\rho_0\|_p+\int_0^t\|F(s)\|_p\,\dd s .
+\]
+For \(t<0\) the integral is over \([t,0]\). In particular
+\(\rho\in L^\infty(\R;L^p)\), with constant spatial norm when \(F=0\).
+\end{proposition}
+\begin{proof}
+Composition with \(\varphi_{s,t}\) preserves the essential supremum.
+For \(p<\infty\), Theorem~\ref{thm:jac} gives
+\(\int |g\circ\varphi_{s,t}|^p\,\dd x=\int |g|^p\,\dd x\).
+Apply the integral triangle inequality to the characteristic formula.
+\end{proof}
+
+
+% Source pp. 8--13
+\section{Flows with integrable Lipschitz bounds}
+The characteristic method also works when the spatial Lipschitz
+constant is merely integrable in time. Write \(L^r_T(X)=L^r(0,T;X)\).
+For \(u\in L^1_T(W^{1,\infty})\) we require joint measurability and
+\(\int_0^T(\|u(t)\|_\infty+\|\nabla u(t)\|_\infty)\,\dd t<\infty\).
+At almost every time we use the Lipschitz representative in space.
+Values at exceptional times can be set to zero.
+
+\begin{theorem}[Time-dependent Lipschitz fields]\label{thm:lipflow}
+Let \(0<T<\infty\) and \(u\in L^1_T(W^{1,\infty}(\R^d))\).
+For each \(y_0\in\R^d\), the equation
+\[
+ y(t)=y_0+\int_0^t u(s,y(s))\,\dd s
+\]
+has a unique absolutely continuous solution on \([0,T]\). For each
+\(t\) the flow \(\varphi_t:y_0\mapsto y(t)\) is bi-Lipschitz. In
+particular, for \(f\in L^1(\R^d)\),
+\[
+ \int f(\varphi_t(x))\,\dd x
+    =\int f(y)\,|\det D\varphi_t^{-1}(y)|\,\dd y.
+\]
+\end{theorem}
+\begin{proof}
+\emph{Approximation.}
+Extend \(u\) by zero in time and convolve in time with a nonnegative
+smooth approximate identity. The resulting fields \(u_n\) are continuous
+in time and Lipschitz in space. They satisfy
+\[
+ \sup_n\int_0^T(\|u_n(s)\|_\infty+\|\nabla u_n(s)\|_\infty)\,\dd s
+ \le \|u\|_{L^1_T(W^{1,\infty})}=:M.
+\]
+On every closed ball \(B\), the map \(s\mapsto u(s)|_B\) is strongly
+measurable in \(C(B)\). Indeed, \(C(B)\) is separable and its sup norm
+can be computed on a countable dense subset of \(B\). Thus time
+mollification gives \(u_n\to u\) in \(L^1_T(C(B))\). For the
+corresponding trajectories \(y_n\) we have
+\[
+ |y_n(t)|\le |y_0|+M+
+   \int_0^t\|\nabla u_n(s)\|_\infty |y_n(s)|\,\dd s .
+\]
+Gronwall's inequality gives \(\sup_{n,t}|y_n(t)|\le (|y_0|+M)e^M=:K\).
+Moreover, for \(\phi\in\D(0,T)\), Fubini's theorem gives
+\[
+ -\int_0^T\phi'(t)y_n(t)\,\dd t
+    =\int_0^T\phi(t)u_n(t,y_n(t))\,\dd t .
+\]
+Thus \(\|y_n'\|_{L^1(0,T)}\le M\), and \((y_n)\) is bounded in
+\(W^{1,1}(0,T)\).
+
+\emph{Compactness and identification.}
+By the Rellich--Kondrachov theorem, along a subsequence
+\(y_n\to y\) in \(L^1(0,T)\) and almost everywhere. The corresponding
+derivatives are bounded as measures. Any weak-* limit of these measures
+on \((0,T)\) equals \(y'\) by the test identity above. To identify the
+right-hand side, take \(B=\overline B(0,K)\) and split the difference
+at \(u(s,y_n(s))\). This gives
+\begin{align*}
+ &\int_0^T |u_n(s,y_n(s))-u(s,y(s))|\,\dd s\\
+ &\quad\le\|u_n-u\|_{L^1_T(C(B))}
+     +\int_0^T\|\nabla u(s)\|_\infty|y_n(s)-y(s)|\,\dd s
+     \longrightarrow0 .
+\end{align*}
+Indeed the last integrand is dominated by
+\(2K\|\nabla u(s)\|_\infty\), independent of \(n\). The primitives
+therefore converge uniformly. This selects an absolutely continuous
+representative of \(y\) satisfying the integral equation at every time,
+including \(t=0\).
+
+\emph{Uniqueness and inversion.}
+Two solutions obey
+\[
+ |y_2(t)-y_1(t)|\le |y_2(0)-y_1(0)|
+  +\int_0^t\|\nabla u(s)\|_\infty |y_2(s)-y_1(s)|\,\dd s .
+\]
+It follows that \(\operatorname{Lip}(\varphi_t)\le
+\exp(\int_0^t\|\nabla u(s)\|_\infty\,\dd s)\), which also proves
+uniqueness. Solving with velocity \(-u(t-s,\cdot)\) for \(0\le s\le t\)
+constructs the inverse with the same bound. Differentiability almost
+everywhere and the change of variables formula follow from Rademacher's
+theorem and the area formula \cite[Ch.~3]{EG}.
+\end{proof}
+
+For a divergence-free \(u\) the flow still preserves volume. In the
+argument above one may smooth in space and time, preserving
+incompressibility. Spatial mollification at scale \(\delta\) introduces
+an error at most \(C\delta\|\nabla u\|_{L^1_T(L^\infty)}\) in
+\(L^1_T(L^\infty)\). Since time mollification converges in
+\(L^1_T(C(B))\), Gronwall's inequality yields uniform convergence of
+the flows on compact sets.
+The smooth volume identity passes to compactly supported continuous
+test functions, since all displacements are uniformly bounded. Thus
+\(\rho_0\circ\varphi_t^{-1}\) is the unique solution along characteristics,
+locally Lipschitz in space for smooth \(\rho_0\), with
+\(\|\rho(t)\|_p=\|\rho_0\|_p\) whenever the latter is finite.
+Time regularity here is absolute continuity along the flow.
+
+% Source pp. 13--16
+\section{Compactness, derivatives and duality}
+\subsection{Local compactness}
+For \(1\le p<\infty\), bounded sequences in \(W^{1,p}(\R^d)\)
+are relatively compact in \(L^p_{\loc}(\R^d)\). The latter consists of
+functions with \(\mathbf1_K f\in L^p\) for each compact \(K\). Its usual
+topology is described by the metric
+\[
+ d(f,g)=\sum_{k\ge1}2^{-k}\min\{1,\|f-g\|_{L^p(B(0,k))}\}.
+\]
+It is a complete locally convex space whose topology cannot be
+given by a single norm.
+\begin{example}[Loss of compactness at infinity]
+The functions \(f_n(x)=e^{-(x-n)^2}\) are bounded in \(H^1(\R)\) and
+tend to zero in \(L^2([a,b])\) on every bounded interval. Their
+\(L^2(\R)\)-norm is a positive constant, so no subsequence converges
+strongly in \(L^2(\R)\).
+\end{example}
+
+\Needspace{84mm}
+\subsection{Sobolev derivatives and the pivot space}
+By definition, \(W^{1,p}=\{f\in L^p:\nabla f\in L^p\}\), where the
+derivatives are distributional.
+\begin{example}[A jump and its derivative]
+For \(f=\mathbf1_{(0,\infty)}\) and \(\phi\in\D(\R)\),
+\[
+ \langle f',\phi\rangle=-\int_0^\infty\phi'(x)\,\dd x=\phi(0).
+\]
+This extends by density to \(C_0(\R)\), the continuous functions
+vanishing at infinity, since \(|\phi(0)|\le\|\phi\|_\infty\).
+Thus \(f'=\delta_0\), a singular measure, and \(f\notin W^{1,1}_{\loc}\).
+The opposite half-line gives \(-\delta_0\).
+\end{example}
+
+For \(T\in(H^1)'\), Riesz representation gives \(\psi\in H^1\) such that
+\[
+ T(f)=(f,\psi)_{H^1}=\int(f\psi+\nabla f\cdot\nabla\psi)\,\dd x .
+\]
+With \(L^2\) as pivot, \(T\) corresponds to
+\(h=(I-\Delta)\psi\in H^{-1}\), generally different from \(\psi\).
+When \(h\in L^2\), the pairing reduces to \(\langle h,f\rangle=\int hf\).
+
+\subsection{Weak-* convergence}
+If \(X=Y'\), weak-* convergence means convergence against each
+\(y\in Y\). By Banach--Alaoglu, a bounded sequence in \(X\) admits
+a weak-* convergent subsequence when \(Y\) is separable. The
+separability condition makes bounded weak-* compact sets metrizable
+\cite{Brezis,CobbWeak}.
+\begin{example}[Dual spaces]
+We have \(L^\infty=(L^1)'\) and \(C_0(\R^d)'=\mathcal M(\R^d)\), the
+finite Radon measures with the total variation norm. The larger dual
+\(C_b(\R^d)'=\mathcal M(\beta\R^d)\) uses the Stone--\v Cech compactification.
+\end{example}
+\begin{example}[Failure of sequential compactness]
+Take \(Y=\ell^\infty(\N)\) and \(T_n(a)=a_n\). For any subsequence
+\(n_k\) there is a bounded sequence \(a\) with \(a_{n_k}=(-1)^k\).
+Thus the norm-one functionals \(T_n\) have no weak-* convergent
+subsequence in \(Y'\).
+\end{example}
+
+
+% Source pp. 16--19
+\chapter{Lebesgue Solutions}\label{ch:lebesgue}
+\section{Mixed norms and weak solutions}
+We assume \(\diver u=0\) unless specified otherwise. For
+\(\rho_0\in L^p\), composition with a bi-Lipschitz inverse flow still
+makes sense up to null sets. The resulting function need have no
+classical derivatives. To formulate the equation directly in terms of
+\(\rho\), we first specify the function spaces.
+
+\begin{definition}[Mixed Lebesgue norms]
+For \(0<T\le\infty\), \(1\le r,q\le\infty\) and a measurable
+function \(f\) on \((0,T)\times\R^d\), write
+\[
+ \|f\|_{L^r_T(L^q)}=
+ \begin{cases}
+  \displaystyle\left(\int_0^T\|f(t,\cdot)\|_q^r\,\dd t\right)^{1/r},
+       &r<\infty,\\[4pt]
+  \displaystyle\operatorname*{ess\,sup}_{0<t<T}\|f(t,\cdot)\|_q,
+       &r=\infty .
+ \end{cases}
+\]
+The space of functions of finite norm, modulo almost everywhere
+equality, is a Banach space. When \(T=\infty\) we often omit the
+subscript \(T\).
+\end{definition}
+
+Almost every time slice belongs to \(L^q\). In particular
+\(L^r_T(W^{1,\infty})\) requires bounds on both the field and its
+spatial gradient in \(L^r_T(L^\infty)\). For \(0<\theta<1\), the
+notation \(C^{0,\theta}_T(L^q)\) refers to a bounded representative with
+\(\|f(t)-f(s)\|_q\le C|t-s|^\theta\).
+When the spatial target is \(L^\infty\), a measurable function of
+\((t,x)\) need only be weak-* measurable as a function of \(t\).
+We use the mixed norm interpretation in duality arguments.
+
+For a smooth solution, multiply
+\(\partial_t\rho+\diver(\rho u)=0\) by a test function
+\(\phi\in\D([0,T)\times\R^d)\). Such a function may be nonzero at
+\(t=0\) and vanishes near \(T\). Integrating by parts gives
+\begin{align*}
+ \int_0^T\!\!\int \partial_t\rho\,\phi\,\dd x\,\dd t
+   &=-\int\rho_0\phi(0)\,\dd x-\int_0^T\!\!\int\rho\,\partial_t\phi\,\dd x\,\dd t,\\
+ \int_0^T\!\!\int\diver(\rho u)\phi\,\dd x\,\dd t
+   &=-\int_0^T\!\!\int\rho u\cdot\nabla\phi\,\dd x\,\dd t.
+\end{align*}
+These identities move both derivatives onto the test function.
+For smooth data the calculation is reversible.
+
+\begin{definition}[Weak solution]\label{def:weak}
+Let \(1\le p\le\infty\), \(1/p+1/p'=1\), \(\rho_0\in L^p(\R^d)\)
+and \(u\in L^1_T(L^{p'})\), with \(\diver u=0\). A function
+\(\rho\in L^\infty_T(L^p)\) is a weak solution with datum \(\rho_0\)
+if, for every \(\phi\in\D([0,T)\times\R^d)\),
+\begin{equation}\label{eq:weak}
+ \int_0^T\!\!\int \rho(\partial_t\phi+u\cdot\nabla\phi)\,\dd x\,\dd t
+       +\int \rho_0(x)\phi(0,x)\,\dd x=0 .
+\end{equation}
+The same identity applies whenever both \(\rho\) and \(\rho u\)
+are locally integrable up to the initial time.
+\end{definition}
+
+Extending \(\rho\) and the flux by zero to negative times, we can
+equivalently write
+\[
+ \partial_t(\mathbf1_{t>0}\rho)+\diver(\mathbf1_{t>0}\rho u)
+       =\delta_0(t)\otimes\rho_0(x)
+ \quad\text{in }\D'((-\infty,T)\times\R^d).
+\]
+Thus the initial condition is part of the distributional equation.
+
+% Source pp. 19--23
+\section{Existence by approximation}
+\begin{theorem}[Existence in Lebesgue spaces]\label{thm:weak-existence}
+If \(1<p\le\infty\), \(\rho_0\in L^p\) and \(u\in L^1_T(L^{p'})\)
+is divergence free, then there exists a weak solution satisfying
+\[
+ \|\rho\|_{L^\infty_T(L^p)}\le\|\rho_0\|_p .
+\]
+This assertion neither gives uniqueness nor imposes the estimate on
+every weak solution.
+\end{theorem}
+\begin{proof}
+\emph{Smooth approximation.}
+Choose a nonnegative \(K\in\D(B(0,1))\) with \(\int K=1\), and put
+\(K_\eps(x)=\eps^{-d}K(x/\eps)\). Use \(\eps=1/n\) in this proof. Extend \(u\) by zero in time and convolve with
+a smooth approximate identity in time and space. Since \(p'<\infty\),
+the resulting fields \(u_n\) converge strongly in \(L^1_T(L^{p'})\).
+Convolution commutes with spatial divergence, so \(\diver u_n=0\).
+For each \(n\), spatial derivatives are bounded on finite time intervals.
+An arbitrary smooth approximation need not preserve incompressibility.
+
+Put \(\rho_{0,n}=K_{1/n}*\rho_0\). For \(p<\infty\) this converges
+strongly in \(L^p\). For \(p=\infty\) it converges weak-* since
+\[
+ \langle K_{1/n}*\rho_0,g\rangle=\langle\rho_0,\widetilde K_{1/n}*g\rangle
+   \longrightarrow\langle\rho_0,g\rangle,\qquad g\in L^1,
+\]
+where \(\widetilde K_{1/n}(x)=K_{1/n}(-x)\). The smooth problem with
+coefficients \(u_n\) and data \(\rho_{0,n}\) has a unique solution
+\(\rho_n\). Volume preservation and Young's inequality yield
+\[
+ \|\rho_n(t)\|_p=\|K_{1/n}*\rho_0\|_p\le \|\rho_0\|_p .
+\]
+
+\emph{Passage to the limit.}
+The space \(L^1_T(L^{p'})\) is separable. Its dual is
+\(L^\infty_T(L^p)\), with the mixed norm convention at \(p=\infty\).
+By weak-* compactness, after extraction, \(\rho_n\rightharpoonup^*\rho\)
+in this dual. In \eqref{eq:weak}, the time derivative term and the
+initial term pass directly to the limit. For the flux, write
+\[
+ \rho_n u_n-\rho u=\rho_n(u_n-u)+(\rho_n-\rho)u .
+\]
+The first part tested against \(\nabla\phi\) is bounded in absolute
+value by
+\(\|\nabla\phi\|_\infty\|\rho_0\|_p\|u_n-u\|_{L^1_T(L^{p'})}\to0\).
+The second tends to zero since \(u\cdot\nabla\phi\in L^1_T(L^{p'})\).
+Finally, weak-* lower semicontinuity gives
+\[
+ \|\rho\|_{L^\infty_T(L^p)}\le\liminf_n
+   \|\rho_n\|_{L^\infty_T(L^p)}\le\|\rho_0\|_p.\qedhere
+\]
+\end{proof}
+\begin{remark}[Local hypotheses]
+For global \(L^p\) data, only local convergence of the velocities in
+\(L^1_T(L^{p'}_{\loc})\) enters the flux limit. For merely local data,
+a local version must also control which initial points can reach a
+fixed compact set. For instance, an integrable bound on
+\(\|u(t)\|_\infty\) gives a uniform displacement bound for the
+approximating flows. A global \(L^p\) estimate does not follow from
+local integrability of \(\rho_0\).
+\end{remark}
+
+% Source pp. 23--28
+\subsection{The endpoint and measure-valued solutions}
+When \(p=1\), two steps fail. A discontinuous velocity may have no smooth approximants
+in \(L^1_T(L^\infty)\), and a bounded sequence of \(L^1\)
+densities can concentrate into a singular measure. Although \(L^1\)
+is norm closed in \(\mathcal M\), it is not weak-* closed there.
+We use the separable predual \(C_0(\R^d)\) of \(\mathcal M\) and write
+\[
+ L^\infty_{w*}(0,T;\mathcal M)=(L^1_T(C_0))'.
+\]
+For \(u\in L^1_T(C_b)\), the function \(u\cdot\nabla\phi\) belongs
+to \(L^1_T(C_0)\), so in \eqref{eq:weak} the expression
+\(\rho(t,x)\,\dd x\) can be replaced by \(\dd\rho_t(x)\).
+
+\begin{theorem}[Finite measures and integrable data]\label{thm:measures}
+Suppose \(u\in L^1_T(C_b(\R^d))\) is divergence free.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+ \item Each \(\rho_0\in\mathcal M\) admits a weak solution with
+ \(\operatorname*{ess\,sup}_t\|\rho_t\|_{\mathcal M}\le\|\rho_0\|_{\mathcal M}\).
+ \item If \(\rho_0\in L^1\), a solution can be chosen in
+ \(L^\infty_T(L^1)\) with norm at most \(\|\rho_0\|_1\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Measure data.}
+Smooth solenoidal approximations satisfy
+\(\|u_n-u\|_{L^1_T(C(E))}\to0\) for each compact \(E\subset\R^d\).
+Indeed spatial mollification converges uniformly on compact sets at
+almost every time and is dominated in time by \(2\|u(t)\|_\infty\).
+One can then regularize in time. For \(g\in C_0\),
+\[
+ \int g(x)(K_{1/n}*\rho_0)(x)\,\dd x
+    =\int(\widetilde K_{1/n}*g)(y)\,\dd\rho_0(y)
+    \longrightarrow\int g\,\dd\rho_0
+\]
+by uniform convergence. The corresponding smooth solutions satisfy
+\[
+ \|\rho_n(t)\|_{\mathcal M}=\|K_{1/n}*\rho_0\|_1\le\|\rho_0\|_{\mathcal M}.
+\]
+Extract a weak-* limit in \((L^1_T(C_0))'\). If \(\phi\) is supported
+in \([0,T)\times E\), the flux error in the weak formulation is bounded by
+\begin{align*}
+ &\|\nabla\phi\|_\infty\|\rho_0\|_{\mathcal M}
+             \|u_n-u\|_{L^1_T(C(E))}\\
+ &\hspace{18mm}{}+|\langle\rho_n-\rho,u\cdot\nabla\phi\rangle|
+ \longrightarrow0.
+\end{align*}
+The other terms converge as before, and the bound passes to the limit.
+
+\emph{Integrable data.}
+Choose \(f^k\in\D(\R^d)\) converging to \(\rho_0\) in \(L^1\).
+For each \(k\) let \(\rho_n^k\) solve the smooth problem with the
+\emph{same} \(u_n\) and datum \(K_{1/n}*f^k\). Then
+\[
+ \|\rho_n^k(t)\|_r\le\|f^k\|_r,\qquad 1\le r\le\infty .
+\]
+For each \(k\) use the measure bound and the bound for \(r=2\).
+A diagonal subsequence gives simultaneous weak-* limits in the
+measure space and in \(L^\infty_T(L^2)\). The limits agree on smooth
+tests. Taking a countable dense family of spatial tests on each ball
+identifies the limiting measure with the \(L^2\) density at almost
+every time. Its total variation bound places this density in
+\(L^\infty_T(L^1)\).
+Because the approximating velocity is common to all data,
+\[
+ \|\rho_n^k-\rho_n^\ell\|_{L^\infty_T(L^1)}\le\|f^k-f^\ell\|_1 .
+\]
+Lower semicontinuity in the measure norm gives the same inequality
+for \(\rho^k-\rho^\ell\), whose measure norm equals its \(L^1\)-norm.
+Consequently \(\rho^k\) converges strongly in \(L^\infty_T(L^1)\).
+Passing to the limit in \eqref{eq:weak} proves the assertion and
+preserves the norm bound.
+\end{proof}
+\begin{remark}
+Existence for \(L^1\) data also holds for divergence-free
+\(u\in L^1_T(L^\infty)\). The measure formulation above uses a
+continuous representative to pair the field with singular measures.
+For transport by rough vector fields see \cite{DiPernaLions}.
+\end{remark}
+
+
+% Source pp. 28--32
+\section{Nonuniqueness in a compressible example}
+Temporarily drop incompressibility and work in one dimension. Let
+\(u(x)=\sqrt{|x|}\). Then \(u\in W^{1,p}_{\loc}(\R)\) for \(1\le p<2\).
+Consider the nonconservative equation
+\(\partial_t\rho+u\partial_x\rho=0\). Its weak formulation on the whole
+time axis is
+\begin{equation}\label{eq:compressible}
+ \iint\rho\big(\partial_t\phi+\partial_x(u\phi)\big)\,\dd x\,\dd t=0,
+ \qquad\phi\in\D(\R^2).
+\end{equation}
+The derivative of the coefficient now enters the test identity.
+
+\begin{example}[Two moving fronts]
+The equation \(g'=u(g)\), \(g(0)=0\), admits the trajectories
+\[
+ g_1(t)=\begin{cases}-t^2/4&t\le0,\\t^2/4&t>0,\end{cases}
+ \qquad
+ g_2(t)=\begin{cases}-t^2/4&t\le0,\\0&t>0.\end{cases}
+\]
+The two functions \(\rho_k(t,x)=\mathbf1_{\{x\le g_k(t)\}}\) agree up
+to time zero and then separate.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Stealth,thick,font=\small]
+ \foreach \h/\z/\lbl in {0/-.72/{t<0},4.75/0/{t=0},9.5/.72/{t>0}}{
+  \begin{scope}[xshift=\h cm]
+    \draw[->,gray] (-1.9,0)--(1.95,0) node[below] {\(x\)};
+    \draw[->,gray] (0,-.16)--(0,1.42);
+    \draw[ChapterBlue,very thick] (-1.8,1)--(\z,1)--(\z,0)--(1.68,0);
+    \pgfmathsetmacro{\g}{min(\z,0)}
+    \draw[ReferenceRed,dashed,very thick] (-1.8,1)--(\g,1)--(\g,0)--(1.68,0);
+    \node at (0,-.48) {\(\lbl\)};
+  \end{scope}}
+ \node[text=ChapterBlue] at (10.72,1.14) {\(\rho_1\)};
+ \node[text=ReferenceRed] at (9.08,.46) {\(\rho_2\)};
+\end{tikzpicture}
+\end{center}
+To verify \eqref{eq:compressible}, the spatial part integrates to
+\(\int u(g(t))\phi(t,g(t))\,\dd t\). For the time part, differentiate
+the integral with moving endpoint,
+\[
+ \frac{\dd}{\dd t}\int_{-\infty}^{g(t)}\phi(t,x)\,\dd x
+ =\int_{-\infty}^{g(t)}\partial_t\phi(t,x)\,\dd x
+    +g'(t)\phi(t,g(t)).
+\]
+Integration in time gives cancellation for both trajectories, including
+the interval where \(g_2\) is constant. By linearity \(\rho_1-\rho_2\)
+is a nonzero solution with zero initial data. This illustrates the
+effect of nonunique trajectories in the compressible setting. It does
+not by itself settle uniqueness for divergence-free fields.
+
+The calculation applies to any absolutely continuous trajectory of a
+one-dimensional \(W^{1,1}_{\loc}\) field with its continuous representative.
+Differentiating a front in \(x\) gives the signed measure
+\(\sigma_t=-\delta_{g(t)}\), which solves the continuity equation
+\(\partial_t\sigma+\partial_x(u\sigma)=0\).
+
+% Source pp. 32--37
+\section{Uniqueness for Lipschitz velocities}
+Return to divergence-free velocity fields. In this section
+\(0<T<\infty\).
+
+\begin{theorem}[Uniqueness and conservation]\label{thm:lipunique}
+Let \(u\in L^1_T(W^{1,\infty})\), \(\diver u=0\), and
+\(\rho_0\in L^p\), \(1\le p\le\infty\). There is a unique weak solution
+\(\rho\in L^\infty_T(L^p)\). For almost every \(t\),
+\[
+ \rho(t)=\rho_0\circ\varphi_t^{-1},\qquad \|\rho(t)\|_p=\|\rho_0\|_p.
+\]
+\end{theorem}
+
+The flow formula defines a solution by change of variables in
+\eqref{eq:weak} and the chain rule along trajectories. To show that
+every solution has this form, put \(K_\eps(x)=\eps^{-d}K(x/\eps)\)
+and \(\rho_\eps=K_\eps*\rho\), with convolution only in space.
+Then
+\begin{equation}\label{eq:reg-transport}
+ \partial_t\rho_\eps+u\cdot\nabla\rho_\eps=C_\eps\rho,\qquad
+ \rho_\eps(0)=K_\eps*\rho_0 ,
+\end{equation}
+where \(C_\eps f=[u\cdot\nabla,K_\eps*]f\) is the error made by
+interchanging convolution and transport.
+
+\begin{lemma}[Friedrichs commutator]\label{lem:friedrichs}
+For a divergence-free \(u\in W^{1,\infty}(\R^d)\) and \(f\in L^p\),
+\[
+ \|C_\eps f\|_p\le C_K\|\nabla u\|_\infty\|f\|_p,
+       \qquad 1\le p\le\infty .
+\]
+As \(\eps\downarrow0\), the commutator converges to zero in \(L^p\)
+if \(p<\infty\), and in every \(L^q_{\loc}\), \(1\le q<\infty\),
+if \(p=\infty\).
+\end{lemma}
+\begin{proof}
+Use \(u\cdot\nabla f=\diver(uf)\) to obtain
+\begin{align*}
+ C_\eps f(x)
+   &=u(x)\cdot\nabla(K_\eps*f)(x)-K_\eps*\diver(uf)(x)\\
+   &=\int\nabla K_\eps(y)\cdot\big(u(x)-u(x-y)\big) f(x-y)\,\dd y .
+\end{align*}
+The difference of velocities contributes a factor \(|y|\) which
+cancels the extra inverse length in \(\nabla K_\eps\). More precisely,
+for \(\Psi(z)=|z|\,|\nabla K(z)|\) and
+\(\Psi_\eps(y)=\eps^{-d}\Psi(y/\eps)\),
+\[
+ |C_\eps f(x)|\le\|\nabla u\|_\infty(\Psi_\eps*|f|)(x).
+\]
+Since \(\|\Psi_\eps\|_1=\|\Psi\|_1\), Young's inequality proves the bound.
+
+For \(p<\infty\) choose \(f_n\in\D\) tending to \(f\) in \(L^p\).
+Both \(u\cdot(K_\eps*\nabla f_n)\) and \(K_\eps*(u\cdot\nabla f_n)\)
+tend to \(u\cdot\nabla f_n\) in \(L^p\) for each fixed \(n\). Hence
+\[
+ \limsup_{\eps\downarrow0}\|C_\eps f\|_p
+   \le C_K\|\nabla u\|_\infty\|f-f_n\|_p .
+\]
+Let \(n\) tend to infinity. For \(p=\infty\) fix \(R>0\) and write
+\(f=f_1+f_2\), with \(f_1=\mathbf1_{B(0,R+1)}f\).
+The first part belongs to every finite \(L^q\), and \(C_\eps f_2\)
+vanishes on \(B(0,R)\) for \(\eps<1\) by the support of \(K_\eps\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lipunique} for finite \(p\)]
+For almost every \(s\) the commutator tends to zero in \(L^p\), and
+its norm is bounded by the integrable function
+\(C_K\|\nabla u(s)\|_\infty\|\rho\|_{L^\infty_T(L^p)}\).
+Dominated convergence gives
+\(\|C_\eps\rho\|_{L^1_T(L^p)}\to0\).
+Since \(\partial_t\rho_\eps=-\nabla K_\eps*(u\rho)\), with contraction
+of the vector indices, both \(\rho_\eps\) and its spatial derivatives
+are absolutely continuous in time on compact sets. Indeed, convolution
+of \(u\rho\in L^1_T(L^p)\) with any derivative of \(K_\eps\) lies in
+\(L^1_T(C_b)\). The chain rule along trajectories yields
+\[
+ \rho_\eps(t)=(K_\eps*\rho_0)\circ\varphi_t^{-1}
+     +\int_0^t (C_\eps\rho)(s)\circ\varphi_{s,t}\,\dd s .
+\]
+The integral has \(L^p\)-norm at most \(\|C_\eps\rho\|_{L^1_T(L^p)}\).
+Strong approximation of both data and time slices gives the result.
+\end{proof}
+
+% Source pp. 38--41
+\subsection{Duality at the upper endpoint}
+\begin{proof}[Proof of Theorem~\ref{thm:lipunique} for \(p=\infty\)]
+Take \(\psi\in\D((0,T)\times\R^d)\) and solve the final value problem
+\[
+ (\partial_t+u\cdot\nabla)\phi=\psi,\qquad \phi(T)=0.
+\]
+The backward formula
+\(\phi(t,x)=-\int_t^T\psi(s,\varphi_{s,t}(x))\,\dd s\)
+gives \(\phi\in L^\infty_T(L^1\cap L^\infty)\) and
+\(\|\phi(0)\|_1\le\|\psi\|_{L^1_T(L^1)}\).
+The desired test identity is
+\begin{equation}\label{eq:dualtest}
+ \int_0^T\!\!\int\rho\psi\,\dd x\,\dd t
+       =-\int\rho_0\phi(0)\,\dd x.
+\end{equation}
+Its justification requires care because \(\phi\) need not be smooth.
+
+Let \(D_t=\partial_t+u\cdot\nabla\), and mollify both equations in space,
+so that \(D_t\phi_\eps=\psi_\eps+C_\eps\phi\) and
+\(D_t\rho_\eps=C_\eps\rho\).
+Choose \(\chi\in\D(B(0,2))\) equal to one on \(B(0,1)\) with
+\(0\le\chi\le1\), and set \(\chi_R(x)=\chi(x/R)\).
+Integrate the equation for \(D_t(\chi_R\phi_\eps\rho_\eps)\).
+On the support of \(\chi_R\), both mollified functions are absolutely
+continuous in time with values in continuous functions. This follows
+by integrating their mollified equations, since the spatial convolutions
+of the fluxes have integrable local sup norms. The product rule thus
+applies. With space-time integration over \((0,T)\times\R^d\), we get
+\begin{align*}
+ &\iint\chi_R\rho_\eps\psi_\eps
+       +\int\chi_R\rho_\eps(0)\phi_\eps(0)\\
+ &\quad=-\iint\chi_R\big(\phi_\eps C_\eps\rho+\rho_\eps C_\eps\phi\big)
+        -\iint(u\cdot\nabla\chi_R)\rho_\eps\phi_\eps .
+\end{align*}
+At fixed \(R\), Lemma~\ref{lem:friedrichs} and dominated convergence
+give \(C_\eps\rho\to0\) in \(L^1_T(L^1(B(0,2R)))\) and
+\(C_\eps\phi\to0\) in \(L^1_T(L^1)\). The other factors are bounded.
+In the remaining terms the densities converge weak-* in \(L^\infty\),
+including at the initial time by the prescribed traces. The test factors
+converge strongly in \(L^1\). In particular,
+\(\int_0^T\|u(t)\|_\infty\|\phi_\eps(t)-\phi(t)\|_1\,\dd t\to0\)
+by dominated convergence.
+The cutoff error after this limit is bounded by
+\[
+ \frac{\|\nabla\chi\|_\infty}{R}
+ \|u\|_{L^1_T(L^\infty)}
+ \|\rho\|_{L^\infty_T(L^\infty)}
+ \|\phi\|_{L^\infty_T(L^1)}\longrightarrow0 .
+\]
+Thus \eqref{eq:dualtest} holds. By duality,
+\(\|\rho\|_{L^\infty_T(L^\infty)}\le\|\rho_0\|_\infty\).
+Applied to a difference, this proves uniqueness. Equality of norms now
+follows from the flow formula.
+\end{proof}
+\begin{remark}[Linear growth]
+The bound on \(u\) itself can be relaxed to
+\(u/(1+|x|)\in L^1_T(L^\infty)\) if
+\(\nabla u\in L^1_T(L^\infty)\). In the cutoff error, the factor \(1/R\)
+compensates the growth on \(R<|x|<2R\), and the \(L^1\) tail of
+\(\phi(t)\) vanishes there. Dominated convergence in time finishes
+the estimate.
+\end{remark}
+
+
+% Source pp. 41--43
+\section{Time continuity and propagation of regularity}
+\begin{theorem}[Strong continuity in time]\label{thm:timecont}
+Under the assumptions of Theorem~\ref{thm:lipunique}, if
+\(1\le p<\infty\), the solution has a representative in
+\(C([0,T];L^p)\).
+\end{theorem}
+\begin{proof}
+For fixed \(\eps>0\), \(\rho_\eps\) is continuous into \(L^p\) by
+\eqref{eq:reg-transport}. Subtracting the equations at scales
+\(\eps,\delta\) and applying the transport estimate gives
+\begin{align*}
+ \sup_{0\le t\le T}\|\rho_\eps(t)-\rho_\delta(t)\|_p
+ &\le\|(K_\eps-K_\delta)*\rho_0\|_p\\
+ &\quad+\|C_\eps\rho-C_\delta\rho\|_{L^1_T(L^p)} .
+\end{align*}
+Both terms vanish as \(\eps,\delta\downarrow0\). The limit in the
+complete space \(C([0,T];L^p)\) agrees with \(\rho\) almost everywhere.
+\end{proof}
+\begin{example}[A translated interval]
+For \(u=1\) on the line and \(\rho_0=\mathbf1_{[0,1]}\), the solution
+is \(\rho(t)=\mathbf1_{[t,t+1]}\). If \(t\ne s\), then
+\(\|\rho(t)-\rho(s)\|_\infty=1\). Strong time continuity can thus
+fail at \(p=\infty\), even for a constant velocity.
+\end{example}
+
+\begin{theorem}[One spatial derivative]
+Under the velocity assumptions of Theorem~\ref{thm:lipunique}, if
+\(\rho_0\in W^{1,p}\) for \(1\le p\le\infty\), then
+\(\rho\in L^\infty_T(W^{1,p})\), with
+\[
+ \|\nabla\rho(t)\|_p\le \|\nabla\rho_0\|_p
+         \exp\left(\int_0^t\|Du(s)\|_\infty\,\dd s\right),
+\]
+where the matrix norm is the operator norm.
+\end{theorem}
+\begin{proof}
+For smooth velocity and data, differentiating the equation gives
+\[
+ (\partial_t+u\cdot\nabla)\partial_j\rho=-\partial_j u\cdot\nabla\rho .
+\]
+Apply the characteristic formula to the gradient as a vector. Volume
+preservation gives
+\[
+ \|\nabla\rho(t)\|_p\le \|\nabla\rho_0\|_p+
+       \int_0^t\|Du(s)\|_\infty\|\nabla\rho(s)\|_p\,\dd s ,
+\]
+and Gronwall's inequality gives the estimate. For the stated regularity,
+the bi-Lipschitz change of variables justifies the same bound directly.
+The Sobolev chain rule gives
+\[
+ \nabla\rho(t,x)=D\varphi_t^{-1}(x)^{\mathsf T}
+                    \nabla\rho_0(\varphi_t^{-1}(x))
+ \quad\text{a.e.}
+\]
+For \(p<\infty\) this identity follows by smoothing \(\rho_0\) in
+\(W^{1,p}\) and using the Lipschitz bound on the inverse. For
+\(p=\infty\) use the almost everywhere chain rule for Lipschitz
+functions. Apply Theorem~\ref{thm:lipflow} to finish.
+\end{proof}
+
+% Source pp. 44--45
+\subsection{Shear flow and mixing}
+Transport preserves the \(L^p\)-norm but can increase gradients.
+Consider \(u(x,y)=(y,0)\), a divergence-free field of linear growth.
+A particle initially at \((x,y)\) reaches \((x+ty,y)\). On the plane a
+box is stretched, while on a cylinder the stretched box wraps around
+the periodic direction.
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=1.58cm,>=Stealth,font=\small]
+ \foreach \h/\k/\lab in {0/0/{0},4.18/.78/{1},8.5/3.12/{4}}{
+  \begin{scope}[xshift=\h cm]
+    \draw[->,gray] (-1.25,0)--({1.33+\k},0);
+    \draw[->,gray] (0,-.16)--(0,1.14);
+    \draw[thick,ChapterBlue,fill=ChapterBlue!12]
+       (-.83,0)--(.83,0)--({.83+\k},0.78)--({-.83+\k},0.78)--cycle;
+    \draw[densely dashed,ReferenceRed,thick] (.4,-.09)--(.4,.99);
+    \node at ({.5*\k},-.31) {\(t=\lab\)};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+The dashed line marks a fixed vertical section. As \(t\) grows, the
+intersection of this line with the box becomes narrower. In the
+periodic setting the same section crosses a succession of thin strips.
+On \(\R^2\), use the convention
+\(\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,\dd x\).
+For smooth compactly supported data, direct calculation yields
+\[
+ \rho(t,x,y)=\rho_0(x-ty,y),\qquad
+ \widehat\rho(t,\xi_1,\xi_2)
+        =\widehat{\rho_0}(\xi_1,\xi_2+t\xi_1).
+\]
+Plancherel's identity gives
+\[
+ \|\rho(t)\|_{H^1}^2
+  =\frac{1}{(2\pi)^2}\int_{\R^2}(1+\eta_1^2+|\eta_2-t\eta_1|^2)
+      |\widehat{\rho_0}(\eta)|^2\,\dd\eta.
+\]
+The coefficient of \(t^2\) is \(\|\partial_x\rho_0\|_2^2\).
+Consequently \(\|\rho(t)\|_{H^1}\) grows linearly for nonzero
+\(\rho_0\in\D(\R^2)\).
+
+\begin{remark}[Negative norms]
+On \(\T\times\R\), for \(H^1\) data satisfying
+\(\int_\T \rho_0(x,y)\,\dd x=0\) for almost every \(y\),
+\(\|\rho(t)\|_{H^{-1}}\lesssim(1+t)^{-1}\|\rho_0\|_{H^1}\).
+The restriction removes the stationary horizontal mode. For arbitrary
+data on \(\R^2\), horizontal frequencies may approach zero and this
+rate need not hold. Transport has no general smoothing effect, since
+the solution is obtained by composition with the inverse flow.
+\end{remark}
+
+% Source pp. 46--48, up to the Fourier analysis
+\section{Numerical analysis of the transport equation}
+\subsection{A one-sided difference scheme}
+Take \(U\in\R\) constant and smooth compactly supported data on the
+line. The exact solution of \(\partial_t\rho+U\partial_x\rho=0\) is
+\(\rho(t,x)=\rho_0(x-Ut)\). Introduce \(t^n=n\Delta t\),
+\(x_j=j\Delta x\) and approximations \(\rho_j^n\simeq\rho(t^n,x_j)\).
+Replacing both derivatives by forward differences gives
+\begin{equation}\label{eq:a-fd}
+ \frac{\rho_j^{n+1}-\rho_j^n}{\Delta t}
+     +U\frac{\rho_{j+1}^n-\rho_j^n}{\Delta x}=0,\qquad
+ \rho_j^0=\rho_0(x_j).
+\end{equation}
+Inserting the exact smooth solution gives a residual of order
+\(O(\Delta t+\Delta x)\) by Taylor expansion. Yet consistency alone
+does not ensure convergence. Write \(c=U\Delta t/\Delta x\). Then
+\[
+ \rho_j^{n+1}=(1+c)\rho_j^n-c\rho_{j+1}^n .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=.96cm,>=Stealth,font=\small]
+ \fill[ChapterBlue!8] (0,0)--(3,0)--(0,3)--cycle;
+ \foreach \n in {0,1,2,3}{
+   \draw[gray!65] (-1.23,\n)--(4.23,\n);
+   \node[left] at (-1.25,\n) {\(t^{\n}\)};
+   \foreach \j in {-1,0,1,2,3,4}{\fill[gray] (\j,\n) circle (1.3pt);}
+ }
+ \foreach \n in {0,1,2}{
+    \pgfmathtruncatemacro{\last}{2-\n}
+    \foreach \j in {0,...,\last}{
+     \draw[->,thick,ChapterBlue,shorten >=2pt] (\j,\n)--(\j,\n+1);
+     \draw[->,thick,ChapterBlue,shorten >=2pt] (\j+1,\n)--(\j,\n+1);
+    }
+ }
+ \foreach \j/\l in {0/j,1/j+1,2/j+2,3/j+3}{\node[below] at (\j,-.11) {\(x_{\l}\)};}
+ \node[above,text=ChapterBlue] at (0,3.04) {\(\rho_j^3\)};
+\end{tikzpicture}
+\end{center}
+The value at \((t^n,x_j)\) only uses initial nodes from \(j\) to \(j+n\).
+Its backward domain of dependence must contain the foot
+\(x_j-Ut^n\) of the exact characteristic in the limit. The admissible
+speeds thus lie between \(-\Delta x/\Delta t\) and zero.
+
+For \(c=1\) the stencil faces the wrong way and can amplify
+oscillations. At \(c=-1\) the scheme shifts the solution exactly one cell
+left per step. At \(c=-0.9\) it averages two neighbouring values and
+introduces numerical diffusion. At \(c=-1.1\), even though the
+direction is correct, the exact profile moves farther than one mesh
+width in a single time step.
+% ===== chapters/b =====
+% Handwritten notes, pp. 48--50.
+\subsection{The Fourier--von Neumann method}
+Take a periodic grid with $J\ge3$ cells on $\T=\R/(2\pi\Z)$, so that
+$J\Delta x=2\pi$. Let $v^n$ be the function with value $\rho_j^n$ on
+$[x_j,x_{j+1})$. With the signed Courant number $c=U\Delta t/\Delta x$,
+the forward difference scheme reads
+\[
+ v^{n+1}(x)=v^n(x)-c\big(v^n(x+\Delta x)-v^n(x)\big).
+\]
+For $p\in\Z$, put $\lambda=p\Delta x$. Since spatial translation acts by
+multiplication on Fourier coefficients,
+\[
+ \widehat v^{n+1}(p)=m(\lambda)\widehat v^n(p),\qquad
+ m(\lambda)=1-c(e^{i\lambda}-1).
+\]
+Expanding the multiplier gives
+\begin{align*}
+ m(\lambda)&=1-2ic\,e^{i\lambda/2}\sin(\lambda/2)\\
+ &=1+2c\sin^2(\lambda/2)-2ic\sin(\lambda/2)\cos(\lambda/2),\\
+ |m(\lambda)|^2&=1+4c(1+c)\sin^2(\lambda/2).
+\end{align*}
+When $U>0$, every mode with $\sin(\lambda/2)\ne0$ grows exponentially
+in the number of steps if it is present initially. The fastest growth
+occurs near $\lambda=\pi$ modulo $2\pi$. This accounts for the rapid
+oscillations in the numerical solution.
+
+Geometrically, $e^{i\lambda/2}\sin(\lambda/2)$ describes a circle since
+\[
+ e^{i\lambda/2}\sin(\lambda/2)-\frac i2
+   =\frac12(\sin\lambda-i\cos\lambda).
+\]
+The locus of $m(\lambda)$ has centre $1+c$ and radius $|c|$.
+% For the implicit method the denominator is the same locus with -c.
+\newcommand{\amplificationcircles}[3]{%
+\begin{tikzpicture}[x=10mm,y=10mm,font=\small]
+ \foreach \s/\r/\lab in {0/-1.4/{#1},5/-0.6/{#2},9.5/0.55/{#3}}{
+  \begin{scope}[xshift=\s cm]
+   \draw[->,gray] (-2.05,0)--(2.35,0);
+   \draw[->,gray] (0,-1.5)--(0,1.58);
+   \draw[thick] (0,0) circle (1);
+   \draw[very thick,RemarkClay] ({1+\r},0) circle ({abs(\r)});
+   \fill[RemarkClay] ({1+\r},0) circle (1.3pt);
+   \fill (1,0) circle (1.3pt) node[below right] {$1$};
+   \node at (0,-1.85) {$\lab$};
+  \end{scope}}
+\end{tikzpicture}}
+\Needspace{8\baselineskip}
+\begin{center}
+\amplificationcircles{c<-1}{-1<c<0}{c>0}
+
+{\small The amplification factor (red) and the unit circle (black).}
+\end{center}
+
+Thus for this stencil the Courant--Friedrichs--Lewy (CFL) condition
+from the domain of dependence \cite{CFL} is also sufficient for
+contractivity. It reads
+\[
+                 -1\le U\frac{\Delta t}{\Delta x}\le0.
+\]
+By Parseval's identity it gives $\|v^{n+1}\|_2\le\|v^n\|_2$,
+with equality for every datum at $c=-1$ or $c=0$.
+For either sign of $U$, one can choose the difference on the upstream
+side of $x_j$. Reflection exchanges forward and backward differences,
+so the resulting upwind scheme requires $|U|\Delta t\le\Delta x$.
+
+% Handwritten notes, pp. 50--52.
+\subsection{Stability, consistency and convergence}
+Use the weighted grid norm
+\[
+ \|a\|_{\ell^2}^2=\Delta x\sum_{j=0}^{J-1}|a_j|^2,\qquad
+ \|\rho^n\|_{\ell^2}=\|v^n\|_{L^2(\T)}.
+\]
+For a smooth exact solution denote its samples by
+$R^n=(\rho(t^n,x_j))_{j=0}^{J-1}$.
+
+\begin{definition}[Consistency and stability]
+For the linear scheme $\rho^{n+1}=S\rho^n$, first-order consistency
+means that $\|SR^n-R^{n+1}\|_{\ell^2}=O(\Delta t(\Delta t+\Delta x))$
+uniformly on bounded time intervals. We use the contractive form of
+$\ell^2$ stability, $\|S\|_{\ell^2\to\ell^2}\le1$.
+\end{definition}
+
+\begin{theorem}[Lax--Richtmyer convergence estimate {\cite{LaxRichtmyer}}]
+Suppose the periodic, translation-invariant linear scheme is
+first-order consistent, its Fourier multiplier
+satisfies $|m(\lambda)|\le1$ at every grid frequency, and
+$\rho^0=R^0$. For every $T>0$ and smooth solution $\rho$,
+\[
+ \left(\Delta x\sum_{j=0}^{J-1}|\rho_j^n-\rho(t^n,x_j)|^2\right)^{1/2}
+ \le K(T,\rho)(\Delta t+\Delta x),\qquad n\Delta t\le T.
+\]
+\end{theorem}
+
+\begin{proof}
+For instance, the forward difference matrix acts by
+$(Sa)_j=a_j-c(a_{j+1}-a_j)$, with periodic indices. Write
+$e^n=\rho^n-R^n$ and $\eta^n=SR^n-R^{n+1}$. Subtracting the exact
+samples from the scheme gives
+\[
+ e^{n+1}=Se^n+\eta^n,\qquad
+ e^n=S^ne^0+\sum_{k=0}^{n-1}S^{n-1-k}\eta^k.
+\]
+The Fourier bound gives $\|S\|_{\ell^2\to\ell^2}\le1$.
+Taylor's formula gives the stated consistency bound for the forward
+difference scheme. Hence, for any scheme satisfying these two bounds,
+\[
+ \|e^n\|_{\ell^2}\le\|e^0\|_{\ell^2}+\sum_{k=0}^{n-1}\|\eta^k\|_{\ell^2}
+ \le Cn\Delta t(\Delta t+\Delta x)\le CT(\Delta t+\Delta x).
+ \qedhere
+\]
+\end{proof}
+
+% Handwritten notes, pp. 52--54.
+\Needspace{70mm}
+\subsection{Other time-stepping schemes}
+\begin{example}[Explicit centred differences]
+The approximation
+\[
+ \frac{\rho_j^{n+1}-\rho_j^n}{\Delta t}
+ +U\frac{\rho_{j+1}^n-\rho_{j-1}^n}{2\Delta x}=0
+\]
+has multiplier $1-ic\sin\lambda$. For $c\ne0$, its modulus exceeds
+one whenever $\sin\lambda\ne0$. Thus this method fails the
+contractivity test for either direction of travel.
+\end{example}
+
+\begin{example}[Implicit forward differences]
+Here
+\[
+ \rho_j^{n+1}+c\big(\rho_{j+1}^{n+1}-\rho_j^{n+1}\big)=\rho_j^n.
+\]
+Computing one time step now requires solving a linear system of size
+$J$. In Fourier variables,
+\[
+ Q(\lambda)\widehat v^{n+1}(p)=\widehat v^n(p),\qquad
+ Q(\lambda)=1+2ic\,e^{i\lambda/2}\sin(\lambda/2).
+\]
+The circle traced by $Q$ has centre $1-c$ and radius $|c|$. The
+multiplier is $1/Q$, so stability requires $|Q|\ge1$. Since
+\[
+ |Q|^2=1+4c(c-1)\sin^2(\lambda/2),
+\]
+this holds for $c\le0$ or $c\ge1$. For $0<c<1$ the circle passes
+inside the unit disk. When $c=1/2$ and $J$ is even, the matrix is
+even singular at the alternating mode.
+\end{example}
+\Needspace{8\baselineskip}
+\begin{center}
+\amplificationcircles{c>1}{0<c<1}{c<0}
+
+{\small For the implicit method, the denominator $Q$ (red) must
+stay outside the open unit disk.}
+\end{center}
+The implicit step costs more work. For this stencil and $U<0$, it
+removes the upper bound on the time step imposed by explicit stability.
+The accuracy requirement still matters.
+
+\begin{example}[Implicit centred differences]
+In the scheme
+\[
+ \frac{\rho_j^{n+1}-\rho_j^n}{\Delta t}
+ +U\frac{\rho_{j+1}^{n+1}-\rho_{j-1}^{n+1}}{2\Delta x}=0
+\]
+the multiplier $(1+ic\sin\lambda)^{-1}$ has modulus at most one for
+every $U$ and every positive pair of mesh sizes. Modes for which
+$c\sin\lambda\ne0$ are damped. This is \emph{numerical diffusion}.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=10mm,font=\small]
+ \draw[->] (-2.1,0)--(2.1,0);
+ \draw[very thick,RemarkClay] (-1.6,0) .. controls (-.7,.24) and (-.32,.68) ..
+ (0,1.52) .. controls (.32,.68) and (.7,.24) .. (1.6,0);
+ \node at (0,-.4) {$t=0$};
+ \draw[->,thick,ChapterBlue] (2.5,.65)--(3.55,.65);
+ \draw[->] (4,0)--(8.7,0);
+ \draw[very thick,RemarkClay,domain=-2:2,samples=60]
+ plot ({6.55+\x},{1.03*exp(-1.3*\x*\x)});
+ \node at (6.4,-.4) {$t>0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}[Crank--Nicolson {\cite{CrankNicolson}}]
+Average the centred derivatives at the two time levels. With
+$D_0a_j=(a_{j+1}-a_{j-1})/(2\Delta x)$, this gives
+\[
+ \frac{\rho_j^{n+1}-\rho_j^n}{\Delta t}
+       +\frac U2\big(D_0\rho_j^{n+1}+D_0\rho_j^n\big)=0.
+\]
+The Fourier relation becomes
+\[
+ (1+\tfrac i2 c\sin\lambda)\widehat v^{n+1}(p)
+   =(1-\tfrac i2 c\sin\lambda)\widehat v^n(p).
+\]
+The two factors are complex conjugates. Hence $|m(\lambda)|=1$ and
+there is no damping. The phase generally differs from that of the
+exact translation $e^{-ic\lambda}$, leading to \emph{numerical dispersion}.
+\end{example}
+
+% Handwritten notes, pp. 54--57.
+\chapter{The Euler Equations in the Plane}\label{ch:planar-euler}
+\section{Velocity, pressure and vorticity}
+An incompressible, inviscid fluid of constant density, normalised to one,
+is described by the Euler equations
+\begin{equation}\label{eq:b-euler}
+ \begin{cases}
+ \partial_t u+(u\cdot\nabla)u+\nabla\pi=0,\\
+ \diver u=0.
+ \end{cases}
+\end{equation}
+The unknowns are the velocity $u(t,x)\in\R^d$ and the scalar pressure
+$\pi(t,x)$. The $j$th component of the convection term is
+$u\cdot\nabla u_j$. Hence the fluid transports its own velocity, with
+a forcing term $-\partial_j\pi$ in the $j$th equation.
+
+\subsection{The role of pressure}
+There is no evolution equation for $\pi$. Taking the divergence of the
+momentum equation and using $\partial_t\diver u=0$ gives
+\[
+ -\Delta\pi=\diver F,\qquad F=(u\cdot\nabla)u.
+\]
+With suitable conditions at infinity, this recovers the pressure up to
+a spatial constant, which may depend on time. If $G$ is the fundamental
+solution of $-\Delta$, then for smooth, sufficiently decaying fields,
+\[
+ \pi=(-\Delta)^{-1}\diver F,\qquad
+ \nabla\pi(x)=\int_{\R^d} G(y)\,\nabla\diver F(x-y)\,\dd y .
+\]
+Here $G(y)=c_d|y|^{2-d}$ for $d\ge3$, while in dimension two
+$G(y)=-(2\pi)^{-1}\log|y|$. Moving both derivatives onto $G$ formally
+leads to
+\[
+ \nabla\pi=\sum_{j=1}^d(\nabla\partial_jG)*F_j.
+\]
+The derivatives here are distributional. Their kernels away from zero
+are of order $|y|^{-d}$, which is not locally integrable at the origin.
+We will encounter precisely this issue in recovering $\nabla u$.
+
+\subsection{Vorticity and the stream function}
+In dimension two the scalar vorticity is
+$\omega=\operatorname{curl}u=\partial_1u_2-\partial_2u_1$.
+Taking the curl eliminates the pressure. In fact,
+\begin{align*}
+ \operatorname{curl}\big((u\cdot\nabla)u\big)
+ &=u\cdot\nabla\omega
+   +\partial_1u_1\,\partial_1u_2+\partial_1u_2\,\partial_2u_2\\
+ &\quad-\partial_2u_1\,\partial_1u_1-\partial_2u_2\,\partial_2u_1\\
+ &=u\cdot\nabla\omega+\omega\,\diver u=u\cdot\nabla\omega .
+\end{align*}
+Thus $\partial_t\omega+u\cdot\nabla\omega=0$.
+
+For $a=(a_1,a_2)$ write $a^\perp=(-a_2,a_1)$ and put
+$\nabla^\perp=(-\partial_2,\partial_1)$. Since
+$\operatorname{curl}(u^\perp)=\diver u=0$ on the simply connected plane,
+there is a \emph{stream function} $\phi$ such that
+\[
+ u^\perp=-\nabla\phi,\qquad u=\nabla^\perp\phi,\qquad
+ \omega=\operatorname{curl}(\nabla^\perp\phi)=\Delta\phi.
+\]
+For $\omega\in L^1\cap L^\infty$, choosing the velocity that vanishes
+at spatial infinity gives the Biot--Savart law. The vorticity
+formulation of \eqref{eq:b-euler} in this frame is
+\begin{equation}\label{eq:b-vorticity}
+ \begin{cases}
+ \partial_t\omega+u\cdot\nabla\omega=0,\\
+ u=\nabla^\perp\Delta^{-1}\omega=K*\omega,
+ \end{cases}
+ \qquad K(x)=\dfrac{x^\perp}{2\pi|x|^2}.
+\end{equation}
+This normalisation matters. Adding a constant vector to the velocity
+leaves both its divergence and its curl unchanged.
+
+% Handwritten notes, pp. 58--60.
+\section{Energy and vorticity estimates}
+Formal estimates for smooth solutions suggest the appropriate function
+spaces. The divergence-free transport equation yields
+\[
+ \|\omega(t)\|_{L^p}=\|\omega_0\|_{L^p},\qquad 1\le p\le\infty.
+\]
+We will assume that $\omega_0\in L^1(\R^2)\cap L^\infty(\R^2)$.
+
+\subsection{Kinetic energy}
+Take the scalar product of \eqref{eq:b-euler} with $u$ and integrate
+over space. Provided that the integrals and integrations by parts are
+justified, we obtain
+\[
+ \frac12\frac{\dd}{\dd t}\int |u|^2\,\dd x+
+ \int (u\cdot\nabla)u\cdot u\,\dd x+
+ \int\nabla\pi\cdot u\,\dd x=0.
+\]
+The pressure term is $-\int\pi\,\diver u\,\dd x=0$. Writing $I$ for the
+convection term, we also have
+\begin{align*}
+ I&=\sum_{j,k}\int u_k(\partial_k u_j)u_j\,\dd x
+    =-\sum_{j,k}\int u_j\partial_k(u_ku_j)\,\dd x\\
+  &=-\int |u|^2\diver u\,\dd x-I=-I .
+\end{align*}
+Consequently $I=0$ and $\|u(t)\|_2=\|u_0\|_2$.
+This points to the energy space $L^\infty(\R_+;L^2)$.
+
+\begin{remark}[Vorticity and infinite energy]
+Even a smooth, compactly supported vorticity can give infinite energy
+on the plane. For such data and at any time when the support is bounded,
+the Biot--Savart formula gives
+\begin{align*}
+ u(t,x)&=\frac1{2\pi}\int
+ \frac{(x-y)^\perp}{|x-y|^2}\omega(t,y)\,\dd y\\
+ &=\frac{x^\perp}{2\pi|x|^2}\int\omega_0(y)\,\dd y
+     +O(|x|^{-2})\qquad (|x|\to\infty).
+\end{align*}
+We used conservation of the total circulation $\int\omega$.
+If this number is nonzero, the leading term has size $C/|x|$,
+whose square has a logarithmically divergent integral at infinity.
+In particular $u(t)\notin L^2(\R^2)$.
+\end{remark}
+
+% Handwritten notes, pp. 60--62.
+\section{Weak solutions and singular integrals}
+\subsection{Eliminating the pressure}
+If $w=\nabla g$ for a distribution $g$, then
+\[
+ \langle w,\varphi\rangle=-\langle g,\diver\varphi\rangle=0
+ \qquad\text{whenever }\varphi\in\D(\R^d;\R^d),\quad\diver\varphi=0 .
+\]
+For $g\in\mathcal S$, this is the pointwise orthogonality of
+$i\xi\widehat g(\xi)$ to vectors $\widehat\varphi(\xi)$ satisfying
+$\xi\cdot\widehat\varphi(\xi)=0$.
+Conversely a distribution annihilating all such tests is a gradient
+on $\R^d$. For a tempered distribution the potential can be chosen
+tempered. In the plane, testing against $\nabla^\perp\psi$ gives
+\[
+ 0=\langle w,\nabla^\perp\psi\rangle
+   =-\langle\operatorname{curl}w,\psi\rangle
+ \qquad(\psi\in\D(\R^2)).
+\]
+The distributional Poincar\'e lemma then gives a potential.
+
+\begin{definition}[Weak Euler solution]\label{def:b-weak}
+Let $u_0\in L^2_{\mathrm{loc}}(\R^d;\R^d)$ be divergence free in
+distributions. A field $u\in L^\infty_{\mathrm{loc}}([0,\infty);
+L^2_{\mathrm{loc}}(\R^d;\R^d))$ is a weak solution with datum $u_0$
+if $\diver u=0$ in $\D'((0,\infty)\times\R^d)$ and
+\begin{align*}
+ &\int_0^\infty\!\!\int_{\R^d}
+ \big(u\cdot\partial_t\varphi+(u\otimes u):\nabla\varphi\big)\,\dd x\,\dd t\\
+ &\hspace{20mm}+\int_{\R^d}u_0(x)\cdot\varphi(0,x)\,\dd x=0
+\end{align*}
+for every divergence-free
+$\varphi\in C_c^\infty([0,\infty)\times\R^d;\R^d)$.
+\end{definition}
+
+We use $(\nabla u)_{ij}=\partial_i u_j$ and sum over repeated indices.
+For smooth divergence-free $u$ and compactly supported $\varphi$,
+\[
+ \int\varphi_j u_k\partial_k u_j
+ =\int\varphi_j\partial_k(u_ku_j)
+ =-\int\partial_k\varphi_j\,u_ku_j
+ =-\int (u\otimes u):\nabla\varphi.
+\]
+Only the final integral is needed for weak solutions, and it makes
+sense since $u\otimes u\in L^1_{\mathrm{loc}}$. Applied to
+$\partial_t u+\diver(u\otimes u)$ in the interior, the gradient
+criterion recovers a distribution $-\pi$ whose spatial gradient equals
+this expression.
+
+% Handwritten notes, pp. 62--64.
+\subsection{Bounds for the Biot--Savart law}
+\begin{proposition}[Bounded velocity]\label{prop:b-velocity}
+If $\omega\in L^1\cap L^\infty$ on $\R^2$, then
+\[
+ \|K*\omega\|_\infty\le C(\|\omega\|_1+\|\omega\|_\infty).
+\]
+\end{proposition}
+\begin{proof}
+Put $B=B(0,1)$, $K_1=\mathbf1_B K$ and $K_2=\mathbf1_{B^c}K$.
+Radial integration gives $K_1\in L^p$ and $K_2\in L^q$ for
+$1\le p<2<q\le\infty$. H\"older's inequality gives
+\[
+ \|K*\omega\|_\infty\le
+ \|K_1\|_p\|\omega\|_{p'}+\|K_2\|_q\|\omega\|_{q'}.
+\]
+Take $p=1$ and $q=\infty$. The velocity also vanishes at infinity.
+Indeed, choosing $p=3/2$ and $q=\infty$ shows that approximating
+$\omega$ in $L^3\cap L^1$ by smooth compactly supported functions
+gives uniform convergence of the corresponding velocities, each of
+which belongs to $C_0(\R^2)$.
+\end{proof}
+
+The kernel lies in weak $L^2$, although $K\notin L^2$. Recall that
+the Lorentz space $L^{p,\infty}$, for $1\le p<\infty$, has quasi-norm
+\[
+ \|f\|_{L^{p,\infty}}
+   =\sup_{\lambda>0}\lambda\,|\{x:|f(x)|>\lambda\}|^{1/p}.
+\]
+Indeed $|\{|K|>\lambda\}|=1/(4\pi\lambda^2)$. Markov's inequality
+\[
+ |\{|f|>\lambda\}|
+ \le\lambda^{-p}\int_{\{|f|>\lambda\}}|f|^p
+ \le\lambda^{-p}\|f\|_p^p
+\]
+shows that $L^p\subset L^{p,\infty}$.
+
+For compactness we also want Sobolev estimates on $u$. The classical
+derivative of $K$ away from the origin has size $C|x|^{-2}$, so it
+belongs to weak $L^1$ and fails to be locally integrable. Moving the
+derivative to $\omega$ would require regularity unavailable here.
+
+% Handwritten notes, pp. 64--65.
+\subsection{Fourier multipliers}
+As in the shear flow example, we use $\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,\dd x$
+on $\R^d$, so $\|f\|_2^2=(2\pi)^{-d}\|\widehat f\|_2^2$.
+Recall $u=\nabla^\perp\phi$ and $\Delta\phi=\omega$. For $\xi\ne0$,
+\[
+ \widehat{\nabla u}(\xi)
+ =-\xi\otimes\xi^\perp\,\widehat\phi(\xi)
+ =\frac{\xi\otimes\xi^\perp}{|\xi|^2}\widehat\omega(\xi).
+\]
+To apply Plancherel we must exclude a distribution concentrated at
+$\xi=0$. For $\omega\in C_c^\infty$, the Biot--Savart velocity is
+smooth and $\nabla u(x)=O(|x|^{-2})$ at infinity by differentiation
+outside the support. Thus $\nabla u\in L^2$, and the identity off
+zero determines its entire Fourier transform up to a null set.
+Since the symbol has Euclidean matrix norm one, Plancherel yields
+$\|\nabla u\|_2=\|\omega\|_2$. For general $\omega\in L^1\cap L^\infty$,
+approximate in $L^1\cap L^2$ by smooth compactly supported functions.
+The gradients are Cauchy in $L^2$ and the velocities converge locally
+in $L^2$ by the splitting $K_1\in L^1$, $K_2\in L^\infty$ above.
+This identifies the limiting gradient and preserves the equality.
+
+\begin{definition}[Fourier multiplier]
+For $m\in L^\infty$, the Fourier multiplier $m(D)$ with \emph{symbol}
+$m$ is defined by $\widehat{m(D)f}=m\widehat f$. In particular
+\[
+ \|m(D)\|_{L^2\to L^2}\le\|m\|_\infty.
+\]
+\end{definition}
+Formally $\nabla=iD$ also acts by multiplication in Fourier space,
+but its unbounded symbol $i\xi$ precludes a bounded operator on $L^2$.
+
+% Handwritten notes, pp. 65--69.
+\subsection{Truncation and cancellation}
+Put $H(z)=\nabla K(z)$ for $z\ne0$, where the derivative is taken
+classically. Thus, with $Jz=z^\perp$,
+\[
+ H(z)=\frac{1}{2\pi |z|^2}
+ \left(J^{\mathsf T}-2\frac{z\otimes z^\perp}{|z|^2}\right).
+\]
+Its average on each circle centred at the origin vanishes. Hence its
+integral over every concentric annulus is zero.
+
+\begin{proposition}[The principal value operator]\label{prop:b-pv}
+Let $H_\varepsilon=\mathbf1_{\{|z|\ge\varepsilon\}}H$ and define
+\[
+ T_\varepsilon f(x)=\int_{|z|\ge\varepsilon}H(z)f(x-z)\,\dd z .
+\]
+For $f\in L^2(\R^2)$,
+$\|T_\varepsilon f\|_2\le C\|f\|_2$ uniformly in $\varepsilon>0$.
+Moreover $T_\varepsilon f\to Tf$ strongly in $L^2$ as
+$\varepsilon\downarrow0$, and $\|Tf\|_2\le C\|f\|_2$. We write
+\[
+ Tf=\operatorname{p.v.}H*f.
+\]
+\end{proposition}
+
+The idea behind the principal value is already visible in one dimension.
+For $f\in C_c^\infty(\R)$, symmetry gives
+\[
+ \int_{|y|\ge\varepsilon}\frac{f(x-y)}{y}\,\dd y
+   =\int_\varepsilon^\infty\frac{f(x-y)-f(x+y)}{y}\,\dd y .
+\]
+The integrand is bounded near zero by $2\|f'\|_\infty$. Cancellation
+allows us to subtract a constant from the data in the planar case too.
+
+\begin{proof}[Partial proof of Proposition~\ref{prop:b-pv}]
+The Fourier estimate used here is
+$\sup_{\varepsilon>0}\|\widehat H_\varepsilon\|_\infty\le C$.
+We take this singular integral estimate as given \cite{SteinHA}.
+Plancherel then yields the uniform $L^2$ bound. It remains to prove
+strong convergence.
+
+For $\varphi\in C_c^\infty(\R^2)$ and $0<\varepsilon<1$, split
+$T_\varepsilon\varphi=T_1\varphi+\psi_\varepsilon$. By cancellation,
+\[
+ \psi_\varepsilon(x)=
+ \int_{\varepsilon\le|z|\le1}
+ H(z)\big(\varphi(x-z)-\varphi(x)\big)\,\dd z.
+\]
+For $0<\varepsilon'<\varepsilon<1$ we obtain
+\begin{align*}
+ |\psi_\varepsilon(x)-\psi_{\varepsilon'}(x)|
+ &\le C\|\nabla\varphi\|_\infty
+       \int_{\varepsilon'\le |z|\le\varepsilon}\frac{|z|}{|z|^2}\,\dd z\\
+ &\le C\|\nabla\varphi\|_\infty(\varepsilon-\varepsilon').
+\end{align*}
+This tends to zero uniformly in $x$. All the functions $\psi_\varepsilon$
+are supported in the fixed compact set
+$\supp\varphi+\overline{B(0,1)}$. Hence $T_\varepsilon\varphi$ is
+Cauchy in $L^2$.
+
+Now choose $\varphi_n\in C_c^\infty$ with $\varphi_n\to f$ in $L^2$.
+The uniform bound gives
+\[
+ \|T_\varepsilon f-T_{\varepsilon'}f\|_2
+ \le 2C\|f-\varphi_n\|_2+
+       \|T_\varepsilon\varphi_n-T_{\varepsilon'}\varphi_n\|_2.
+\]
+First take the upper limit as $\varepsilon,\varepsilon'\downarrow0$,
+then let $n\to\infty$. The Cauchy criterion gives the desired convergence
+and the bound passes to the limit.
+\end{proof}
+
+% Handwritten notes, pp. 69--71.
+\begin{theorem}[Calder\'on--Zygmund estimate {\cite{SteinHA}}]
+For every $1<p<\infty$ the preceding operator extends boundedly to
+$L^p$ and satisfies
+\[
+ \|T\|_{L^p\to L^p}\le C\,\frac{p^2}{p-1}.
+\]
+\end{theorem}
+The endpoint bounds on $L^1$ and $L^\infty$ generally fail. The
+Marcinkiewicz interpolation theorem combines the weak-type $(1,1)$
+and strong-type $(2,2)$ estimates to obtain boundedness for $1<p<2$.
+One uses duality for $p>2$.
+
+\subsection{The distributional derivative at the origin}
+The principal value alone does not give the full velocity gradient.
+For a scalar test function $\varphi\in\D(\R^2)$,
+\begin{align*}
+ \langle\nabla u,\varphi\rangle
+ &=-\int \nabla\varphi(x)\otimes u(x)\,\dd x\\
+ &=-\lim_{\varepsilon\downarrow0}
+   \iint_{|x-y|\ge\varepsilon}
+     \omega(y)\nabla\varphi(x)\otimes K(x-y)\,\dd x\,\dd y .
+\end{align*}
+This truncation is legitimate since $K$ is locally integrable and
+bounded outside the unit ball. Fix $y$ and write $n=(x-y)/\varepsilon$
+on the circle of radius $\varepsilon$ about $y$. The outward normal of
+the integration domain at this circle is $-n$, so integration by parts
+gives
+\begin{align*}
+ &-\int_{|x-y|\ge\varepsilon}
+   \nabla\varphi(x)\otimes K(x-y)\,\dd x\\
+ &\quad=\int_{|x-y|=\varepsilon}
+   \varphi(x)n\otimes K(x-y)\,\dd\sigma(x)
+    +\int_{|x-y|\ge\varepsilon}\varphi(x)H(x-y)\,\dd x .
+\end{align*}
+Since $K(\varepsilon n)=n^\perp/(2\pi\varepsilon)$ and
+$\dd\sigma(x)=\varepsilon\,\dd\sigma(n)$, the boundary term equals
+$A\varphi(y)+O(\varepsilon\|\nabla\varphi\|_\infty)$, where
+\[
+ A=\frac1{2\pi}\int_{S^1}n\otimes n^\perp\,\dd\sigma(n)
+   =\frac12\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Multiply by $\omega(y)$ and integrate over $y$. The boundary error
+tends to zero since $\omega\in L^1$, and the volume term converges
+by Proposition~\ref{prop:b-pv} since $\omega\in L^2$. We conclude that
+\begin{equation}\label{eq:b-cz}
+ \nabla u=A\omega+T\omega,\qquad
+ \|\nabla u\|_p\le C\frac{p^2}{p-1}\|\omega\|_p,\quad 1<p<\infty .
+\end{equation}
+
+% Handwritten notes, pp. 71--73 and 76--77 (mollified initial datum).
+\Needspace{10\baselineskip}
+\section{Existence for bounded vorticity}
+Yudovich's original bounded-vorticity theory \cite{Yudovich} concerned
+bounded domains. On the whole plane, the behaviour of the velocity at
+infinity enters the formulation.
+\begin{theorem}[Global existence in the plane]\label{thm:b-existence}
+Let $u_0\in L^\infty(\R^2;\R^2)$ be divergence free, with
+$\omega_0=\operatorname{curl}u_0\in L^1\cap L^\infty$.
+There exists a global bounded weak Euler solution $u$ with datum $u_0$
+and vorticity $\omega$ satisfying
+\[
+ \|\omega(t)\|_1\le\|\omega_0\|_1,\qquad
+ \|\omega(t)\|_\infty\le\|\omega_0\|_\infty
+\]
+for almost every $t\ge0$. If $\omega_0$ has compact support, then
+$\supp\omega(t)\subset B(0,R(t))$ for some continuous radius $R(t)$.
+\end{theorem}
+
+\textbf{\color{RemarkClay}Proof.}
+We first reduce to $u_0=K*\omega_0$. Indeed,
+$u_0-K*\omega_0$ is bounded, divergence free and curl free, hence
+componentwise harmonic and therefore a constant vector $b$.
+If $v$ is the solution for $K*\omega_0$, the Galilean transformation
+\[
+ u(t,x)=b+v(t,x-bt)
+\]
+restores the original datum. This adds at most $|b|t$ to a support
+radius. In the proof below we use the normalisation $b=0$.
+
+\subsection{Regularising the kernel and projecting the equation}
+\textbf{Step 1. Regularisation.}
+Choose a radial cutoff $\chi\in C_c^\infty(B(0,2))$ with
+$0\le\chi\le1$ and $\chi=1$ on $B(0,1)$. For $0<\varepsilon<1/2$ put
+\[
+ \eta_\varepsilon(x)=(1-\chi(x/\varepsilon))\chi(\varepsilon x),
+ \qquad K_\varepsilon(x)=\eta_\varepsilon(x)K(x).
+\]
+Extended by zero at the origin, $K_\varepsilon\in C_c^\infty$.
+It is divergence free because $\nabla\eta_\varepsilon$ is radial,
+whereas $K$ is tangent to circles. Let $\mu_\varepsilon$ be a
+nonnegative mollifier of mass one supported in $B(0,\varepsilon)$.
+Set $f_\varepsilon=\mu_\varepsilon*\omega_0$. Then
+$f_\varepsilon\to\omega_0$ in every $L^p$ with $1\le p<\infty$.
+We seek solutions of
+\begin{equation}\label{eq:b-regular}
+ \begin{cases}
+ \partial_t\omega_\varepsilon+
+       u_\varepsilon\cdot\nabla\omega_\varepsilon=0,\\
+ u_\varepsilon=K_\varepsilon*\omega_\varepsilon,\qquad
+ \omega_\varepsilon(0)=f_\varepsilon.
+ \end{cases}
+\end{equation}
+The smooth kernel does not remove the nonlinear dependence of the
+velocity on the transported quantity.
+
+% Handwritten notes, pp. 73--77.
+\textbf{Step 2. Spectral approximation.}
+For fixed $\varepsilon$, let $A_N$ be the Fourier cutoff
+\[
+ A_Nf=\mathcal F^{-1}\big(\mathbf1_{\{|\xi|\le N\}}\widehat f\big).
+\]
+It is the $L^2$-orthogonal projection onto the closed subspace
+$L_N^2=\{f\in L^2:\supp\widehat f\subset\overline{B(0,N)}\}$.
+Plancherel gives $A_Nf\to f$ strongly in $L^2$. Consider
+\begin{equation}\label{eq:b-spectral}
+ \begin{cases}
+ \partial_t\omega_N+A_N\diver(u_N\omega_N)=0,\\
+ u_N=K_\varepsilon*\omega_N,\qquad \omega_N(0)=A_N f_\varepsilon .
+ \end{cases}
+\end{equation}
+The projection is suited to $L^2$ estimates. The other $L^p$ bounds
+will come from \eqref{eq:b-regular} only after $N\to\infty$.
+
+The vector field $F_N(w)=-A_N\diver((K_\varepsilon*w)w)$ on $L_N^2$
+is a continuous quadratic map. Indeed,
+$\|K_\varepsilon*w\|_\infty\le\|K_\varepsilon\|_2\|w\|_2$, and for
+$G\in L^2(\R^2;\R^2)$, Plancherel gives
+\[
+ \|A_N\diver G\|_2^2
+  =c_2\int_{|\xi|\le N}|\xi\cdot\widehat G(\xi)|^2\,\dd\xi
+  \le N^2\|G\|_2^2 ,
+\]
+where $c_2=(2\pi)^{-2}$. The underlying bilinear
+map is therefore bounded by
+$N\|K_\varepsilon\|_2\|w\|_2\|z\|_2$ for arguments $w,z$.
+In particular $F_N$ is locally Lipschitz. The Cauchy--Lipschitz theorem
+in the Banach space $L_N^2$ yields a unique maximal solution with
+forward lifetime $T_+$.
+
+Since $A_N$ is self-adjoint, $A_N\omega_N=\omega_N$ and
+$\diver u_N=(\diver K_\varepsilon)*\omega_N=0$, we have
+\begin{align*}
+ \frac12\frac{\dd}{\dd t}\|\omega_N\|_2^2
+ &=-\langle\omega_N,A_N\diver(u_N\omega_N)\rangle\\
+ &=-\int\omega_N\diver(u_N\omega_N)\,\dd x\\
+ &=-\frac12\int u_N\cdot\nabla(\omega_N^2)\,\dd x=0 .
+\end{align*}
+The integration by parts is justified by $\omega_N\in H^1$ and the
+boundedness of $u_N$. Thus
+\[
+ \|\omega_N(t)\|_2=\|A_N f_\varepsilon\|_2\le\|\omega_0\|_2.
+\]
+If $T_+<\infty$, the quadratic bound gives
+$\|\partial_t\omega_N(t)\|_2\le N\|K_\varepsilon\|_2\|\omega_0\|_2^2$.
+Hence $\omega_N(t)$ is Cauchy in $L_N^2$ as $t\uparrow T_+$. Restarting
+the equation at the limit extends the solution beyond $T_+$,
+contradicting maximality. Thus $T_+=\infty$.
+
+% Handwritten notes, pp. 77--81.
+\subsection{Removing the spectral cutoff}
+\textbf{Step 3. The limit as $N\to\infty$.}
+Fix $T>0$. Constants in this step may depend on $\varepsilon$ and
+the datum but are independent of $N$. The smoothness of the kernel gives
+\[
+ \|u_N(t)\|_\infty+\|\nabla u_N(t)\|_\infty
+ \le(\|K_\varepsilon\|_2+\|\nabla K_\varepsilon\|_2)\|\omega_0\|_2.
+\]
+For time regularity, observe that
+\[
+ \|\partial_t\omega_N\|_{H^{-1}}
+ \le\|\diver(u_N\omega_N)\|_{H^{-1}}
+ \le\|u_N\omega_N\|_2\le C_\varepsilon\|\omega_0\|_2^2 .
+\]
+For $g\in H^{-1}$, Fourier inversion and Cauchy--Schwarz yield
+\begin{align*}
+ \|K_\varepsilon*g\|_\infty
+ &\le C\int|\widehat K_\varepsilon(\xi)|\,
+               |\widehat g(\xi)|\,\dd\xi\\
+ &\le C\left(\int(1+|\xi|^2)|\widehat K_\varepsilon|^2\,\dd\xi\right)^{1/2}
+ \left(\int\frac{|\widehat g|^2}{1+|\xi|^2}\,\dd\xi\right)^{1/2}\\
+ &\le C\|K_\varepsilon\|_{H^1}\|g\|_{H^{-1}} .
+\end{align*}
+Apply this to $\partial_tu_N=K_\varepsilon*\partial_t\omega_N$.
+Splitting a space-time increment at $(s,x)$ gives
+\begin{align*}
+ |u_N(t,x)-u_N(s,y)|
+ &\le |t-s|\|\partial_tu_N\|_\infty
+      +|x-y|\|\nabla u_N\|_\infty\\
+ &\le C_\varepsilon(|t-s|+|x-y|).
+\end{align*}
+By Arzel\`a--Ascoli, weak-star compactness and diagonal extraction,
+\begin{align*}
+ u_N&\longrightarrow u_\varepsilon
+       &&\text{locally uniformly on }[0,T]\times\R^2,\\
+ \omega_N&\overset{*}{\rightharpoonup}\omega_\varepsilon
+       &&\text{in } L^\infty(0,T;L^2).
+\end{align*}
+Transferring convolution to the test function identifies
+$u_\varepsilon=K_\varepsilon*\omega_\varepsilon$ in distributions.
+For every vector test function $\Phi$ with compact support $E$,
+\begin{align*}
+ &|\langle u_N\omega_N-u_\varepsilon\omega_\varepsilon,\Phi\rangle|\\
+ &\quad\le\|u_N-u_\varepsilon\|_{L^\infty(E)}
+             \|\omega_N\|_{L^\infty_tL^2_x}\|\Phi\|_{L^1_tL^2_x}\\
+ &\qquad+|\langle\omega_N-\omega_\varepsilon,
+                       u_\varepsilon\cdot\Phi\rangle|\longrightarrow0 .
+\end{align*}
+The second term tends to zero since $u_\varepsilon\cdot\Phi\in L^1_tL^2_x$.
+
+There is one more point in passing to the limit. Testing
+\eqref{eq:b-spectral} against a scalar $\varphi\in
+C_c^\infty([0,T)\times\R^2)$ puts $A_N$ on the gradient of the test
+function. The resulting identity is
+\[
+ \iint\big(\omega_N\partial_t\varphi+
+        u_N\omega_N\cdot A_N\nabla\varphi\big)\,\dd x\,\dd t
+       +\int A_N f_\varepsilon\,\varphi(0)\,\dd x=0.
+\]
+Because $A_N\nabla\varphi\to\nabla\varphi$ in $L^1_tL^2_x$ and
+$u_N\omega_N$ is uniformly bounded in $L^\infty_tL^2_x$, the projection
+error tends to zero. We obtain
+\begin{equation}\label{eq:b-weak-reg}
+ \iint\omega_\varepsilon
+ (\partial_t\varphi+u_\varepsilon\cdot\nabla\varphi)\,\dd x\,\dd t
+       +\int f_\varepsilon\,\varphi(0)\,\dd x=0 .
+\end{equation}
+Diagonal extraction over integer $T$ gives a global solution of
+\eqref{eq:b-regular}. The velocity is
+Lipschitz in space and divergence free, so uniqueness for the linear
+transport equation with this fixed velocity identifies
+$\omega_\varepsilon$ with the solution given by its flow.
+
+% Handwritten notes, pp. 81--86.
+\subsection{Uniform bounds and compactness in space and time}
+\textbf{Step 4. The limit as $\varepsilon\downarrow0$.}
+The flow for \eqref{eq:b-regular} preserves measure. Consequently,
+for every $1\le p\le\infty$,
+\begin{equation}\label{eq:b-conserve}
+ \|\omega_\varepsilon(t)\|_p=\|f_\varepsilon\|_p\le\|\omega_0\|_p .
+\end{equation}
+Set $M=\|\omega_0\|_1+\|\omega_0\|_\infty$.
+By Banach--Alaoglu we may pass to a subsequence converging weak-star
+against both $L^1_tL^1_x$ and $L^1_t C_0(\R^2)$, which are separable.
+The limits are a bounded space-time function and a weak-star measurable,
+essentially bounded family of finite Radon measures. They agree on
+smooth compactly supported tests. The limiting measure therefore has a
+bounded density $\omega$, and the two bounds in
+Theorem~\ref{thm:b-existence} follow by lower semicontinuity.
+We also have $\omega_\varepsilon\overset{*}{\rightharpoonup}\omega$
+in $L^\infty_tL^p_x$ for $1<p<\infty$, by the uniform bounds and
+density of smooth tests.
+
+\textit{Uniform spatial bounds.}
+Since $|K_\varepsilon|\le|K|$, the argument of
+Proposition~\ref{prop:b-velocity} gives $\|u_\varepsilon\|_\infty\le CM$.
+We need the uniform version of \eqref{eq:b-cz},
+\[
+ \|\nabla(K_\varepsilon*f)\|_p\le
+ C\frac{p^2}{p-1}\|f\|_p,\qquad 1<p<\infty.
+\]
+To see why the cutoff does not change the estimate, write
+$h_\varepsilon=\operatorname{curl}K_\varepsilon$.
+Off the origin $\operatorname{curl}K=0$, and $K_\varepsilon$ vanishes
+near the origin. Hence $|h_\varepsilon|\le|\nabla\eta_\varepsilon|\,|K|$.
+The two cutoff annuli give
+\[
+ |h_\varepsilon(x)|\le C\big(
+ \varepsilon^{-2}\mathbf1_{\{\varepsilon\le|x|\le2\varepsilon\}}
+ +\varepsilon^2\mathbf1_{\{1/\varepsilon\le|x|\le2/\varepsilon\}}\big),
+ \qquad \|h_\varepsilon\|_1\le C .
+\]
+For smooth compactly supported $f$ the field $K_\varepsilon*f$ is
+divergence free, decays at infinity and has curl $h_\varepsilon*f$.
+Apply \eqref{eq:b-cz} and Young's inequality, then use density.
+In particular $\|\nabla u_\varepsilon\|_{L^\infty_tL^2_x}\le CM$.
+
+\textit{Uniform time bounds.}
+Since $u_\varepsilon\omega_\varepsilon$ is bounded in
+$L^\infty_tL^2_x$, the equation bounds $\partial_t\omega_\varepsilon$
+in $L^\infty_t\dot H^{-1}_x$. Indeed, in the homogeneous Sobolev norm
+\[
+ \|f\|_{\dot H^s}^2=c_2\int_{\R^2}|\xi|^{2s}|\widehat f(\xi)|^2\,\dd\xi,
+\]
+Plancherel gives $\|\nabla f\|_{\dot H^{-1}}=\|f\|_2$ for $f\in L^2$
+and $\|\diver G\|_{\dot H^{-1}}\le\|G\|_2$ for $G\in L^2$.
+Applying $K_\varepsilon*$ gives
+\[
+ \partial_tu_\varepsilon
+   =-\sum_{j=1}^2\partial_j K_\varepsilon*
+                          (u_{\varepsilon,j}\omega_\varepsilon),
+ \qquad
+ \|\partial_tu_\varepsilon\|_2
+    \le C\|u_\varepsilon\omega_\varepsilon\|_2\le CM^2 .
+\]
+Here we used the uniform spatial estimate with $p=2$.
+
+Uniform $L^2$ control of $u_\varepsilon$ itself would be too much to
+expect in view of the possible $|x|^{-1}$ tail. Instead consider
+\[
+ v_\varepsilon(t)=u_\varepsilon(t)-u_\varepsilon(0)
+            =\int_0^t\partial_su_\varepsilon(s)\,\dd s .
+\]
+For every finite $T$ these differences are bounded in
+$L^\infty(0,T;H^1)\cap W^{1,\infty}(0,T;L^2)$. At the level of the
+limiting velocity with compactly supported vorticity, subtraction
+cancels the time-independent leading term of the expansion at infinity.
+
+\textit{Interpolation and compactness.}
+Fix $0<\theta<1$ and let $g=v_\varepsilon(t)-v_\varepsilon(s)$.
+H\"older's inequality with exponents $1/\theta$ and $1/(1-\theta)$ gives
+\begin{align*}
+ \|g\|_{\dot H^\theta}^2
+ &=c_2\int \big(|\xi|^2|\widehat g(\xi)|^2\big)^\theta
+                     \big(|\widehat g(\xi)|^2\big)^{1-\theta}\,\dd\xi\\
+ &\le\|g\|_{\dot H^1}^{2\theta}\|g\|_2^{2(1-\theta)}.
+\end{align*}
+The gradient bound and the Lipschitz estimate in $L^2$ imply
+\[
+ \|v_\varepsilon(t)-v_\varepsilon(s)\|_{H^\theta}
+       \le C(T,M,\theta)|t-s|^{1-\theta}.
+\]
+Thus the differences are uniformly H\"older continuous in time.
+The compact embedding on bounded balls into $L^2$ and Arzel\`a--Ascoli
+give a subsequence converging in $C([0,T];L^2_{\mathrm{loc}})$.
+
+\begin{remark}[Low frequencies]
+For $s<d/2$, the homogeneous Hilbert space may be realised by tempered
+distributions with locally integrable Fourier transform and finite
+$\dot H^s$ norm. Local integrability near zero follows from
+Cauchy--Schwarz and $\int_{|\xi|\le1}|\xi|^{-2s}\,\dd\xi<\infty$.
+For $0<s<d/2$ this realisation embeds compactly into
+$L^2_{\mathrm{loc}}$. The low-frequency argument breaks down for
+$s=1$ in the plane. The gradient
+seminorm alone cannot control constants, as the sequence $f_n=n$
+illustrates. The Fourier transform of a nonzero constant is a multiple
+of $\delta_0$. Keeping the $L^2$ bound on the differences avoids this
+ambiguity.
+\end{remark}
+
+% Handwritten notes, pp. 86--89. The kernel limit uses pp. 96--97.
+\subsection{Identifying the nonlinear limit}
+First, $u_\varepsilon(0)=K_\varepsilon*f_\varepsilon\to K*\omega_0$
+uniformly. Indeed, the part of $K-K_\varepsilon$ near zero has
+$L^1$ norm $O(\varepsilon)$, while the part at infinity has
+$L^\infty$ norm $O(\varepsilon)$. Convolution with $f_\varepsilon$
+therefore contributes at most $C\varepsilon M$. The term
+$K*(f_\varepsilon-\omega_0)$ tends uniformly to zero by the same
+near and far splitting as in Proposition~\ref{prop:b-velocity}, using
+$K_1\in L^{3/2}$ and $K_2\in L^\infty$ and convergence of the data
+in $L^3\cap L^1$. Thus
+\[
+ u_\varepsilon\longrightarrow u
+       \quad\text{in } C([0,T];L^2_{\mathrm{loc}}(\R^2)).
+\]
+After a further extraction this also holds almost everywhere in space
+and time.
+
+For $\varphi\in C_c^\infty([0,T)\times\R^2)$, the time derivative and
+initial terms in \eqref{eq:b-weak-reg} converge by weak-star convergence
+and convergence of the data. For the nonlinear term use
+\begin{align*}
+ &\left|\iint\nabla\varphi\cdot
+                 (u_\varepsilon\omega_\varepsilon-u\omega)\right|\\
+ &\quad\le\iint|\nabla\varphi|\,|u_\varepsilon-u|\,|\omega_\varepsilon|
+    +\left|\iint(\nabla\varphi\cdot u)(\omega_\varepsilon-\omega)\right|.
+\end{align*}
+The first term tends to zero by local strong convergence and
+\eqref{eq:b-conserve}, and the second by weak-star convergence. We get
+\begin{equation}\label{eq:b-limit}
+ \iint\omega(\partial_t\varphi+u\cdot\nabla\varphi)\,\dd x\,\dd t
+           +\int\omega_0\,\varphi(0)\,\dd x=0 .
+\end{equation}
+
+It remains to show that $u=K*\omega$. Weak-star convergence in time
+does not by itself imply convergence at fixed times. We transfer the
+kernel to a space-time test field $\Phi$. Put $\check K(z)=K(-z)$,
+and use the dot product in convolution with $\Phi$. Then
+\[
+ \langle K_\varepsilon*\omega_\varepsilon,\Phi\rangle
+   =\langle\omega_\varepsilon,\check K_\varepsilon*\Phi\rangle.
+\]
+Split the kernels at $|z|=1$. Dominated convergence gives
+$K_{\varepsilon,1}\to K_1$ in $L^1$ and
+$K_{\varepsilon,2}\to K_2$ in $L^3$. Consequently, by Young's inequality,
+\begin{align*}
+ \|(\check K_{\varepsilon,1}-\check K_1)*\Phi\|_{L^1_tL^1_x}
+ &\le\|K_{\varepsilon,1}-K_1\|_1\|\Phi\|_{L^1_tL^1_x}\to0,\\
+ \|(\check K_{\varepsilon,2}-\check K_2)*\Phi\|_{L^1_tL^3_x}
+ &\le\|K_{\varepsilon,2}-K_2\|_3\|\Phi\|_{L^1_tL^1_x}\to0 .
+\end{align*}
+Pair these limits with the bounds and weak-star convergence in
+$L^\infty_tL^\infty_x$ and $L^\infty_tL^{3/2}_x$, respectively.
+This identifies $u=K*\omega$ in distributions and almost everywhere.
+In particular $\diver u=0$ and $\operatorname{curl}u=\omega$.
+A diagonal extraction in $T$ gives the construction on all of $\R_+$.
+
+% Handwritten notes, pp. 89--93.
+\subsection{Returning to the velocity and controlling the support}
+\textbf{Step 5. The Euler equation.}
+Let $\psi\in C_c^\infty([0,\infty)\times\R^2;\R^2)$ be divergence free.
+We can write $\psi=\nabla^\perp\varphi$ with a smooth compactly
+supported scalar $\varphi$. Indeed, a stream function is spatially
+constant outside a fixed ball containing the spatial support of $\psi$.
+Subtracting this time-dependent constant makes $\varphi$ vanish there
+and also at times when $\psi$ is identically zero.
+
+Use $\varphi$ in \eqref{eq:b-limit}. With our convention for the curl,
+integration by parts gives
+\[
+ \iint\omega\,\partial_t\varphi+\int\omega_0\,\varphi(0)
+   =-\iint u\cdot\partial_t\psi-\int u_0\cdot\psi(0).
+\]
+For a smooth divergence-free velocity, with $\omega=\operatorname{curl}u$,
+\begin{align*}
+ \iint\omega u\cdot\nabla\varphi
+  &=-\iint (u\cdot\nabla\omega)\varphi\\
+  &=-\iint\operatorname{curl}\big((u\cdot\nabla)u\big)\varphi\\
+  &=\iint (u\cdot\nabla)u\cdot\psi
+    =-\iint (u\otimes u):\nabla\psi .
+\end{align*}
+These identities give the same overall sign for the linear and
+nonlinear terms.
+
+To justify the last identity for our solution, first note that the
+kernel splitting also yields
+\[
+ \|u(t)\|_4\le\|K_1\|_1\|\omega(t)\|_4+
+              \|K_2\|_4\|\omega(t)\|_1\le CM .
+\]
+For compactly supported vorticity the same integrability follows from
+boundedness near the support and $O(|x|^{-1})$ decay at infinity.
+Spatial mollification preserves the divergence and commutes with the
+curl. On every finite time interval the mollified velocities converge
+strongly in $L^4_{t,x}$ and the mollified vorticities in $L^2_{t,x}$.
+Thus the products in the first and last integrals converge locally
+in $L^1$. Substitution in \eqref{eq:b-limit} gives precisely the
+weak formulation of Definition~\ref{def:b-weak}.
+
+\textbf{Step 6. Propagation of compact support.}
+Suppose $\supp\omega_0\subset B(0,R_0)$. For the flow
+$X_\varepsilon$ of $u_\varepsilon$,
+\[
+ \partial_t X_\varepsilon(t,x)
+     =u_\varepsilon(t,X_\varepsilon(t,x)),\qquad X_\varepsilon(0,x)=x,
+\]
+we have $\omega_\varepsilon(t,X_\varepsilon(t,x))=f_\varepsilon(x)$.
+Therefore
+\[
+ |X_\varepsilon(t,x)-x|
+ \le\int_0^t\|u_\varepsilon(s)\|_\infty\,\dd s\le CMt,
+\]
+and $\supp\omega_\varepsilon(t)\subset B(0,R_0+\varepsilon+CMt)$.
+Every test function supported where $|x|>R_0+CMt$ pairs to zero
+with $\omega_\varepsilon$ for all sufficiently small $\varepsilon$.
+Passing to the limit confines $\omega(t)$ to the closed ball of radius
+$R_0+CMt$ for almost every $t$. For each spatial test function $\zeta$,
+\eqref{eq:b-limit} gives an absolutely continuous representative of
+$t\mapsto\langle\omega(t),\zeta\rangle$. This extends the support bound
+to every time for the weakly continuous representative. Taking
+$R(t)=R_0+1+CMt$ concludes the proof of
+Theorem~\ref{thm:b-existence}.\hfill$\square$
+
+% Handwritten notes, pp. 93--96. Continuation in c.tex.
+\Needspace{10\baselineskip}
+\section{Uniqueness for bounded vorticity}
+\begin{theorem}[Yudovich uniqueness in the plane]\label{thm:b-yudovich}
+Let $u_0$ satisfy the assumptions of Theorem~\ref{thm:b-existence} and
+suppose $\omega_0$ has compact support. Fix the constant background
+$b=u_0-K*\omega_0$. Among weak Euler solutions satisfying
+\[
+ u=b+K*\omega,\qquad
+ \omega\in L^\infty(0,T;L^1\cap L^\infty)
+\]
+with vorticity supported in a common bounded ball on each finite
+interval $[0,T]$, the solution is unique.
+\end{theorem}
+
+The fixed background excludes spatially constant accelerations. For
+example $u(t,x)=a(t)$, $\pi(t,x)=-a'(t)\cdot x$ solve Euler with zero
+vorticity for any smooth $a$ with $a(0)=0$, all with the same zero
+datum. The argument below adapts Yudovich's 1963 energy method
+\cite{Yudovich}.
+
+\subsection{The energy of a difference}
+As before we work in the frame $b=0$. Let $u_1,u_2$ be two solutions
+with the same datum, and put $w=u_2-u_1$. Each vorticity satisfies
+\eqref{eq:b-limit}. Indeed we can reverse the spatial mollification
+argument of Step~5, using the weak velocity test
+$\psi=\nabla^\perp\varphi$ for any scalar test $\varphi$.
+Choose $\varphi(t,x)=\eta(t)\zeta(x)$, where $\eta\in C_c^\infty([0,T))$
+and $\zeta\in C_c^\infty$ equals one on a neighbourhood of both
+vorticity supports and of $\supp\omega_0$ throughout $[0,T]$. Then
+the transport term vanishes, and both total circulations equal
+$\int\omega_0$ for almost every time. Hence
+\[
+ u_i(t,x)=\frac{x^\perp}{2\pi|x|^2}\int\omega_0
+         +O_T(|x|^{-2}),\qquad w(t,x)=O_T(|x|^{-2}).
+\]
+In particular $w\in L^\infty(0,T;L^2)$ even if each velocity has
+infinite energy. Subtract the equations to obtain
+\[
+ \partial_tw+(u_1\cdot\nabla)w+(w\cdot\nabla)u_2+
+       \nabla(\pi_2-\pi_1)=0,\qquad \diver w=0 .
+\]
+In the energy calculation, the pressure term vanishes by orthogonality
+to divergence-free fields. The transport term cancels, since
+\[
+ \int (u_1\cdot\nabla)w\cdot w\,\dd x
+   =\frac12\int u_1\cdot\nabla|w|^2\,\dd x=0.
+\]
+We obtain the identity
+\begin{equation}\label{eq:b-difference}
+ \frac12\frac{\dd}{\dd t}\|w(t)\|_2^2
+       =-\int (w\cdot\nabla)u_2\cdot w\,\dd x .
+\end{equation}
+For a justification, \eqref{eq:b-cz} gives
+$\nabla u_i\in L^\infty_tL^2_x$, and both velocities are bounded.
+The two convective terms are thus in $L^\infty_tL^2_x$. Testing the
+difference equation in the divergence-free subspace of $L^2$ identifies
+$\partial_t w$ with the negative orthogonal projection of their sum
+onto that subspace. This gives an $L^2$-Lipschitz representative with
+$w(0)=0$ and justifies the energy derivative. A cutoff tending to one
+justifies the spatial integration by parts since $|w|^2\in L^1$.
+
+The direct estimate would give
+\[
+ \frac12\frac{\dd}{\dd t}\|w(t)\|_2^2
+       \le\|\nabla u_2(t)\|_\infty\|w(t)\|_2^2.
+\]
+If $\nabla u_2\in L^1(0,T;L^\infty)$, Gronwall's inequality would imply
+\[
+ \|w(t)\|_2^2\le\|w(0)\|_2^2
+       \exp\left(2\int_0^t\|\nabla u_2(s)\|_\infty\,\dd s\right)=0.
+\]
+Bounded vorticity does not guarantee this Lipschitz bound. Instead,
+\eqref{eq:b-cz} gives finite $L^p$ estimates whose constants grow only
+linearly as $p\to\infty$. The key is to retain this dependence on $p$.
+% ===== chapters/c =====
+% Handwritten notes, pp. 97--100.
+\subsection{The endpoint estimate and bounded mean oscillation}
+The operator taking vorticity
+to the velocity gradient, \(\nabla\nabla^\perp\Delta^{-1}\), is bounded
+on \(L^p\) for \(1<p<\infty\). At the upper endpoint it maps
+\(L^\infty\) to \(\mathrm{BMO}\).
+
+\begin{definition}[Bounded mean oscillation]
+For \(f\in L^1_{\mathrm{loc}}(\R^d)\), write
+\[
+  f_B=\frac1{|B|}\int_B f\,\dd x,\qquad
+  [f]_{\mathrm{BMO}}=\sup_{B}\frac1{|B|}\int_B |f-f_B|\,\dd x ,
+\]
+where the supremum is over all balls. The functions with finite seminorm,
+modulo constants, form the Banach space \(\mathrm{BMO}(\R^d)\).
+\end{definition}
+For example, \(\log|x|\in\mathrm{BMO}(\R^d)\). Every BMO function belongs
+locally to \(L^p\) for every finite \(p\ge1\). The dual of the real
+Hardy space \(\mathcal H^1\subset L^1\) is \(\mathrm{BMO}\)
+\cite{SteinHA}.
+
+\begin{proof}[Conclusion of the uniqueness proof]
+In the common frame with zero background velocity, put
+\(w=u_2-u_1\). In \eqref{eq:b-difference}, replace the
+\(L^\infty\) estimate by a family of estimates for large \(p\).
+For \(p\ge2\) and \(p'=p/(p-1)\), H\"older's inequality and the
+Calder\'on--Zygmund estimate yield
+\begin{align*}
+ \left|\int (w\cdot\nabla)u_2\cdot w\,\dd x\right|
+ &\le \|\nabla u_2\|_p\|w\|_{2p'}^2\\
+ &\le C\frac{p^2}{p-1}\|\omega_2\|_p
+       \|w\|_2^{2/p'}\|w\|_\infty^{2/p}.
+\end{align*}
+Indeed, \(1/(2p')=(1/p')/2+(1/p)/\infty\). By the Biot--Savart estimate,
+\[
+ \|w\|_\infty\le \|u_1\|_\infty+\|u_2\|_\infty
+ \le C\sum_{j=1}^2\|\omega_j\|_{L^1\cap L^\infty}\le CK ,
+\]
+where \(K>0\) bounds the sum of the two vorticity norms on an arbitrary
+fixed interval \([0,T]\). In particular \(\|\omega_2\|_p\le K\). Setting
+\(E(t)=\|w(t)\|_2^2\), we have
+\begin{equation}\label{eq:c-yudovich}
+ E'(t)\le CpK\,K^{2/p}E(t)^{1-1/p}.
+\end{equation}
+The constant \(C\) is independent of \(p\). To avoid division by zero,
+take \(\delta>0\). Then
+\[
+ \frac{\dd}{\dd t}(E+\delta)^{1/p}
+  =\frac1p(E+\delta)^{1/p-1}E'\le CK\,K^{2/p}.
+\]
+Integrating from zero, using \(E(0)=0\), and sending \(\delta\downarrow0\)
+gives
+\[
+ E(t)^{1/p}\le CK\,K^{2/p}t,\qquad
+ E(t)\le K^2(CKt)^p.
+\]
+Let \(p\to\infty\). This forces \(E(t)=0\) for \(t<1/(CK)\).
+If \(T>1/(2CK)\), we can restart at \(t=1/(2CK)\) with identical data.
+The same \(K\) works at each step, so uniqueness holds up to time
+\(\min\{T,j/(2CK)\}\) for every positive integer \(j\), hence on all of
+\([0,T]\).
+\end{proof}
+
+The crucial point is the linear growth \(\|\nabla u\|_p=O(p)\) as
+\(p\to\infty\), which also gives an Osgood modulus of continuity for \(u\).
+\begin{exercise}[Stability]
+Allow different initial velocities with the same background and the
+same circulation, so that \(w(0)\in L^2\).
+Use \eqref{eq:c-yudovich} to bound \(\|w(t)\|_2\) in terms of
+\(\|w(0)\|_2\). For fixed \(K\) and \(t\), show that the bound tends to
+zero as the initial difference tends to zero.
+\end{exercise}
+
+% Handwritten notes, pp. 100--105.
+\chapter{DiPerna--Lions Theory}\label{ch:diperna-lions}
+
+We return to the incompressible transport equation
+\begin{equation}\label{eq:c-transport}
+ \partial_t\rho+u\cdot\nabla\rho=0,\qquad
+ \rho(0,\cdot)=\rho_0,\qquad \diver u=0 .
+\end{equation}
+For \(u\in L^1_T(W^{1,\infty})\), a commutator estimate gave
+well-posedness in \(L^\infty_T(L^q)\). Can one replace the Lipschitz
+condition by \(u\in L^1_T(W^{1,p})\)? This is the starting point of the
+theory of DiPerna and Lions \cite{DiPernaLions}.
+
+\section{An improved commutator estimate}
+Fix a mollifier \(K\in\D(\R^d)\), with \(K\ge0\), \(\int K=1\) and
+\(\supp K\subset B_1=B(0,1)\). Write
+\[
+ K_\eps(y)=\eps^{-d}K(y/\eps),\qquad \rho_\eps=K_\eps*\rho,\qquad
+ C_\eps(u,\rho)=[u\cdot\nabla,K_\eps*]\rho .
+\]
+Convolution is in the space variables. For a weak solution,
+\begin{equation}\label{eq:c-mollified}
+ \partial_t\rho_\eps+u\cdot\nabla\rho_\eps=C_\eps(u,\rho),
+ \qquad \rho_\eps(0)=K_\eps*\rho_0 .
+\end{equation}
+The previous bound was
+\(\|C_\eps(u,\rho)\|_q\le C\|\nabla u\|_\infty\|\rho\|_q\).
+
+\begin{lemma}[Local commutator estimate]\label{lem:c-commutator}
+Let \(u\in W^{1,p}_{\mathrm{loc}}(\R^d)\) be divergence-free and let
+\(\rho\in L^q_{\mathrm{loc}}(\R^d)\), where
+\(1\le p,q\le\infty\) and \(1/r=1/p+1/q\le1\). For \(0<\eps<1\),
+\begin{equation}\label{eq:c-comm-bound}
+ \|C_\eps(u,\rho)\|_{L^r(B_R)}
+ \le C\|\nabla u\|_{L^p(B_{R+1})}\|\rho\|_{L^q(B_{R+1})}.
+\end{equation}
+As \(\eps\downarrow0\) the commutator tends to zero in
+\(L^r_{\mathrm{loc}}\) if \(r<\infty\). If \(p=q=\infty\), the
+convergence holds locally in every finite \(L^s\).
+\end{lemma}
+
+\begin{proof}
+Since \(u\cdot\nabla\rho=\diver(u\rho)\), for almost every \(x\),
+\begin{align*}
+ C_\eps(u,\rho)(x)
+ &=\int (u(x)-u(x-y))\cdot\nabla K_\eps(y)\,\rho(x-y)\,\dd y\\
+ &=\int_{B_1}\frac{u(x)-u(x-\eps z)}{\eps}
+       \cdot\nabla K(z)\,\rho(x-\eps z)\,\dd z .
+\end{align*}
+The difference quotient absorbs the factor \(1/\eps\). Indeed, by
+integration on line segments (or first by smooth approximation),
+\[
+ \frac{u(x)-u(x-\eps z)}{\eps}
+   =\int_0^1(z\cdot\nabla)u(x-s\eps z)\,\dd s .
+\]
+Thus, with \(C_K=\sup_z|z||\nabla K(z)|\),
+\[
+ |C_\eps(u,\rho)(x)|
+ \le C_K\int_{B_1}\int_0^1
+ |\rho(x-\eps z)|\,|\nabla u(x-s\eps z)|\,\dd s\,\dd z .
+\]
+For \(1<q<\infty\), H\"older's inequality in \((z,s)\) bounds this by
+\(C_K A(x)B(x)\), where
+\begin{align*}
+ A(x)&=\Big(\int_{B_1}|\rho(x-\eps z)|^q\,\dd z\Big)^{1/q},\\
+ B(x)&=\Big(\int_{B_1}\int_0^1|\nabla u(x-s\eps z)|^{q'}
+                    \,\dd s\,\dd z\Big)^{1/q'} .
+\end{align*}
+In the integral of \(A^r B^r\) over \(B_R\), the conjugate exponents
+are \(a=q/r\) and \(a'=p/r\), since \(1-r/q=r/p\).
+Moreover \(p\ge q'\) and \(1/q'=1/r'+1/p\), so
+\[
+ B(x)\le |B_1|^{1/r'}
+  \Big(\int_{B_1}\int_0^1|\nabla u(x-s\eps z)|^p
+                        \,\dd s\,\dd z\Big)^{1/p}.
+\]
+Translations of \(B_R\) by either shift lie inside \(B_{R+1}\). Fubini's
+theorem therefore gives \eqref{eq:c-comm-bound}, with essential suprema
+for infinite exponents. Equivalently, including \(q=1,\infty\), one
+can take the \(L^r(B_R)\) norm under the double integral by Minkowski's
+inequality and apply H\"older's inequality in \(x\) directly.
+
+\emph{Convergence for \(q<\infty\).}
+Approximate \(\rho\) on \(B_{R+1}\) in \(L^q\) by smooth functions.
+For a smooth \(\phi\),
+\[
+ C_\eps(u,\phi)=u\cdot(K_\eps*\nabla\phi)-K_\eps*(u\cdot\nabla\phi).
+\]
+Both terms converge to \(u\cdot\nabla\phi\) in \(L^r(B_R)\), since
+\(r\le p\) and \(r<\infty\). The uniform estimate controls the error of
+approximation independently of \(\eps\).
+
+\emph{Convergence for \(q=\infty\).}
+Mollification need not converge in \(L^\infty\). For \(p<\infty\)
+approximate \(u\) by smooth divergence-free \(u_j\) in
+\(W^{1,p}(B_{R+1})\) using convolution. Then
+\begin{align*}
+ \|C_\eps(u,\rho)\|_{L^p(B_R)}
+ &\le C\|\nabla(u-u_j)\|_{L^p(B_{R+1})}
+          \|\rho\|_{L^\infty(B_{R+1})}\\
+ &\quad+\|C_\eps(u_j,\rho)\|_{L^p(B_R)} .
+\end{align*}
+For fixed \(j\) the last term tends to zero by the first case, applied
+with velocity exponent \(\infty\) and density exponent \(p\).
+Take the upper limit in \(\eps\), then let \(j\to\infty\).
+When \(p=\infty\), simply apply the first case with any finite density
+exponent \(s\).
+\end{proof}
+
+
+% Handwritten notes, pp. 106--113.
+\section{Uniqueness for Sobolev velocities}
+
+\begin{theorem}[DiPerna--Lions]\label{thm:c-weak}
+Fix \(T>0\). Suppose \(1\le p,q\le\infty\), \(1/p+1/q\le1\), and
+\[
+ u\in L^1_T(W^{1,p}_{\mathrm{loc}}),\qquad \diver u=0,\qquad
+ \frac{u(t,x)}{1+|x|}\in L^1_T(L^\infty)+L^1_T(L^1).
+\]
+For \(\rho_0\in L^q(\R^d)\) there is a unique weak solution of
+\eqref{eq:c-transport} in \(L^\infty_T(L^q)\).
+\end{theorem}
+
+We focus on uniqueness, referring to \cite{DiPernaLions} for the general
+existence result. For finite \(p\) the commutator in
+\eqref{eq:c-mollified} is controlled in an exponent \(r<q\). Testing
+directly for an \(L^q\) estimate would lose integrability. Instead, we
+transport bounded functions of \(\rho\) that retain enough information to
+recover \(\rho\).
+
+\begin{proof}[Proof of uniqueness]
+Let \(\beta\in C^1(\R)\) with \(\beta,\beta'\in L^\infty\).
+The formal identity
+\[
+ (\partial_t+u\cdot\nabla)\beta(\rho)
+  =\beta'(\rho)(\partial_t+u\cdot\nabla)\rho
+\]
+is justified first for \(\rho_\eps\). In fact
+\(\partial_t\rho_\eps=-K_\eps*\diver(\rho u)\) belongs to
+\(L^1_T(L^\infty_{\mathrm{loc}})\) for fixed \(\eps\). Thus
+\begin{equation}\label{eq:c-chain}
+ (\partial_t+u\cdot\nabla)\beta(\rho_\eps)
+     =\beta'(\rho_\eps) C_\eps(u,\rho).
+\end{equation}
+Choose a cutoff \(0\le\chi\le1\) in \(\D(B_2)\), equal to \(1\) on
+\(B_1\), and put \(\chi_R(x)=\chi(x/R)\).
+Integration by parts in space and integration in time give
+\begin{align*}
+ &\int\chi_R\beta(\rho_\eps(t))\,\dd x
+     -\int\chi_R\beta(K_\eps*\rho_0)\,\dd x\\
+ &\quad=\int_0^t\!\!\int \nabla\chi_R\cdot u\,\beta(\rho_\eps)\,\dd x\,\dd s
+       +\int_0^t\!\!\int \chi_R\beta'(\rho_\eps) C_\eps(u,\rho)\,\dd x\,\dd s .
+\end{align*}
+Almost everywhere, \(\rho_\eps\to\rho\). Boundedness of \(\beta\) gives
+convergence of \(\beta(\rho_\eps)\) to \(\beta(\rho)\) locally in
+\(L^a_t(L^b_x)\) for every finite \(a,b\ge1\), and allows passage to the
+limit in the term with \(u\). For the error, Lemma~\ref{lem:c-commutator}
+gives convergence to zero in \(L^1(B_{2R})\) for almost every time and
+the integrable majorant
+\[
+ C(R)\|\beta'\|_\infty
+     \|\nabla u(s)\|_{L^p(B_{2R+1})}\|\rho(s)\|_{L^q(B_{2R+1})}.
+\]
+Dominated convergence now gives, for almost every \(t\),
+\begin{equation}\label{eq:c-cutoff}
+ \int\chi_R\bigl[\beta(\rho(t))-\beta(\rho_0)\bigr]\,\dd x
+   = \int_0^t\!\!\int\nabla\chi_R\cdot u\,\beta(\rho)\,\dd x\,\dd s .
+\end{equation}
+
+\emph{Case \(1\le q<\infty\).}
+Take nonnegative bounded \(C^1\) truncations \(\beta_n\) with bounded
+derivatives such that
+\[
+  0\le\beta_n(z)\le\min\{|z|^q,2n^q\},\qquad
+  \beta_n(z)\uparrow |z|^q .
+\]
+For instance, take a nondecreasing concave \(C^1\) function \(b\) on
+\([0,\infty)\) equal to the identity on \([0,1]\) and constant,
+at most \(2\), on \([2,\infty)\). For \(q>1\), use
+\(n^q b(|z|^q/n^q)\). For \(q=1\) use
+\(n b((\sqrt{z^2+n^{-2}}-n^{-1})/n)\) to smooth the corner at zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1cm,>=Stealth,font=\small]
+ \draw[->] (-2.45,0)--(2.5,0) node[right] {\(z\)};
+ \draw[->] (0,-.17)--(0,2.1);
+ \draw[CoverGray,densely dashed] (-2.3,1.8)--(2.3,1.8);
+ \draw[CoverGray,densely dashed] (-1,0)--(-1,.9)--(1,.9)--(1,0);
+ \draw[ReferenceRed,very thick] (-2.3,1.55)--(-1.75,1.55)
+    .. controls (-1.36,1.55) and (-1.2,1.26) .. (-1,.9)
+    parabola bend (0,0) (1,.9)
+    .. controls (1.2,1.26) and (1.36,1.55) .. (1.75,1.55)--(2.3,1.55);
+ \node[below] at (-1,0) {\(-n\)};
+ \node[below] at (1,0) {\(n\)};
+ \node[above right] at (0,.9) {\(n^q\)};
+ \node[above right] at (0,1.8) {\(2n^q\)};
+ \node[right,ReferenceRed] at (2.3,1.55) {\(\beta_n\)};
+\end{tikzpicture}
+\end{center}
+
+Since \(\int\beta_n(\rho(t))\le\|\rho(t)\|_q^q\), we have
+\(\beta_n(\rho)\in L^\infty_T(L^1\cap L^\infty)\).
+Write \(u/(1+|x|)=a+b_1\), with \(a\in L^1_T(L^\infty)\) and
+\(b_1\in L^1_T(L^1)\). For \(R\ge1\) the gradient \(\nabla\chi_R\)
+is supported in \(R\le |x|\le2R\), where \(1/R\le3/(1+|x|)\). Hence
+\begin{align*}
+ \left|\int_0^t\!\!\int \nabla\chi_R\cdot u\,\beta_n(\rho)\,\dd x\,\dd s\right|
+ &\le C\int_0^t\|a(s)\|_\infty
+              \int_{|x|\ge R}\!\beta_n(\rho)\,\dd x\,\dd s\\
+ &\quad+C\|\beta_n\|_\infty
+       \int_0^t\!\!\int_{|x|\ge R}|b_1|\,\dd x\,\dd s .
+\end{align*}
+For fixed \(n\), both terms vanish as \(R\to\infty\) by dominated
+convergence. Equation~\eqref{eq:c-cutoff} yields
+\(\int\beta_n(\rho(t))=\int\beta_n(\rho_0)\) for every \(n\) outside
+one null set of times. Monotone convergence gives
+\[
+ \|\rho(t)\|_q=\|\rho_0\|_q \qquad\text{for a.e. }t.
+\]
+
+\emph{Case \(q=\infty\).}
+Recall that for a Lipschitz velocity the differentiated equation reads
+\[
+ (\partial_t+u\cdot\nabla)\partial_j\rho
+   =-\partial_j u\cdot\nabla\rho,\qquad
+ \|\nabla\rho(t)\|_q\le\|\nabla\rho_0\|_q
+    \exp\left(\int_0^t\|\nabla u(s)\|_\infty\,\dd s\right).
+\]
+Here we use duality without requiring a bounded gradient of the dual
+solution. Given \(\phi\in\D([0,T)\times\R^d)\), take a backward solution
+\[
+ \partial_t\psi+u\cdot\nabla\psi=\phi,\qquad \psi(T)=0 .
+\]
+We may take \(\|\psi(t)\|_s\le\int_t^T\|\phi(\tau)\|_s\,\dd\tau\)
+for \(1\le s\le\infty\). Indeed, first replace \(u\) by
+\(u_j=K_{1/j}*u\). On each ball their spatial Lipschitz constants
+belong to \(L^1(0,T)\). The growth assumption gives
+\[
+ \sup_x\frac{|u_j(t,x)|}{1+|x|}
+ \le C_j\bigl(\|a(t)\|_\infty+\|b_1(t)\|_1\bigr),
+ \qquad \frac{u}{1+|x|}=a+b_1
+\]
+with the same decomposition as above. Hence their volume-preserving
+flows exist throughout \([0,T]\). Integration along characteristics
+gives the bounds for \(\psi_j\). As \(u_j\to u\) in \(L^1_T(L^1_{\rm loc})\),
+a weak-star limit in \(L^\infty\) solves the backward equation.
+For each compactly supported smooth spatial test, the pairings with
+\(\psi_j\) are equicontinuous in time by the equation and local
+\(L^1\) convergence of \(u_j\). Thus the bounds pass by duality to
+the distributionally continuous representative, including both traces.
+
+To justify testing with \(\chi_R\psi\), mollify both equations. Besides
+\eqref{eq:c-mollified} we have
+\[
+ (\partial_t+u\cdot\nabla)\psi_\eps
+ =K_\eps*\phi+C_\eps(u,\psi),\qquad\psi_\eps(T)=0 .
+\]
+Both regularizations have locally integrable time derivatives with
+values in \(L^\infty_{\rm loc}\). Applying the product rule and
+integrating by parts, with \(Q=(0,T)\times\R^d\), gives
+\begin{align*}
+ &\int_Q\chi_R\rho_\eps(K_\eps*\phi)\,\dd x\,\dd t
+    +\int\chi_R\psi_\eps(0)\rho_\eps(0)\,\dd x\\
+ &\quad=-\int_Q\nabla\chi_R\cdot u\,\rho_\eps\psi_\eps\,\dd x\,\dd t\\
+ &\qquad\quad-\int_Q\chi_R\bigl(\psi_\eps C_\eps(u,\rho)
+                       +\rho_\eps C_\eps(u,\psi)\bigr)\,\dd x\,\dd t .
+\end{align*}
+Both commutator terms tend to zero by the local estimate and
+boundedness of \(\rho,\psi\). Letting \(\eps\downarrow0\) gives
+\[
+ \int_Q\chi_R\rho\phi+\int\chi_R\psi(0)\rho_0
+     =-\int_Q\nabla\chi_R\cdot u\,\rho\psi .
+\]
+Here \(\rho\psi\in L^\infty_T(L^1\cap L^\infty)\), so the preceding
+tail estimate applies as \(R\to\infty\). Consequently
+\[
+ \left|\int_Q\rho\phi\right|
+ \le\|\rho_0\|_\infty\|\psi(0)\|_1
+ \le\|\rho_0\|_\infty\|\phi\|_{L^1(Q)} .
+\]
+Duality gives \(\|\rho\|_{L^\infty(Q)}\le\|\rho_0\|_\infty\).
+In both cases the estimate applied to the difference of two weak
+solutions proves uniqueness.
+\end{proof}
+
+\begin{remark}[Further endpoint results]
+For bounded solutions Ambrosio \cite{Ambrosio} allows divergence-free
+\(u\in L^1_T(\mathrm{BV}_{\loc})\) with the same growth condition.
+Here the spatial derivative is a measure. A related refinement uses
+the symmetric gradient \(Du=(\nabla u+\nabla u^{\mathsf T})/2\).
+A radial kernel tests only \(z\cdot Du\,z\) since
+\(\nabla K(z)\) is parallel to \(z\).
+\end{remark}
+
+
+% Handwritten notes, pp. 114--120.
+\section{Renormalized solutions}
+Transport of bounded functions \(\beta(\rho)\) makes sense even when
+\(u\rho\) fails to be locally integrable.
+
+\begin{definition}[Admissible functions and \(L^0\)]
+A function \(\beta\in C^1(\R)\) is \emph{admissible} if
+\(\beta,\beta'\in L^\infty(\R)\) and \(\beta\) vanishes in a neighbourhood
+of zero. We use \(L^0(\R^d)\) for the space of measurable, almost
+everywhere finite functions \(f\) such that
+\[
+  |\{x:|f(x)|>\lambda\}|<\infty\qquad\text{for every }\lambda>0.
+\]
+\end{definition}
+
+If \(\beta=0\) on \([-r_*,r_*]\), \(r_*>0\), and \(f\in L^0\), then
+\[
+ \|\beta(f)\|_1\le \|\beta\|_\infty |\{|f|>r_*\}|<\infty .
+\]
+Thus \(\beta(f)\in L^1\cap L^\infty\). For instance, \(1\notin L^0(\R^d)\),
+although every finite measurable function belongs locally to \(L^0\)
+in the sense that \(\mathbf 1_K f\in L^0\) for each compact \(K\).
+
+\begin{definition}[Renormalized transport]\label{def:c-ren}
+Let \(\rho_0\in L^0\) and let \(u\in L^1_T(L^1_{\rm loc})\) be
+divergence-free. A measurable \(\rho\) is a \emph{renormalized solution}
+of \eqref{eq:c-transport} if for every admissible \(\beta\),
+\begin{enumerate}
+ \item \(\beta(\rho)\in L^\infty_T(L^1)\),
+ \item \(\beta(\rho)\) is a weak solution with velocity \(u\) and
+       initial datum \(\beta(\rho_0)\).
+\end{enumerate}
+We write \(\rho\in L^\infty_T(L^0)\) for the first condition imposed
+for every admissible \(\beta\).
+\end{definition}
+
+\Needspace{60mm}
+\begin{proposition}[Comparison with weak solutions]\label{prop:c-ren}
+Suppose \(\rho_0\in L^0\cap L^q\),
+\(\rho\in L^\infty_T(L^0)\cap L^\infty_T(L^q)\),
+and \(u\in L^1_T(L^1_{\rm loc})\) is divergence-free.
+\begin{enumerate}
+ \item If \(u\in L^1_T(L^{q'}_{\rm loc})\), then every renormalized
+ solution in this class is a weak solution.
+ \item If \(u\in L^1_T(W^{1,p}_{\rm loc})\) with \(1/p+1/q\le1\),
+ then every weak solution in this class is renormalized.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first implication choose odd admissible truncations \(\beta_n\)
+such that
+\[
+ \beta_n(z)=
+ \begin{cases}
+  0 & |z|\le 1/(n+1),\\
+  z & 1/n\le |z|\le n,
+ \end{cases}
+ \qquad |\beta_n(z)|\le \min\{|z|,2n\}.
+\]
+Between the indicated intervals one can multiply \(z\) by a smooth cutoff
+increasing from \(0\) to \(1\) as \(|z|\) increases. Beyond \(n\) on the
+positive axis, let the derivative decrease smoothly from \(1\) to \(0\)
+by \(n+1\), then keep \(\beta_n\) constant. This gives nondecreasing
+truncations with \(\beta_m\circ\beta_n=\beta_m\) whenever \(n>m\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=.95cm,>=Stealth,font=\small]
+ \draw[->] (-3.15,0)--(3.2,0) node[right] {\(z\)};
+ \draw[->] (0,-2.62)--(0,2.7) node[above] {\(\beta_n(z)\)};
+ \draw[ChapterBlue,dashed] (-2.47,-2.47)--(2.47,2.47);
+ \foreach \s in {1,-1}{
+   \begin{scope}[xscale=\s,yscale=\s]
+    \draw[CoverGray,densely dotted] (.85,0)--(.85,.85)--(0,.85)
+       (1.9,0)--(1.9,1.9)--(0,1.9);
+    \draw[ReferenceRed,very thick] (0,0)--(.42,0)
+      .. controls (.69,0) and (.66,.66) .. (.85,.85)
+      --(1.9,1.9) .. controls (2.31,2.31) and (2.4,2.31) .. (2.78,2.31)
+      --(3,2.31);
+   \end{scope}
+ }
+ \node[below] at (.85,0) {\(\frac1n\)};
+ \node[below] at (1.9,0) {\(n\)};
+ \node[above] at (-.85,0) {\(-\frac1n\)};
+ \node[above] at (-1.9,0) {\(-n\)};
+\end{tikzpicture}
+\end{center}
+
+For any \(\phi\in\D([0,T)\times\R^d)\),
+\[
+ \int_0^T\!\!\int \beta_n(\rho)(\partial_t\phi+u\cdot\nabla\phi)
+       \,\dd x\,\dd t+\int\beta_n(\rho_0)\phi(0)\,\dd x=0 .
+\]
+We have \(\beta_n(\rho)\to\rho\) pointwise almost everywhere and
+\(|\beta_n(\rho)|\le|\rho|\). The product \(|u||\rho|\) is locally
+integrable by H\"older's inequality, so dominated convergence gives
+the weak equation.
+
+Conversely, for a weak solution and any admissible \(\beta\), integrate
+\eqref{eq:c-chain} against \(\phi\) to obtain
+\begin{align*}
+ &\int_0^T\!\!\int (\partial_t\phi+u\cdot\nabla\phi)\beta(\rho_\eps)
+     \,\dd x\,\dd t+\int\phi(0)\beta(K_\eps*\rho_0)\,\dd x\\
+ &\qquad=-\int_0^T\!\!\int \phi\,\beta'(\rho_\eps)C_\eps(u,\rho)\,\dd x\,\dd t .
+\end{align*}
+The left side converges by bounded pointwise convergence against
+integrable functions. If the spatial support lies in \(B_R\), the absolute
+value of the right side is bounded by
+\[
+ \|\phi\|_\infty\|\beta'\|_\infty
+      \int_0^T\|C_\eps(u,\rho)\|_{L^1(B_R)}\,\dd t .
+\]
+The integrand tends to zero almost everywhere and is dominated by
+\[
+ C(R)\|\nabla u(t)\|_{L^p(B_{R+1})}\|\rho(t)\|_{L^q(B_{R+1})}.
+\]
+Thus \(\beta(\rho)\) is a weak solution with the required data.
+\end{proof}
+
+Weak solutions, allowing the initial data to vary, form a linear space.
+The definition by renormalization is nonlinear. For general
+\(L^0\) data even the integrals in the unrenormalized weak formulation
+may fail to exist. In particular, uniqueness should be proved by
+comparing bounded transforms of two solutions before taking differences.
+
+% Handwritten notes, pp. 120--124.
+\begin{theorem}[Well-posedness in \(L^0\)]\label{thm:c-ren}
+Let \(u\in L^1_T(W^{1,1}_{\rm loc})\) be divergence-free and suppose
+\[
+ \frac{u}{1+|x|}\in L^1_T(L^\infty)+L^1_T(L^1).
+\]
+For every \(\rho_0\in L^0\), equation~\eqref{eq:c-transport} has a unique
+renormalized solution \(\rho\in L^\infty_T(L^0)\).
+\end{theorem}
+
+\begin{proof}
+\emph{Uniqueness.}
+For two solutions \(\rho_1,\rho_2\), the functions
+\(\beta(\rho_1)\) and \(\beta(\rho_2)\) are bounded weak solutions with
+the same initial data \(\beta(\rho_0)\). Theorem~\ref{thm:c-weak}, with
+\(p=1\) and \(q=\infty\), gives equality almost everywhere. Take the
+countable family \(\beta_n\) from Proposition~\ref{prop:c-ren} and let
+\(n\to\infty\) to conclude \(\rho_1=\rho_2\) almost everywhere.
+
+\emph{Existence.}
+Let \(\rho^n\) be the unique bounded weak solution with datum
+\(\beta_n(\rho_0)\in L^1\cap L^\infty\). The chain rule
+\eqref{eq:c-chain} and the commutator limit give the weak equation for
+every bounded \(C^1\) transform of \(\rho^n\) with bounded derivative.
+In particular, for \(n>m\), uniqueness and the nesting of the
+truncations give
+\begin{equation}\label{eq:c-nested}
+  \beta_m(\rho^n)=\rho^m,\qquad
+  \beta_m(\beta_n(\rho_0))=\beta_m(\rho_0).
+\end{equation}
+This consistency concerns the \emph{values} of the functions.
+To recover a finite limit, first note the level-set identity
+\[
+ |\{|\rho^n(t)|>\lambda\}|=|\{|\beta_n(\rho_0)|>\lambda\}|
+ \le|\{|\rho_0|>\lambda\}|,\qquad \lambda>0 .
+\]
+Indeed, approximate \(\mathbf 1_{\{|z|>\lambda\}}\) monotonically by
+nonnegative admissible functions. Each transform \(f\) of \(\rho^n\)
+is a bounded weak solution with datum \(f_0\in L^1\cap L^\infty\).
+In the duality argument above, use
+\(\|\psi(0)\|_\infty\le\|\phi\|_{L^1_T(L^\infty)}\). This gives
+\[
+ \left|\int_0^T\!\!\int_{\R^d} f\phi\,\dd x\,\dd t\right|\le
+     \|f_0\|_1\|\phi\|_{L^1_T(L^\infty)} .
+\]
+Testing with time cutoffs times spatial cutoffs increasing to \(1\)
+gives \(\|f(t)\|_1\le\|f_0\|_1\) for almost every \(t\). Now the tail
+estimate in \eqref{eq:c-cutoff} applies to \(f\) itself and yields
+conservation of its integral. Monotone convergence gives the level-set
+identity for each \(\lambda>0\) and almost every \(t\).
+
+Off a common null set, \eqref{eq:c-nested} makes \(|\rho^n|\)
+nondecreasing, with consistent signs whenever the values are nonzero.
+For positive integer \(\lambda\), the measure of
+\(\{\sup_n|\rho^n|>\lambda\}\) in space-time is bounded by
+\(T|\{|\rho_0|>\lambda\}|\), which tends to zero as \(\lambda\to\infty\).
+Thus the limit \(\rho=\lim_n\rho^n\) is finite almost everywhere, and
+\(\rho^m=\beta_m(\rho)\) by continuity.
+
+For admissible \(\beta\), \(\beta(\rho^n)\to\beta(\rho)\) almost
+everywhere and locally in every finite \(L^s\). The uniform bound
+\(\|\beta\|_\infty\) allows passage to the limit in the weak formulation,
+including the initial term \(\beta(\beta_n(\rho_0))\). Finally, if
+\(\beta=0\) on \([-r_*,r_*]\), conservation of the \(L^1\) norm gives
+\begin{align*}
+ \|\beta(\rho^n(t))\|_1
+   &=\|\beta(\beta_n(\rho_0))\|_1\\
+   &\le\|\beta\|_\infty|\{|\rho_0|>r_*\}|.
+\end{align*}
+The bound is independent of \(n\), so Fatou's lemma gives
+\(\beta(\rho)\in L^\infty_T(L^1)\) as required.
+\end{proof}
+
+% Handwritten notes, pp. 124--127.
+\section{A counterexample to uniqueness}
+In two dimensions a singular incompressible field can drive an entire
+family of trajectories through the origin. Past that point, the incoming
+rays can be paired with the outgoing rays in more than one way.
+
+Choose \(u=\nabla^\perp H=(-\partial_y H,\partial_x H)\), with \(H\)
+constant along the rays in \(|y|>|x|\). One continuous matching across
+the sides of the cones, away from the origin, is
+\[
+ H(x,y)=
+ \begin{cases}
+ -x/|y|,& |y|>|x|,\\
+ -\operatorname{sgn}(x)(1+|x|-|y|),& |x|\ge |y|,\quad x\ne0 .
+ \end{cases}
+\]
+The value at the origin is immaterial. The distributional divergence
+of \(u\) is zero since mixed derivatives commute. The field is locally
+integrable and is given almost everywhere by
+\[
+ u(x,y)=
+ \begin{cases}
+ \displaystyle\left(-\frac{x}{y|y|},-\frac1{|y|}\right),
+                  & |y|>|x|,\\[5pt]
+ (-\operatorname{sgn}(xy),-1),& |y|<|x|.
+ \end{cases}
+\]
+In the vertical cones \(|u|\) is of order \(1/|(x,y)|\) and the
+classical gradient is of order \(1/|(x,y)|^2\), which is locally weak
+\(L^1\) but fails to be locally integrable near zero. This is the critical
+scaling shared by \(L^{1,\infty}\) and \(\dot B^0_{1,\infty}\) in two
+dimensions. The distributional derivative also has jumps across interfaces.
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,>=Stealth,font=\small]
+ \fill[ChapterBlue!6] (-2,2)--(2,2)--(-2,-2)--(2,-2)--cycle;
+ \draw[->,CoverGray] (-3.8,0)--(3.9,0) node[right]{\(x\)};
+ \draw[->,CoverGray] (0,-2.18)--(0,2.36) node[above]{\(y\)};
+ \draw[ChapterBlue,thick] (-2,-2)--(2,2) (-2,2)--(2,-2);
+ \foreach \a in {-.75,-.38,0,.38,.75}{
+   \draw[ReferenceRed,thick,->] (2*\a,2)--(.25*\a,.25);
+   \draw[ReferenceRed,thick,->] (.19*\a,-.19)--(2*\a,-2);
+ }
+ \foreach \s in {1,-1}{
+   \foreach \h in {.55,1.5,2.45}{
+     \draw[ReferenceRed,thick,->] ({\s*(\h+1.08)},1.08)--({\s*\h},0);
+     \draw[ReferenceRed,thick,->] ({\s*\h},0)--({\s*(\h+1.08)},-1.08);
+   }
+ }
+ \fill[CoverInk] (0,0) circle (1.65pt);
+ \node[anchor=west] at (2.15,1.74) {\(y=|x|\)};
+ \node[anchor=west] at (2.15,-1.74) {\(y=-|x|\)};
+\end{tikzpicture}
+\end{center}
+
+For \(y_0>|x_0|\) the incoming trajectory satisfies
+\[
+ y'=-1/y,\qquad x'=-x/y^2,\qquad y(t)^2=y_0^2-2t.
+\]
+When \(x_0\ne0\),
+\[
+ \log\frac{|x(t)|}{|x_0|}=-\int_0^t\frac{\dd s}{y_0^2-2s}.
+\]
+Thus, including \(x_0=0\), up to \(t_*=y_0^2/2\) the flow is
+\[
+ X^t(x_0,y_0)=\left(\frac{x_0}{y_0}\sqrt{y_0^2-2t},
+                         \sqrt{y_0^2-2t}\right).
+\]
+Continue through the origin into the lower cone. For
+\(\sigma\in\{-1,1\}\) two continuations are
+\[
+ X_\sigma^t(x_0,y_0)=
+ \left(\sigma\frac{x_0}{y_0}\sqrt{2t-y_0^2},-\sqrt{2t-y_0^2}\right),
+ \qquad t>t_* .
+\]
+To see why these extend to invertible measure-preserving flows up to null
+sets, use coordinates \(a=x/|y|\), \(b=y|y|/2\) in the two cones.
+The area element is \(\dd a\,\dd b=\dd x\,\dd y\). Time translates \(b\)
+to \(b-t\), and \(a\) stays fixed except for multiplication by \(\sigma\)
+when the trajectory crosses \(b=0\). Outside the cones \(y\) decreases
+at unit speed while the sign of \(x\) and \(|x|-|y|\) are fixed.
+
+Choose \(\theta_0\in\D(\{y>|x|\})\) asymmetric under \(x\mapsto-x\).
+Then
+\[
+ \theta_\sigma(t,x,y)=\theta_0\bigl((X_\sigma^t)^{-1}(x,y)\bigr)
+\]
+gives two distinct weak solutions with identical initial data. Indeed,
+changing variables along either flow reduces the weak equation to
+integration of the time derivative of a test function along the
+absolutely continuous trajectories.
+
+
+% Handwritten notes, pp. 127--131.
+\chapter[Stokes--Transport with Variable Viscosity]{Stokes--Transport\\with Variable Viscosity}\label{ch:stokes}
+
+The Stokes--transport system models the sedimentation of a cloud of
+particles suspended in a viscous fluid. On the unit torus
+\(\T^d=(\R/\Z)^d\), the unknowns are the particle density \(\rho\),
+the fluid velocity \(u\) and the pressure \(\Pi\). Gravity is represented
+by a fixed vector \(g\in\R^d\). Throughout this chapter \(Du\) denotes
+the symmetric strain tensor
+\(Du=(\nabla u+\nabla u^{\mathsf T})/2\). We assume that the viscosity
+\(\nu\in W^{1,\infty}(\R)\) has a Lipschitz representative satisfying
+\[
+  0<\nu_*\le\nu(z)\le\nu^*<\infty .
+\]
+With \(\langle f\rangle=\int_{\T^d}f\,\dd x\), the system reads
+\begin{equation}\label{eq:c-stokes}
+ \begin{cases}
+  \partial_t\rho+u\cdot\nabla\rho=0,\qquad \rho(0)=\rho_0,\\
+  -\diver(\nu(\rho)Du)+\nabla\Pi=(\rho-\langle\rho\rangle)g,\\
+  \diver u=0,\qquad \langle u\rangle=0 .
+ \end{cases}
+\end{equation}
+The subtraction of the mean is necessary for periodic pressure, since
+the spatial integral of the left side of the Stokes equation vanishes.
+Equivalently, one can work with force \(\rho g\) against mean-zero tests,
+or absorb the constant force into an affine part of the pressure.
+
+The constant-viscosity model arises in the dilute limit of microscopic
+particle systems \cite{Hofer,Mecherbet}. The first correction accounts for
+Einstein's effective viscosity, with a dependence of the form
+\(\nu_0(1+c\rho)\) in the dilute regime \cite{HoferSchubert}.
+Our objective is global existence for bounded, uniformly positive
+viscosities. The argument gives no uniqueness result for the coupled
+evolution with general \(\nu\).
+
+\section{Energy estimates and the Stokes operator}
+For smooth solutions the transport equation preserves
+\(\|\rho(t)\|_q=\|\rho_0\|_q\) for \(1\le q\le\infty\).
+Testing the elliptic equation by \(u\) and integrating over the torus
+eliminates the pressure and the constant part of the force, since
+\[
+ \int\nabla\Pi\cdot u=-\int\Pi\,\diver u=0,\qquad
+ \langle\rho\rangle g\cdot\int u=0 .
+\]
+The remaining terms give
+\[
+ \int\rho g\cdot u
+  =\int \nu(\rho)Du:\nabla u
+  =\int \nu(\rho)|Du|^2
+  \ge\nu_*\int|Du|^2 .
+\]
+Here \(A:B=\operatorname{tr}(A^{\mathsf T}B)\). If \(S\) is symmetric
+and \(A\) is skew-symmetric, then
+\(\operatorname{tr}(SA)=\operatorname{tr}((SA)^{\mathsf T})
+=-\operatorname{tr}(AS)=-\operatorname{tr}(SA)\).
+Thus only the symmetric part of \(\nabla u\) contributes.
+
+For divergence-free periodic fields one has the exact identity
+\begin{align*}
+ \int|Du|^2
+  &=\frac14\sum_{j,k}\int(\partial_j u_k+\partial_k u_j)^2\\
+  &=\frac12\int|\nabla u|^2+
+       \frac12\sum_{j,k}\int\partial_k u_j\,\partial_j u_k
+   =\frac12\int|\nabla u|^2 .
+\end{align*}
+Indeed the sum in the second line equals
+\(-\int u\cdot\nabla\diver u=0\). Estimates of the type
+\(\|\nabla u\|_p\le C\|Du\|_p\) for \(1<p<\infty\) are Korn inequalities.
+
+From here on, \(d=3\). The Sobolev and Poincar\'e inequalities give
+\(\|u\|_6\le C\|\nabla u\|_2\) for mean-zero \(u\). Hence
+\begin{align*}
+ \tfrac12\nu_*\|\nabla u\|_2^2
+ &\le |g|\,\|\rho\|_{6/5}\|u\|_6
+ \le C|g|\,\|\rho\|_{6/5}\|\nabla u\|_2\\
+ &\le \frac{C^2|g|^2}{2\eps}\|\rho\|_{6/5}^2
+       +\frac{\eps}{2}\|\nabla u\|_2^2 .
+\end{align*}
+In the last line we applied Young's inequality to
+\(\sqrt\eps\,\|\nabla u\|_2\) and \(C|g|\,\|\rho\|_{6/5}/\sqrt\eps\).
+Choosing \(\eps=\nu_*/2\) and absorbing yields
+\begin{equation}\label{eq:c-stokes-energy}
+ \|u(t)\|_{H^1}\le \frac{C|g|}{\nu_*}\|\rho(t)\|_{6/5}
+                =\frac{C|g|}{\nu_*}\|\rho_0\|_{6/5}.
+\end{equation}
+The conjugate exponents \(6\) and \(6/5\) just suffice to make the
+nonlinear flux \(\rho u\) integrable.
+
+% Handwritten notes, pp. 131--133.
+\begin{proposition}[The stationary Stokes problem]\label{prop:c-stokes}
+Set
+\[
+ X=\{\phi\in H^1(\T^3;\R^3):\diver\phi=0,\ \langle\phi\rangle=0\}.
+\]
+Given \(\rho\in L^{6/5}(\T^3)\), there is a unique \(u=S[\rho]\in X\)
+satisfying
+\begin{equation}\label{eq:c-stokes-weak}
+ \int_{\T^3}\nu(\rho)Du:D\phi\,\dd x
+    =\int_{\T^3}\rho g\cdot\phi\,\dd x\qquad(\phi\in X).
+\end{equation}
+It satisfies \(\|u\|_{H^1}\le C\|\rho\|_{6/5}\).
+\end{proposition}
+
+\begin{proof}
+The Hilbert space \(X\) has equivalent norms \(\|\cdot\|_{H^1}\) and
+\(\|\nabla\cdot\|_2\). The bilinear form on the left of
+\eqref{eq:c-stokes-weak} is bounded by the upper viscosity bound and
+coercive by the preceding calculation. The inclusion \(L^{6/5}\subset
+H^{-1}\) follows by duality from \(H^1\subset L^6\). Indeed for smooth \(f\),
+\[
+ \|f\|_{H^{-1}}
+  =\sup_{\|\phi\|_{H^1}\le1}\left|\int f\phi\right|
+  \le\|f\|_{6/5}\sup_{\|\phi\|_{H^1}\le1}\|\phi\|_6
+  \le C\|f\|_{6/5},
+\]
+and density extends the bound. Lax--Milgram gives the desired result.
+
+Equivalently, on \(X\) minimize
+\[
+ J(\phi)=\frac12\int\nu(\rho)|D\phi|^2\,\dd x
+                   -\int\rho g\cdot\phi\,\dd x .
+\]
+The same estimates show that \(J\) is continuous, coercive and strictly
+convex. It is weakly lower semicontinuous and has a unique minimizer.
+Its Euler equation is exactly \eqref{eq:c-stokes-weak}.
+\end{proof}
+
+\begin{definition}[Weak Stokes--transport solution]
+For \(\rho_0\in L^{6/5}(\T^3)\), a weak solution of
+\eqref{eq:c-stokes} is a density \(\rho\in L^\infty_t(L^{6/5})\)
+solving the transport equation weakly with initial datum \(\rho_0\)
+and velocity \(u(t)=S[\rho(t)]\) for almost every \(t\).
+\end{definition}
+For a prescribed density the elliptic problem is linear in \(u\).
+The dependence of the coefficient on \(\rho\) generally makes the map
+\(S:L^{6/5}\to X\) nonlinear.
+
+% Handwritten notes, pp. 134--135.
+\section{Global existence at the critical exponent}
+\begin{theorem}[After Cobb and Lacour]\label{thm:stokes-existence}
+For every \(\rho_0\in L^{6/5}(\T^3)\) there exists a global weak
+solution of \eqref{eq:c-stokes} satisfying
+\[
+ \|\rho\|_{L^\infty_t(L^{6/5})}\le\|\rho_0\|_{6/5},\qquad
+ \|u\|_{L^\infty_t(H^1)}\le C\|\rho_0\|_{6/5}.
+\]
+\end{theorem}
+We adapt the argument of Cobb and Lacour \cite[Theorem~2]{CobbLacour}
+to uniformly positive viscosity and linear dependence of the stress
+on \(Du\). The lower bound \(\nu_*>0\) gives coercivity even where
+\(\rho=0\), so no integrability assumption on \(1/\rho_0\) is needed here.
+
+\subsection{Approximation and weak compactness}
+In this chapter \(K_n\) denotes the periodization of the mollifier
+\(n^3K(n\,\cdot)\) at scale \(1/n\) on \(\T^3\).
+Smooth the initial density and the transporting velocity only, setting
+\begin{equation}\label{eq:stokes-reg}
+ \begin{cases}
+  \partial_t\rho_n+u_n\cdot\nabla\rho_n=0,\quad
+                       \rho_n(0)=K_n*\rho_0,\\
+  u_n=K_n*v_n,\\
+  -\diver(\nu(\rho_n)Dv_n)+\nabla\Pi_n
+                      =(\rho_n-\langle\rho_n\rangle)g,\\
+  \diver v_n=0,\qquad \langle v_n\rangle=0 .
+ \end{cases}
+\end{equation}
+Thus \(v_n=S[\rho_n]\), while \(u_n\) is the field in the transport
+equation. The system is still nonlinear.
+
+\begin{lemma}[Regularized solutions]\label{lem:c-reg}
+For each \(n\ge1\) the system \eqref{eq:stokes-reg} has a global
+solution \((\rho_n,u_n,v_n)\) with
+\begin{align*}
+ \|\rho_n\|_{L^\infty_t(L^{6/5})}&\le \|\rho_0\|_{6/5},\\
+ \|u_n\|_{L^\infty_t(H^1)}
+   &\le\|v_n\|_{L^\infty_t(H^1)}\le C\|\rho_0\|_{6/5}.
+\end{align*}
+\end{lemma}
+The construction is given in Section~\ref{sec:stokes-galerkin}.
+We first use the lemma to prove Theorem~\ref{thm:stokes-existence}.
+On any finite interval \([0,T]\), extraction gives
+\[
+ \rho_n\overset{*}{\rightharpoonup}\rho
+   \ \text{in } L^\infty_T(L^{6/5}),\qquad
+ (u_n,v_n)\overset{*}{\rightharpoonup}(u,v)
+   \ \text{in } L^\infty_T(H^1\times H^1).
+\]
+These limits alone do not identify the products \(\rho_nu_n\)
+and \(\nu(\rho_n)Dv_n\). We obtain compactness of the density by first
+transporting bounded functions of it.
+
+
+% Handwritten notes, pp. 135--139.
+\subsection{Transport of a bounded function and its square}
+Fix \(\beta\in C^1(\R)\) with \(\beta,\beta'\) bounded and set
+\(b_n=\beta(\rho_n)\). The spatial regularity of \(u_n\) gives
+\[
+  \partial_tb_n+\diver(b_nu_n)=0,\qquad
+  b_n(0)=\beta(K_n*\rho_0).
+\]
+The same is true of \(b_n^2\), with the squared initial data. Along a
+subsequence, writing \(Q_T=(0,T)\times\T^3\), we have
+\[
+ b_n\overset{*}{\rightharpoonup}b,\qquad
+ b_n^2\overset{*}{\rightharpoonup}h
+ \qquad\text{in }L^\infty(Q_T).
+\]
+\Needspace{47mm}
+The key is to identify \(h\) with \(b^2\). We compare the two routes to the
+transport equation for the square.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \node (A) at (0,1.8) {\(b_n=\beta(\rho_n)\)};
+ \node (B) at (6,1.8) {\(b_n^2\)};
+ \node (C) at (0,0) {\(b\)};
+ \node (D) at (6,0) {\(b^2=h\)};
+ \draw[->,ChapterBlue] (A)--node[above,text=black]{square} (B);
+ \draw[->,ChapterBlue] (A)--node[left,text=black]{weak-star} (C);
+ \draw[->,ChapterBlue] (B)--node[right,text=black]{weak-star} (D);
+ \draw[->,ChapterBlue] (C)--node[below,text=black]{renormalization and uniqueness} (D);
+\end{tikzpicture}
+\end{center}
+
+\emph{Compactness in a negative Sobolev norm.}
+The sequence \(b_n\) is bounded in \(L^\infty_T(L^2)\), and
+\[
+ \|\partial_t b_n\|_{L^\infty_T(H^{-1})}
+ \le\|b_nu_n\|_{L^\infty_T(L^2)}
+ \le C\|\beta\|_\infty\|\rho_0\|_{6/5}.
+\]
+For \(0<\theta<1\), interpolation yields a uniform bound in
+\(C^{0,\theta}([0,T];H^{-\theta})\). In fact, for
+\(f=b_n(t)-b_n(s)\), H\"older's inequality on Fourier coefficients
+at frequencies \(\xi\in2\pi\Z^3\) gives
+\begin{align*}
+ \|f\|_{H^{-\theta}}^2
+ &=\sum_\xi
+   \left((1+|\xi|^2)^{-1}|\widehat f(\xi)|^2\right)^\theta
+   \left(|\widehat f(\xi)|^2\right)^{1-\theta}\\
+ &\le\|f\|_{H^{-1}}^{2\theta}\|f\|_2^{2(1-\theta)} .
+\end{align*}
+Consequently
+\[
+ \|f\|_{H^{-\theta}}\le
+   |t-s|^\theta\|\partial_tb_n\|_{L^\infty_T(H^{-1})}^\theta
+          \bigl(2\|b_n\|_{L^\infty_T(L^2)}\bigr)^{1-\theta}.
+\]
+The compact embedding \(H^{-\theta}(\T^3)\hookrightarrow H^{-1}(\T^3)\)
+and Arzel\`a--Ascoli give, after extraction,
+\[
+  b_n\longrightarrow b\quad\text{in }C([0,T];H^{-1}).
+\]
+
+\emph{Passage to the transport equation.}
+For a smooth test field \(\phi\) supported in \([0,T)\times\T^3\),
+\begin{align*}
+ |\langle b_nu_n-bu,\phi\rangle|
+ &\le \|b_n-b\|_{L^\infty_T(H^{-1})}\|u_n\cdot\phi\|_{L^1_T(H^1)}\\
+ &\quad+|\langle u_n-u,b\phi\rangle| \longrightarrow0 .
+\end{align*}
+The second term tends to zero since \(b\phi\in L^1_T(H^{-1})\).
+The initial values converge to \(\beta(\rho_0)\) by bounded convergence.
+Repeating the argument with \(b_n^2\) gives
+\[
+ \begin{cases}
+  \partial_t b+u\cdot\nabla b=0,\\ b(0)=\beta(\rho_0),
+ \end{cases}
+ \qquad
+ \begin{cases}
+  \partial_t h+u\cdot\nabla h=0,\\ h(0)=\beta(\rho_0)^2 .
+ \end{cases}
+\]
+
+\emph{Identification of the square.}
+Mollify the equation for \(b\) and multiply by \(2b_\eps\). Then
+\[
+ \partial_t b_\eps^2+u\cdot\nabla b_\eps^2
+    =2b_\eps C_\eps(u,b),\qquad
+ b_\eps^2(0)=(K_\eps*\beta(\rho_0))^2 .
+\]
+The periodic version of Lemma~\ref{lem:c-commutator} gives
+\[
+ \|b_\eps C_\eps(u,b)\|_1\le C\|\beta\|_\infty^2\|\nabla u\|_2
+\]
+and convergence of the left side to zero for almost every time.
+The right side is integrable in time. Since \(b_\eps^2\to b^2\) almost
+everywhere and in each finite \(L^s(Q_T)\), the limit \(b^2\) satisfies
+the same initial value problem as \(h\). The periodic form of
+Theorem~\ref{thm:c-weak} applies because \(u\in L^\infty_T(H^1)\) and
+both solutions are bounded. Hence \(h=b^2\).
+
+Testing the weak-star convergence of the squares against \(1\) on
+\(Q_T\) shows \(\|b_n\|_{L^2(Q_T)}^2\to\|b\|_{L^2(Q_T)}^2\).
+In this Hilbert space,
+\[
+ \|b_n-b\|_2^2=\|b_n\|_2^2+\|b\|_2^2-2\langle b_n,b\rangle
+       \longrightarrow0 .
+\]
+Thus, for each fixed \(\beta\), the transformed densities converge
+strongly in \(L^2(Q_T)\) along a subsequence that may depend on \(\beta\).
+After a further extraction the convergence holds almost everywhere.
+
+% Handwritten notes, pp. 139--143.
+\subsection{From truncations to the density}
+\begin{definition}[Convergence in measure]
+A sequence \(f_n\) converges in measure to \(f\) on \(Q_T\) if for all
+\(\eps>0\),
+\[
+  |\{(t,x)\in Q_T:|f_n(t,x)-f(t,x)|\ge\eps\}|\longrightarrow0 .
+\]
+\end{definition}
+
+\begin{proposition}[Cauchy criterion]
+A sequence of measurable functions on \(Q_T\) converges in measure to
+some finite measurable function if and only if for every \(\eps>0\),
+\[
+ \lim_{N\to\infty}\sup_{m,n\ge N}
+     |\{|f_n-f_m|\ge\eps\}|=0 .
+\]
+Convergence in measure implies almost everywhere convergence along a
+subsequence.
+\end{proposition}
+
+For each integer \(k\ge1\) choose a bounded \(C^1\) function
+\(\beta_k\) with bounded derivative equal to \(1\) on \([-k,k]\) and
+\(\beta_k(0)=0\). By a diagonal extraction the preceding strong
+convergence holds for every \(\beta_k\) on a common subsequence.
+Since \(\beta_k(z)=z\) for \(|z|\le k\),
+\begin{align*}
+ |\{|\rho_n-\rho_m|\ge\eps\}|
+ &\le |\{|\beta_k(\rho_n)-\beta_k(\rho_m)|\ge\eps\}|\\
+ &\quad+|\{|\rho_n|>k\}|+|\{|\rho_m|>k\}| .
+\end{align*}
+The first term tends to zero for fixed \(k\). For the second,
+Markov's inequality and Lemma~\ref{lem:c-reg} give
+\[
+ |\{|\rho_n|>k\}|
+ \le k^{-6/5}\int_0^T\|\rho_n(t)\|_{6/5}^{6/5}\,\dd t
+ \le T k^{-6/5}\|\rho_0\|_{6/5}^{6/5}.
+\]
+The third term has the same bound. First let \(m,n\to\infty\), then
+let \(k\to\infty\). The Cauchy criterion gives, up to extraction,
+\(\rho_n\to\gamma\) almost everywhere. We still have to identify
+\(\gamma\) with the weak-star limit \(\rho\).
+
+\begin{proposition}[Identification of limits]
+Suppose \(1<q<r<\infty\), \(f_n\rightharpoonup f\) in
+\(L^r_T(L^q)\) and \(f_n\to g_1\) almost everywhere on \(Q_T\).
+Then \(f=g_1\) almost everywhere.
+\end{proposition}
+\begin{proof}
+Apply Mazur's lemma \cite[Corollary~3.8]{Brezis} to each tail of the
+sequence. There are convex combinations
+\[
+ R_n=\sum_{k=n}^{A_n}\lambda_{n,k}f_k,\qquad
+ \lambda_{n,k}\ge0,\quad\sum_{k=n}^{A_n}\lambda_{n,k}=1,
+ \qquad R_n\longrightarrow f\ \text{in }L^r_T(L^q).
+\]
+At each point of convergence to \(g_1\),
+\[
+ |R_n-g_1|\le\sum_{k=n}^{A_n}\lambda_{n,k}|f_k-g_1|
+       \le\sup_{k\ge n}|f_k-g_1|\longrightarrow0 .
+\]
+Strong convergence gives a subsequence converging almost everywhere to
+\(f\), proving the claim.
+\end{proof}
+On the finite interval \((0,T)\), weak-star convergence in
+\(L^\infty_T(L^{6/5})\) implies weak convergence in \(L^2_T(L^{6/5})\).
+The proposition therefore gives \(\gamma=\rho\).
+
+% Handwritten notes, pp. 143--146.
+\subsection{Strong convergence and passage to the limit}
+Almost everywhere convergence suffices for the bounded viscosity
+coefficient. To pass to the flux against velocities bounded only in
+\(L^\infty_T(L^6)\), we need strong convergence at exponent \(6/5\).
+
+\begin{lemma}[Uniform convexity]\label{lem:c-uniform}
+If \(X\) is uniformly convex, \(f_n\rightharpoonup f\) in \(X\)
+and \(\|f_n\|_X\to\|f\|_X\), then \(\|f_n-f\|_X\to0\).
+In particular this holds in \(L^p\) for \(1<p<\infty\).
+See \cite[Lemma~3.1.6]{Zheng}.
+\end{lemma}
+
+For almost every \(t\), incompressibility gives
+\[
+ \|\rho_n(t)\|_{6/5}=\|K_n*\rho_0\|_{6/5}
+             \longrightarrow \|\rho_0\|_{6/5}.
+\]
+We must show that the limit density has this same norm.
+For every bounded \(C^1\) transform with bounded derivative,
+\(\beta(\rho_n)\to\beta(\rho)\) almost everywhere, hence strongly in
+all finite \(L^s(Q_T)\). Passing to the weak equation for this transform
+as above shows that \(\beta(\rho)\) solves the transport equation with
+initial datum \(\beta(\rho_0)\). In particular \(\rho\) is renormalized.
+Take bounded increasing truncations of \(|z|^{6/5}\) as in the proof of
+Theorem~\ref{thm:c-weak}. Integrating on the torus and taking the
+monotone limit gives
+\[
+ \|\rho(t)\|_{6/5}=\|\rho_0\|_{6/5}\quad\text{for a.e. }t .
+\]
+Consequently \(\|\rho_n\|_{L^{6/5}(Q_T)}^{6/5}\) converges to
+\(T\|\rho_0\|_{6/5}^{6/5}=\|\rho\|_{L^{6/5}(Q_T)}^{6/5}\).
+Since the weak-star convergence implies weak convergence in
+\(L^{6/5}(Q_T)\), Lemma~\ref{lem:c-uniform} yields
+\begin{equation}\label{eq:c-density-strong}
+ \rho_n\longrightarrow\rho\qquad\text{strongly in }L^{6/5}(Q_T).
+\end{equation}
+
+For smooth scalar tests \(\phi\) supported in \([0,T)\times\T^3\) and
+smooth vector tests \(\psi\) with \(\psi(t)\in X\), the approximate
+equations read
+\begin{align*}
+ \int_{Q_T}\rho_n(\partial_t\phi+u_n\cdot\nabla\phi)\,\dd x\,\dd t
+    +\int_{\T^3}(K_n*\rho_0)\phi(0)\,\dd x&=0 ,\\
+ \int_{Q_T}\nu(\rho_n)Dv_n:D\psi\,\dd x\,\dd t
+    &=\int_{Q_T}\rho_n g\cdot\psi\,\dd x\,\dd t .
+\end{align*}
+To identify the transport term, take a smooth vector field \(\Phi\).
+We have
+\begin{align*}
+ \left|\int_{Q_T}(\rho_nu_n-\rho u)\cdot\Phi\right|
+ &\le\|\rho_n-\rho\|_{L^{6/5}(Q_T)}
+        \|u_n\cdot\Phi\|_{L^6(Q_T)}\\
+ &\quad+\left|\int_{Q_T}\rho(u_n-u)\cdot\Phi\right|\longrightarrow0 .
+\end{align*}
+The first term vanishes by \eqref{eq:c-density-strong} and the uniform
+\(H^1\) estimate. The second vanishes by weak-star convergence since
+\(\rho\Phi\in L^1_T(H^{-1})\). The same argument gives
+\(\rho_nv_n\to\rho v\) distributionally. By continuity and boundedness
+of \(\nu\), dominated convergence gives
+\[
+ \nu(\rho_n)\to\nu(\rho)\quad\text{in }L^s(Q_T),\qquad 1\le s<\infty .
+\]
+Taking \(s=2\) and using \(Dv_n\rightharpoonup Dv\) in \(L^2(Q_T)\)
+gives the limiting stress \(\nu(\rho)Dv\).
+
+Finally put \(\widetilde K_n(x)=K_n(-x)\). For smooth \(\Phi\),
+\[
+ \int_{Q_T} u_n\cdot\Phi
+    =\int_{Q_T}v_n\cdot(\widetilde K_n*\Phi)
+    \longrightarrow\int_{Q_T}v\cdot\Phi .
+\]
+The left side tends to \(\int_{Q_T}u\cdot\Phi\), hence \(u=v\).
+Test the limiting Stokes identity with products of scalar time tests and
+elements of a countable dense family of smooth fields in \(X\).
+Outside a single null set of times, continuity in the spatial test
+extends the identity to all of \(X\). Thus \(u(t)=S[\rho(t)]\) almost
+everywhere. A diagonal choice over integer \(T\) gives the global solution.
+The bounds pass to the limit by weak-star lower semicontinuity,
+completing the proof of Theorem~\ref{thm:stokes-existence}. \hfill\(\square\)
+
+\begin{remark}[Why the endpoint matters]
+With \(\rho_0\in L^{6/5+\delta}\) for some \(\delta>0\), the extra
+integrability would give uniform integrability of \(|\rho_n|^{6/5}\)
+on each \(Q_T\). At the critical exponent, conservation of the limiting
+norm provides the missing strong convergence.
+\end{remark}
+% ===== chapters/d =====
+% Handwritten notes, pp. 147--150.
+\Needspace{98mm}
+\section{Existence for the regularized system}\label{sec:stokes-galerkin}
+
+To prove Lemma~\ref{lem:c-reg}, fix the smoothing index \(n\) in
+\eqref{eq:stokes-reg}. We first solve a finite-dimensional
+system and then remove its Fourier cutoff while keeping \(n\) fixed.
+
+\subsection{Galerkin approximation}
+Let \(E_N\) be the orthogonal projection in \(L^2(\T^3)\) given by
+\[
+  \widehat{E_N f}(\xi)=\mathbf{1}_{\{|\xi|\le N\}}\widehat f(\xi),
+  \qquad X_N=E_N L^2(\T^3).
+\]
+We work with real trigonometric polynomials. Write
+\(\langle f\rangle\) for the spatial mean and use the mean-zero
+normalization for the Stokes velocity. The second approximation is
+\[
+ \begin{cases}
+  \partial_t\rho_N+E_N\diver(\rho_Nu_N)=0,\\
+  u_N=K_n*v_N,\\
+  -\diver(\nu(\rho_N)Dv_N)+\nabla\Pi_N
+      =(\rho_N-\langle\rho_N\rangle)g,\\
+  \diver v_N=0,\quad\langle v_N\rangle=0,\quad
+       \rho_N(0)=E_N(K_n*\rho_0).
+ \end{cases}
+\]
+The mean of the density is conserved. For mean-zero data the force
+is simply \(\rho_Ng\). With \(S[\rho]\) denoting the Stokes velocity
+associated with \(\rho\), the equation in \(X_N\) reads
+\[
+  \partial_t\rho_N=F_N(\rho_N),\qquad
+  F_N(a)=-E_N\diver\big(a(K_n*S[a])\big).
+\]
+
+\begin{lemma}[Dependence of the Stokes velocity on the density]
+The map \(S\colon X_N\to H^1(\T^3)\) is locally Lipschitz when \(X_N\)
+carries the \(L^2\) norm.
+\end{lemma}
+\begin{proof}
+Let \(v_i=S[\rho_i]\), \(w=v_2-v_1\) and \(a=\rho_2-\rho_1\).
+Subtracting the two Stokes equations gives, in the weak sense,
+\begin{align*}
+ -\diver(\nu(\rho_2)Dw)+\nabla(\Pi_2-\Pi_1)
+  &=(a-\langle a\rangle)g\\
+  &\quad+\diver\big((\nu(\rho_2)-\nu(\rho_1))Dv_1\big).
+\end{align*}
+Testing against \(w\) eliminates the pressure and the constant part of
+the force. Integration by parts gives
+\[
+ \int_{\T^3}\nu(\rho_2)|Dw|^2
+  =\int_{\T^3}a\,g\cdot w
+    -\int_{\T^3}(\nu(\rho_2)-\nu(\rho_1))Dv_1:Dw.
+\]
+By coercivity and Korn's inequality the left side controls
+\(\|w\|_{H^1}^2\). The first term is bounded in absolute value by
+\(C\|a\|_{6/5}\|w\|_6\le C\|a\|_{6/5}\|w\|_{H^1}\).
+Since \(\nu\in W^{1,\infty}(\R)\), the second is bounded by
+\[
+ \|\nu'\|_\infty\|a\|_\infty\|Dv_1\|_2\|Dw\|_2
+ \le C_N\|a\|_2\|\rho_1\|_{6/5}\|w\|_{H^1}.
+\]
+Here we used the Stokes energy estimate and the equivalence of norms
+on \(X_N\). Combining the bounds yields
+\[
+  \|v_2-v_1\|_{H^1}
+   \le C_N(1+\|\rho_1\|_{6/5})\|\rho_2-\rho_1\|_2 .
+ \qedhere
+\]
+\end{proof}
+
+Thus \(F_N\) is locally Lipschitz. The Cauchy--Lipschitz theorem gives
+a maximal solution on \([0,T_N)\). Since \(E_N\) is self-adjoint,
+\(E_N\rho_N=\rho_N\) and \(\diver u_N=0\), we have
+\[
+ \frac12\frac{\dd}{\dd t}\|\rho_N\|_2^2
+ =-\int_{\T^3}\rho_N u_N\cdot\nabla\rho_N=0.
+\]
+Consequently \(\|\rho_N(t)\|_2=\|\rho_N(0)\|_2\le\|K_n*\rho_0\|_2\).
+A bounded solution in \(X_N\) extends globally, so \(T_N=\infty\).
+
+\subsection{Removal of the Fourier cutoff}
+On any fixed interval \([0,T]\) we have uniform bounds in \(N\),
+\[
+ \rho_N\ \text{in } L^\infty_T L^2,\qquad
+ v_N\ \text{in } L^\infty_T H^1,\qquad
+ u_N=K_n*v_N\ \text{in } L^\infty_T H^k
+ \quad(k\in\N).
+\]
+The constants may depend on \(n\). For \(j=1,2,3\) differentiate
+the projected equation in space to obtain
+\[
+ \partial_t\partial_j\rho_N+E_N(u_N\cdot\nabla\partial_j\rho_N)
+ =-E_N(\partial_j u_N\cdot\nabla\rho_N).
+\]
+Test against \(\partial_j\rho_N\in X_N\). The transport term again
+integrates to zero, hence
+\[
+ \frac12\frac{\dd}{\dd t}\|\partial_j\rho_N\|_2^2
+ =-\int_{\T^3}\partial_j\rho_N\,\partial_j u_N\cdot\nabla\rho_N
+ \le \|\nabla u_N\|_\infty\|\nabla\rho_N\|_2^2.
+\]
+Summing in \(j\), using \(H^2(\T^3)\hookrightarrow L^\infty\) and
+applying Gronwall's inequality gives
+\[
+ \|\nabla\rho_N(t)\|_2^2
+ \le \|\nabla K_n*\rho_0\|_2^2
+ \exp\left(C\int_0^t\|\nabla u_N(\tau)\|_{H^2}\,\dd\tau\right)
+ \le C(n,T).
+\]
+Since \(E_N\) is contractive in \(L^2\), the equation gives
+\[
+ \|\partial_t\rho_N\|_2
+ \le \|u_N\|_\infty\|\nabla\rho_N\|_2\le C(n,T).
+\]
+Interpolation gives a bound in \(C^{0,\theta}([0,T];H^{1-\theta})\)
+for \(0<\theta<1\). Compactness of \(H^1(\T^3)\hookrightarrow L^2(\T^3)\)
+and the Arzel\`a--Ascoli theorem yield, along a subsequence,
+\[
+  \rho_N\longrightarrow\rho_n\quad\text{in }C([0,T];L^2).
+\]
+Extract weak-star limits of \(v_N,u_N\) in \(L^\infty_T H^1\).
+Convolution identifies \(u_n=K_n*v_n\). The strong convergence of the
+density gives convergence of \(\rho_Nu_N\) in distributions and, by
+the Lipschitz bound, strong \(L^2\) convergence of \(\nu(\rho_N)\).
+Pairing with the weakly convergent strains identifies the limiting
+stress. Finally, \(E_N\) can be transferred to the smooth test
+functions, on which it converges to the identity. This gives
+\eqref{eq:stokes-reg} on every finite interval by diagonal extraction.
+
+The projection \(E_N\) provided only an \(L^2\) conservation law.
+Once it is removed, the smooth spatial velocity \(u_n\) transports
+the density by a volume-preserving flow. In particular,
+\[
+ \|\rho_n(t)\|_{6/5}=\|K_n*\rho_0\|_{6/5}
+       \le\|\rho_0\|_{6/5}.
+\]
+The Stokes estimate and convolution now yield
+\(\|u_n(t)\|_{H^1}\le\|v_n(t)\|_{H^1}\le C\|\rho_0\|_{6/5}\)
+uniformly in \(n\), as required in Lemma~\ref{lem:c-reg}.
+
+
+% Handwritten notes, pp. 150--154.
+\chapter{Littlewood--Paley Analysis and Besov Spaces}\label{ch:lp}
+\section{Calder\'on--Zygmund operators at the endpoints}
+
+The Leray projection on \(\R^d\) has the form
+\[
+ \mathbb P=I+\nabla(-\Delta)^{-1}\diver,\qquad
+ \widehat{\mathbb P f}(\xi)
+   =\left(I-\frac{\xi\otimes\xi}{|\xi|^2}\right)\widehat f(\xi).
+\]
+Its symbol is bounded but has no continuous extension to the origin
+when \(d\ge2\). The projection is bounded on \(L^p\) for \(1<p<\infty\)
+and fails to be bounded on \(L^1\) in these dimensions.
+
+A related multiplier occurs in the two-dimensional Euler equations.
+For \(\omega\in L^1\cap L^\infty\), the Biot--Savart law gives
+\[
+ \nabla u=\nabla\nabla^\perp\Delta^{-1}\omega,\qquad
+ \widehat{\nabla u}(\xi)
+ =\frac{\xi\otimes\xi^\perp}{|\xi|^2}\widehat\omega(\xi)
+\]
+where the first index denotes the derivative. The basic model for
+a multiplier of degree zero is the \emph{Riesz transform}
+\[
+ R=\nabla(-\Delta)^{-1/2},\qquad
+ \widehat{R_j f}(\xi)=\frac{i\xi_j}{|\xi|}\widehat f(\xi)
+ \quad(1\le j\le d).
+\]
+Plancherel's theorem gives the \(L^2\) estimate, and
+Calder\'on--Zygmund theory gives boundedness on \(L^p\) for
+\(1<p<\infty\). What breaks down at \(p=1\) and \(p=\infty\)?
+
+\begin{proposition}[The obstruction at zero frequency]\label{prop:riesz-fails}
+If \(f\in L^1(\R^d)\cap L^2(\R^d)\) and \(\int f\ne0\), then
+\(R_j f\) is not a finite measure. In particular, \(R_j f\notin L^1\).
+\end{proposition}
+\begin{proof}
+The Fourier transform of a finite measure \(\mu\),
+\[
+ \widehat\mu(\xi)=\int_{\R^d}e^{-ix\cdot\xi}\,\dd\mu(x),
+\]
+is bounded and continuous by dominated convergence. But
+\(\widehat f\) is continuous and \(\widehat f(0)=\int f\ne0\).
+The limits of \(i\xi_j\widehat f(\xi)/|\xi|\) along the positive
+and negative \(j\)-th coordinate rays are opposite and nonzero.
+Since this function is continuous off the origin, no continuous
+representative exists.
+\end{proof}
+
+\begin{remark}[Duality]
+If \(R_j\) satisfied an \(L^\infty\) bound, then for every Schwartz
+function \(\phi\), skew-adjointness on \(L^2\) would give
+\[
+ |\langle R_j f,\phi\rangle|
+  =|\langle f,R_j\phi\rangle|
+  \le C\|f\|_1\|\phi\|_\infty.
+\]
+Thus \(R_j f\) would extend to a bounded linear functional on
+\(C_0(\R^d)\), hence to a finite measure, contradicting
+Proposition~\ref{prop:riesz-fails}. See also \cite{Chemin} for
+explicit examples.
+\end{remark}
+
+\subsection{Removing low frequencies}
+Let \(\chi\in C^\infty_c(\R^d)\) be radial, nonincreasing in the radius,
+equal to one on the unit ball and zero for \(|\xi|\ge2\), with
+\(0\le\chi\le1\). Consider
+\[
+  \widehat{T_j f}(\xi)
+   =(1-\chi(\xi))\frac{i\xi_j}{|\xi|}\widehat f(\xi).
+\]
+The discontinuity has disappeared. Does the \(L^1\) bound follow?
+
+\begin{proposition}[The high-frequency obstruction]
+The operator \(T_j\) is unbounded on \(L^1\) and on \(L^\infty\).
+\end{proposition}
+\begin{proof}
+Suppose that \(T_j\) is bounded on \(L^1\). Take \(f\) as in
+Proposition~\ref{prop:riesz-fails}. For \(\lambda>0\), define
+\(f_\lambda(x)=\lambda^d f(\lambda x)\) and set
+\begin{align*}
+ \widehat g_\lambda(\xi)
+  &=(1-\chi(\lambda\xi))\frac{i\xi_j}{|\xi|}\widehat f(\xi)\\
+  &=\widehat{T_j f_\lambda}(\lambda\xi).
+\end{align*}
+Indeed \(\widehat f_\lambda(\eta)=\widehat f(\eta/\lambda)\).
+In physical space
+\(g_\lambda(x)=\lambda^{-d}(T_j f_\lambda)(x/\lambda)\), so
+\[
+ \|g_\lambda\|_1=\|T_j f_\lambda\|_1
+ \le C\|f_\lambda\|_1=C\|f\|_1.
+\]
+As \(\lambda\to\infty\), dominated convergence on the Fourier side
+and Plancherel give \(g_\lambda\to R_j f\) in \(L^2\). Along a
+subsequence the convergence holds almost everywhere. Fatou's lemma
+would imply
+\[
+ \int |R_jf|\le\liminf_{k\to\infty}\int|g_{\lambda_k}|
+ \le C\|f\|_1,
+\]
+a contradiction. Since the cutoff is real and even, \(T_j\) is
+skew-adjoint on \(L^2\). An \(L^\infty\) bound would therefore bound
+the total variation of \(T_jf\) by \(C\|f\|_1\) for \(f\in L^1\cap L^2\).
+As \(T_jf\) is already an \(L^2\) function, this would give precisely
+the excluded \(L^1\) estimate.
+\end{proof}
+
+% Handwritten notes, pp. 155--158.
+\section{The Littlewood--Paley decomposition}
+The preceding examples suggest localizing frequencies to an annulus
+bounded away from zero and infinity, and then varying its scale.
+Choose \(\chi\) as above, now with \(\chi(\xi)=0\) for
+\(|\xi|\ge3/2\), and set
+\[
+  \varphi(\xi)=\chi(\xi)-\chi(2\xi).
+\]
+Thus \(\varphi\ge0\), with support in
+\(\{1/2\le|\xi|\le 3/2\}\). The slightly narrower support will separate
+the frequencies of the paraproducts below.
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1.3cm,>=Stealth,font=\small]
+ \draw[->,CoverGray] (-2.05,0)--(2.12,0) node[right] {\(\xi\)};
+ \draw[->,CoverGray] (0,-.12)--(0,1.44);
+ \foreach \a in {-1.5,-1,-.5,.5,1,1.5}
+    \draw[CoverGray] (\a,0)--(\a,-.06);
+ \node[below] at (-1,-.06){\(-1\)};
+ \node[below] at (1,-.06){\(1\)};
+ \node[below] at (0,-.06){\(0\)};
+ \draw[ChapterBlue,very thick] (-1.9,0)--(-1.5,0)
+   .. controls (-1.22,0) and (-1.28,1) .. (-1,1)--(1,1)
+   .. controls (1.28,1) and (1.22,0) .. (1.5,0)--(1.9,0);
+ \draw[RemarkClay,thick,dashed] (-1.5,0)
+   .. controls (-1.22,0) and (-1.28,1) .. (-1,1)--(-.75,1)
+   .. controls (-.61,1) and (-.64,0) .. (-.5,0)--(.5,0)
+   .. controls (.64,0) and (.61,1) .. (.75,1)--(1,1)
+   .. controls (1.28,1) and (1.22,0) .. (1.5,0);
+ \node[ChapterBlue,above] at (-.4,1){\(\chi\)};
+ \node[RemarkClay,above] at (.86,1){\(\varphi\)};
+ \begin{scope}[shift={(4.15,.54)},x=1.3cm,y=1.3cm]
+   \fill[even odd rule,ChapterBlue!14] (0,0) circle (1.12) (0,0) circle (.373);
+   \draw[ChapterBlue,thick] (0,0) circle (1.12) (0,0) circle (.373);
+   \draw[->,CoverGray] (0,0)--(1.63,0);
+   \draw[CoverGray] (.373,.055)--(.373,-.055) (1.12,.055)--(1.12,-.055);
+   \node[font=\footnotesize] at (.55,-.26){\(\frac12\)};
+   \node[font=\footnotesize] at (1.25,-.26){\(\frac32\)};
+   \node[ChapterBlue,font=\footnotesize] at (0,.71){\(\supp\varphi\)};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+For instance, the multiplier \(\varphi(\xi)i\xi_j/|\xi|\) is smooth
+and compactly supported. Its inverse Fourier transform \(K\) is a
+Schwartz function, so Young's inequality yields
+\[
+ \|\varphi(D)R_j f\|_1=\|K*f\|_1\le\|K\|_1\|f\|_1.
+\]
+Here \(a(D)\) denotes the operator with symbol \(a(\xi)\).
+The scaled cutoffs form partitions of unity by telescoping,
+\begin{align*}
+  \chi(2\xi)+\sum_{j\ge0}\varphi(2^{-j}\xi)&=1
+    &&(\xi\in\R^d),\\
+  \sum_{j\in\Z}\varphi(2^{-j}\xi)&=1
+    &&(\xi\ne0).
+\end{align*}
+
+\begin{definition}[Dyadic blocks]\label{def:dyadic-blocks}
+Set \(\dot\Delta_j=\varphi(2^{-j}D)\) for \(j\in\Z\).
+In the inhomogeneous decomposition we use
+\[
+ \Delta_{-1}=\chi(2D),\qquad \Delta_j=\dot\Delta_j\quad(j\ge0).
+\]
+The low-frequency cutoff is
+\[
+ S_j=\sum_{m=-1}^{j-1}\Delta_m=\chi(2^{1-j}D)
+ \quad(j\ge0),\qquad S_j=0\quad(j<0).
+\]
+\end{definition}
+
+Every tempered distribution has the inhomogeneous expansion
+\begin{equation}\label{eq:lp-inhom}
+ f=\Delta_{-1}f+\sum_{j\ge0}\Delta_j f
+ \qquad\text{in }\mathcal S'(\R^d).
+\end{equation}
+The homogeneous formula
+\(f=\sum_{j\in\Z}\dot\Delta_j f\) is only formal on all of
+\(\mathcal S'\). A nonzero polynomial \(Q\) has
+\(\supp\widehat Q\subset\{0\}\), so every block \(\dot\Delta_j Q\)
+vanishes. We will use~\eqref{eq:lp-inhom}.
+
+\begin{proposition}[Uniform bounds]
+For \(1\le p\le\infty\), \(j\ge-1\),
+\[
+  \|S_j f\|_p+\|\Delta_j f\|_p\le C\|f\|_p
+\]
+with \(C\) independent of \(p,j\).
+\end{proposition}
+\begin{proof}
+Write \(K=\mathcal F^{-1}\varphi\) and \(H=\mathcal F^{-1}\chi\).
+For \(j\ge0\) we have \(\Delta_j f=K_j*f\) and \(S_jf=H_{j-1}*f\),
+where \(K_j(x)=2^{jd}K(2^jx)\) and likewise for \(H_j\).
+Their \(L^1\) norms are independent of scale. The low block has kernel
+\(H_{-1}\), so the conclusion follows from Young's inequality.
+\end{proof}
+
+\begin{proposition}[Multipliers on an annulus]\label{prop:annulus}
+Let \(k=2\lfloor1+d/2\rfloor\) and \(m\in C^k(\R^d\setminus\{0\})\).
+Suppose for some \(\sigma\in\R\) that
+\[
+ |\nabla^\ell m(\xi)|\le C|\xi|^{\sigma-\ell}
+       \quad(0\le\ell\le k,\ \xi\ne0).
+\]
+Then for \(j\in\Z\), \(1\le p\le\infty\) and
+\(\dot\Delta_j f\in L^p\),
+\[
+ \|m(D)\dot\Delta_j f\|_p
+   \le C_m\,2^{j\sigma}\|\dot\Delta_j f\|_p.
+\]
+\end{proposition}
+See \cite[Lemma~2.2]{BCD}. On this block we may multiply \(m\) by a
+smooth annular cutoff equal to one near the block's Fourier support
+and apply the resulting integrable convolution kernel. The factor
+\(2^{j\sigma}\) records the order of the symbol at frequency \(2^j\).
+
+\begin{proposition}[Bernstein inequalities]\label{prop:bernstein-lp}
+Fix \(0<a<b\). There is \(C\ge1\) such that, for every integer
+\(k\ge0\), \(1\le p\le q\le\infty\), \(\lambda>0\) and \(f\in L^p\),
+the following estimates hold.
+\begin{enumerate}
+ \item If \(\supp\widehat f\subset B(0,b\lambda)\), then
+ \[
+  \|\nabla^k f\|_q\le C^{k+1}
+    \lambda^{k+d(1/p-1/q)}\|f\|_p.
+ \]
+ \item If \(\supp\widehat f\subset\{a\lambda\le|\xi|\le b\lambda\}\),
+ then
+ \[
+ C^{-k-1}\lambda^k\|f\|_p\le\|\nabla^k f\|_p
+   \le C^{k+1}\lambda^k\|f\|_p.
+ \]
+\end{enumerate}
+\end{proposition}
+See \cite[Lemma~2.1]{BCD}. In particular a band-limited \(L^p\)
+function belongs to every \(L^q\) with \(q\ge p\). In general, a
+bound in a larger exponent does not give one in a smaller exponent.
+
+
+% Handwritten notes, pp. 159--163.
+\section{Besov spaces}
+On a single annulus, Proposition~\ref{prop:annulus} gives
+\(\|R\dot\Delta_j f\|_p\le C\|\dot\Delta_j f\|_p\)
+even at the endpoints. To combine the annuli we must specify how
+to sum these estimates.
+
+\begin{definition}[Inhomogeneous Besov spaces]
+Let \(s\in\R\) and \(1\le p,r\le\infty\). The space \(B^s_{p,r}(\R^d)\)
+consists of those \(f\in\mathcal S'(\R^d)\) for which
+\[
+  \|f\|_{B^s_{p,r}}
+    =\big\|\big(2^{js}\|\Delta_j f\|_p\big)_{j\ge-1}\big\|_{\ell^r}
+    <\infty.
+\]
+This is a Banach space. For \(r<\infty\) the norm equals
+\((\sum_{j\ge-1}2^{jsr}\|\Delta_j f\|_p^r)^{1/r}\), and for
+\(r=\infty\) it equals \(\sup_{j\ge-1}2^{js}\|\Delta_j f\|_p\).
+\end{definition}
+
+\Needspace{12\baselineskip}
+\begin{example}[The Sobolev scale]
+For \(s\in\R\) we have \(H^s=B^s_{2,2}\) with equivalent norms.
+Write \(\varphi_j\) for the symbol of \(\Delta_j\), including
+\(\varphi_{-1}(\xi)=\chi(2\xi)\). By finite overlap of the supports
+and Plancherel's identity,
+\begin{align*}
+ \|f\|_{H^s}^2
+  &\asymp\int_{\R^d}(1+|\xi|^2)^s|\widehat f(\xi)|^2\,\dd\xi\\
+  &\asymp\sum_{j\ge-1}2^{2js}
+         \int_{\R^d}|\varphi_j(\xi)\widehat f(\xi)|^2\,\dd\xi\\
+  &\asymp\sum_{j\ge-1}2^{2js}\|\Delta_j f\|_2^2.
+\end{align*}
+\end{example}
+
+\begin{example}[Riesz transforms]
+Suppose \(2\le p\le\infty\) and \(f\in L^2\cap B^s_{p,r}\).
+By Bernstein's inequality and Plancherel,
+\[
+ \|\Delta_{-1}Rf\|_p\le C\|\Delta_{-1}Rf\|_2\le C\|f\|_2 .
+\]
+For \(j\ge0\), the annular estimate gives
+\(\|\Delta_j Rf\|_p\le C\|\Delta_j f\|_p\). Consequently
+\[
+ \|Rf\|_{B^s_{p,r}}\le C\big(\|f\|_2+\|f\|_{B^s_{p,r}}\big).
+\]
+The extra \(L^2\) assumption is used only for the low block.
+\end{example}
+
+\subsection{The regularity and summability indices}
+On the high blocks one has
+\(\|\nabla^k\Delta_jf\|_p\asymp 2^{jk}\|\Delta_jf\|_p\), \(j\ge0\).
+Applying the multiplier estimates to the Bessel potential and its
+inverse, with a smooth cutoff for the low block, gives
+\[
+  \|f\|_{B^s_{p,r}}
+      \asymp\|(I-\Delta)^{s/2}f\|_{B^0_{p,r}}.
+\]
+Thus \(s\) measures differentiability. For \(s<\sigma\) we have
+\(B^\sigma_{p,r}\hookrightarrow B^s_{p,r}\). The index \(r\)
+refines regularity at a fixed \(s\) through
+\[
+  \ell^{r_1}\hookrightarrow\ell^{r_2}
+  \quad\Longrightarrow\quad
+  B^s_{p,r_1}\hookrightarrow B^s_{p,r_2}
+  \qquad (r_1\le r_2).
+\]
+
+\begin{proposition}[Comparison with Lebesgue spaces]
+For \(1\le p\le\infty\),
+\[
+  B^0_{p,1}\hookrightarrow L^p\hookrightarrow B^0_{p,\infty}.
+\]
+\end{proposition}
+\begin{proof}
+If \(f\in B^0_{p,1}\), the series in \eqref{eq:lp-inhom} converges
+absolutely in \(L^p\), with
+\(\|f\|_p\le\sum_{j\ge-1}\|\Delta_j f\|_p=\|f\|_{B^0_{p,1}}\).
+Conversely, for \(f\in L^p\) the uniform bounds give
+\(\sup_{j\ge-1}\|\Delta_j f\|_p\le C\|f\|_p\).
+\end{proof}
+
+For \(p=2\) this also follows from \(B^0_{2,2}=L^2\).
+A sharper result for the open range \(1<p<\infty\) is
+\cite[Chapter~2]{BCD}
+\[
+ \begin{array}{ll}
+  B^0_{p,p}\hookrightarrow L^p\hookrightarrow B^0_{p,2},
+       &1<p\le2,\\[2pt]
+  B^0_{p,2}\hookrightarrow L^p\hookrightarrow B^0_{p,p},
+       &2\le p<\infty.
+ \end{array}
+\]
+In this range, \(L^p\) coincides with \(B^0_{p,r}\) with equivalent
+norms only for \(p=r=2\). The Triebel--Lizorkin scale gives a
+description throughout \(1<p<\infty\).
+
+\begin{remark}[Littlewood--Paley square functions]
+For \(1<p<\infty\) and \(1\le r\le\infty\), taking the sequence
+norm before the spatial norm gives
+\[
+ \|f\|_{F^s_{p,r}}=
+ \left\|\big\|(2^{js}\Delta_j f(x))_{j\ge-1}\big\|_{\ell^r}
+ \right\|_{L^p_x}.
+\]
+The Littlewood--Paley inequality for \(1<p<\infty\) reads
+\[
+  \|f\|_p\asymp
+    \left\|\left(\sum_{j\ge-1}|\Delta_j f|^2\right)^{1/2}\right\|_p.
+\]
+Equivalently, \(L^p=F^0_{p,2}\) with equivalent norms.
+\end{remark}
+
+% Handwritten notes, pp. 163--167.
+\subsection{Sobolev embeddings and the critical index}
+Recall that \(\|f(\lambda\,\cdot)\|_p=\lambda^{-d/p}\|f\|_p\).
+Bernstein's inequality quantifies the cost in regularity of increasing
+the integrability exponent. If \(p\le q\), \(r\le t\), then
+\begin{align*}
+ \|f\|_{B^s_{q,t}}
+ &\le C\left\|\left(2^{j(s+d(1/p-1/q))}\|\Delta_j f\|_p
+             \right)_{j\ge-1}\right\|_{\ell^t}\\
+ &\le C\|f\|_{B^{s+d(1/p-1/q)}_{p,r}} .
+\end{align*}
+
+\begin{example}[The three-dimensional Sobolev inequality]
+Starting from \(H^1(\R^3)\), choose \(q\ge2\) and \(\sigma\)
+so that \(\sigma+3(1/2-1/q)=1\). Setting \(\sigma=0\) gives
+\(q=6\) and hence
+\[
+ H^1=B^1_{2,2}\hookrightarrow B^0_{6,2}
+   \hookrightarrow L^6\hookrightarrow B^0_{6,\infty}.
+\]
+\end{example}
+
+\begin{example}[Embedding into bounded functions]
+For every \(1\le p\le\infty\),
+\[
+ \|f\|_\infty
+ \le\sum_{j\ge-1}\|\Delta_j f\|_\infty
+ \le C\sum_{j\ge-1}2^{jd/p}\|\Delta_j f\|_p
+ = C\|f\|_{B^{d/p}_{p,1}}.
+\]
+In particular, \(B^{d/2}_{2,1}\hookrightarrow L^\infty\). At the same
+regularity \(H^{d/2}=B^{d/2}_{2,2}\) embeds into \(\mathrm{BMO}\),
+but the embedding into \(L^\infty\) fails.
+\end{example}
+
+There is a functional-analytic cost to these endpoint choices.
+For \(1<p<\infty\), \(L^p\) is reflexive, whereas \(B^0_{p,1}\)
+and \(B^0_{p,\infty}\) are not. Moreover, \(B^0_{p,\infty}\)
+contains an isomorphic copy of \(\ell^\infty\) and is nonseparable.
+
+\begin{proposition}[Strict inclusions]
+On \(\R^d\), for \(1\le p<\infty\),
+\[
+ B^{d/p}_{p,1}\subsetneq B^0_{\infty,1}
+   \subsetneq L^\infty\subsetneq B^0_{\infty,\infty}.
+\]
+\end{proposition}
+\begin{proof}
+The embeddings follow from the preceding estimates. We check their
+strictness in order.
+
+\emph{First inclusion.}
+Every \(f\in B^{d/p}_{p,1}\) belongs to \(B^0_{p,1}\) and hence to
+\(L^p\). A plane wave \(e^{ix\cdot\eta}\) has only finitely many
+nonzero dyadic blocks, so it belongs to \(B^0_{\infty,1}\), while its
+modulus is identically one.
+
+\emph{Second inclusion.}
+If \(f\in B^0_{\infty,1}\), the partial sums
+\(\sum_{j=-1}^N\Delta_j f\) are smooth with bounded derivatives
+and converge uniformly to a representative of \(f\). This gives a
+bounded, uniformly continuous representative, which the indicator
+of a half-space does not admit.
+
+\emph{Third inclusion.}
+In one dimension consider the periodic tempered distribution
+\[
+ f(x)=\sum_{k\ge0}e^{i2^kx}.
+\]
+With our choice of \(\varphi\), \(\varphi(1)=1\) and
+\(\varphi(2^\ell)=0\) for nonzero integers \(\ell\).
+Thus \(\Delta_{-1}f=0\) and \(\Delta_j f=e^{i2^jx}\) for \(j\ge0\),
+so \(f\in B^0_{\infty,\infty}\). If \(f\) were bounded, it would
+belong to \(L^2(\R/2\pi\Z)\), contrary to Parseval's identity since
+\(\sum_{n\in\Z}|\widehat f(n)|^2=\infty\). In higher dimensions use
+the same example depending only on \(x_1\).
+\end{proof}
+
+Increasing the regularity by one gives the useful chain
+\[
+ B^{1+d/p}_{p,1}\hookrightarrow B^1_{\infty,1}
+    \hookrightarrow W^{1,\infty}\hookrightarrow B^1_{\infty,\infty}.
+\]
+
+
+% Handwritten notes, pp. 167--171.
+\section{Paradifferential calculus}
+Given two functions of fractional regularity, what regularity can we
+expect for their product? In the ordinary Leibniz rule
+\[
+  (fg)''=\underbrace{f''g}_{\text{derivatives on }f}
+         +\underbrace{2f'g'}_{\text{shared derivatives}}
+         +\underbrace{fg''}_{\text{derivatives on }g}
+\]
+the three terms play different roles. The dyadic expansion gives
+an analogue of this separation for noninteger orders.
+
+\subsection{Bony's decomposition}
+For \(f,g\in\mathcal S\), write
+\[
+ fg=\sum_{m,n\ge-1}\Delta_m f\,\Delta_n g.
+\]
+Up to the Fourier normalization, the transform of each product is
+\((\varphi_m\widehat f)*(\varphi_n\widehat g)\). In particular
+\[
+ \supp\widehat{\Delta_m f\,\Delta_n g}
+   \subset\supp\varphi_m+\supp\varphi_n.
+\]
+When \(m\le n-2\), the sum lies in an annulus of radius comparable
+to \(2^n\). Indeed, the lower frequency has size at most
+\(\tfrac38\,2^n\), and the higher one has size at least
+\(\tfrac12\,2^n\). The roles are reversed when \(n\le m-2\).
+For \(|m-n|\le1\) the two frequencies can cancel, so we obtain
+only a ball of radius comparable to \(2^m\).
+
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.51cm,>=Stealth,font=\small]
+ \foreach \m in {0,...,7}{
+   \foreach \n in {0,...,7}{
+     \ifnum\numexpr\m-\n\relax>1
+      \fill[ChapterBlue!20] (\m,\n) rectangle +(1,1);
+     \else
+      \ifnum\numexpr\n-\m\relax>1
+       \fill[DefinitionGreen!22] (\m,\n) rectangle +(1,1);
+      \else
+       \fill[CorollaryOchre!23] (\m,\n) rectangle +(1,1);
+      \fi
+     \fi
+   }
+ }
+ \draw[white,step=.51cm] (0,0) grid (8,8);
+ \draw[->,CoverGray] (0,0)--(8.7,0) node[right] {\(m\)};
+ \draw[->,CoverGray] (0,0)--(0,8.7) node[above] {\(n\)};
+ \foreach \i in {0,2,4,6}{
+   \pgfmathtruncatemacro{\vindex}{\i-1}
+   \node[below,font=\footnotesize] at (\i+.5,0){\(\vindex\)};
+   \node[left,font=\footnotesize] at (0,\i+.5){\(\vindex\)};
+ }
+ \node[ChapterBlue] at (6,1.9){\(T_g f\)};
+ \node[DefinitionGreen] at (1.9,6){\(T_f g\)};
+ \node[CorollaryOchre,rotate=45] at (4,4){\(R(f,g)\)};
+ \begin{scope}[shift={(13.4,4.2)}]
+   \fill[even odd rule,ChapterBlue!17] (0,0) circle (1.27cm) (0,0) circle (.74cm);
+   \draw[ChapterBlue,thick] (0,0) circle (1.27cm) (0,0) circle (.74cm);
+   \filldraw[even odd rule,draw=DefinitionGreen,fill=DefinitionGreen!22]
+        (0,0) circle (.30cm) (0,0) circle (.10cm);
+   \draw[->,CoverGray] (0,0)--(3.12,0);
+   \node[ChapterBlue,above] at (0,2.52){\(\supp\varphi_m\)};
+   \draw[->,DefinitionGreen] (3.4,-1.05)--(.42,-.19);
+   \node[DefinitionGreen,right] at (3.4,-1.05){\(\supp\varphi_n\)};
+   \node[below] at (0,-2.62){\(n\le m-2\)};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}[Paraproducts and remainder]
+Bony's decomposition \cite{Bony} groups the pairs of indices as
+\[
+ fg=T_g f+T_f g+R(f,g),
+\]
+where the two \emph{paraproducts} and the \emph{remainder} are
+\begin{align*}
+ T_g f&=\sum_{m\ge-1}S_{m-1}g\,\Delta_m f,\\
+ T_f g&=\sum_{n\ge-1}S_{n-1}f\,\Delta_n g,\\
+ R(f,g)&=\sum_{\substack{m,n\ge-1\\|m-n|\le1}}
+                    \Delta_m f\,\Delta_n g .
+\end{align*}
+Here \(R(f,g)\) is a bilinear operator, distinct from the Riesz
+transform used earlier.
+\end{definition}
+
+\begin{theorem}[Paraproduct estimates]\label{thm:lp-para}
+Let \(s\in\R\), \(1\le p,r\le\infty\). The paraproduct
+\((g,f)\mapsto T_g f\) defines bounded bilinear maps
+\begin{align*}
+  L^\infty\times B^s_{p,r}&\longrightarrow B^s_{p,r},\\
+  B^{-t}_{\infty,\infty}\times B^s_{p,r}
+      &\longrightarrow B^{s-t}_{p,r}\qquad(t>0).
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Proof of the first estimate]
+The Fourier support of \(S_{m-1}g\,\Delta_m f\) lies in an annulus
+at scale \(2^m\). Its \(L^p\) norm grows at most polynomially in
+\(2^m\), so the series converges in \(\mathcal S'\) by rapid decay
+of the corresponding blocks of a Schwartz test function. In particular,
+\[
+ \Delta_j T_g f
+ =\sum_{|m-j|\le4}\Delta_j(S_{m-1}g\,\Delta_m f).
+\]
+The bounds on the cutoff operators give
+\begin{align*}
+ \|\Delta_j T_g f\|_p
+ &\le C\sum_{|m-j|\le4}\|S_{m-1}g\|_\infty\|\Delta_m f\|_p\\
+ &\le C\|g\|_\infty\sum_{|m-j|\le4}\|\Delta_m f\|_p.
+\end{align*}
+Choose \(c_m\ge0\) with \(\|(c_m)\|_{\ell^r}\le1\) and
+\(\|\Delta_m f\|_p\le 2^{-ms}c_m\|f\|_{B^s_{p,r}}\). We take
+\(c_m=0\) for \(m<-1\). It follows that
+\[
+ 2^{js}\|\Delta_j T_g f\|_p
+ \le C_s\|g\|_\infty\|f\|_{B^s_{p,r}}\sum_{|m-j|\le4}c_m.
+\]
+The last sum is a sum of nine translates of an \(\ell^r\) sequence.
+Taking the \(\ell^r\) norm in \(j\) proves the estimate.
+\end{proof}
+For the second estimate see \cite[Chapter~2]{BCD}.
+
+% Handwritten notes, pp. 171--174.
+\subsection{Products of comparable frequencies}
+\begin{theorem}[Remainder estimates]\label{thm:lp-rem}
+Let \(s_1,s_2\in\R\) and \(1\le p_i,r_i\le\infty\) satisfy
+\[
+ \frac1p=\frac1{p_1}+\frac1{p_2}\le1,\qquad
+ \frac1r=\frac1{r_1}+\frac1{r_2}\le1 .
+\]
+Write \(\sigma=s_1+s_2\) and
+\(A=\|f\|_{B^{s_1}_{p_1,r_1}}\|g\|_{B^{s_2}_{p_2,r_2}}\).
+Then
+\begin{align*}
+ \|R(f,g)\|_{B^\sigma_{p,r}}&\le CA
+           &&\text{if }\sigma>0,\\
+ \|R(f,g)\|_{B^0_{p,\infty}}&\le CA
+           &&\text{if }\sigma=0\text{ and }r=1.
+\end{align*}
+\end{theorem}
+\begin{proof}
+A pair with \(|m-n|\le1\) has Fourier support after multiplication
+in a ball of radius \(C2^m\). Thus \(\Delta_j\) eliminates pairs
+with \(\min(m,n)<j-4\), but arbitrarily high inputs may still
+contribute to the \(j\)-th block. By H\"older's inequality,
+\[
+ \|\Delta_j R(f,g)\|_p
+ \le C\!\!\sum_{\substack{|m-n|\le1\\m,n\ge j-4}}
+                 \|\Delta_m f\|_{p_1}\|\Delta_n g\|_{p_2}.
+\]
+As above choose nonnegative sequences \(c,d\), extended by zero
+below \(-1\), of norm at most one in \(\ell^{r_1}\) and
+\(\ell^{r_2}\), respectively, with
+\[
+ \|\Delta_m f\|_{p_1}\le c_m 2^{-ms_1}\|f\|_{B^{s_1}_{p_1,r_1}},
+ \qquad
+ \|\Delta_n g\|_{p_2}\le d_n 2^{-ns_2}\|g\|_{B^{s_2}_{p_2,r_2}} .
+\]
+Set \(b_m=c_m(d_{m-1}+d_m+d_{m+1})\). Discrete H\"older gives
+\(\|b\|_{\ell^r}\le3\). The sum of the \(L^p\) norms of the products
+is bounded by \(CA\sum_{m\ge-1}2^{-m\sigma}b_m\), finite in both
+cases of the theorem. Thus the remainder series converges in \(L^p\).
+Since \(|m-n|\le1\),
+\[
+ 2^{j\sigma}\|\Delta_j R(f,g)\|_p
+    \le CA\sum_{m\ge j-4} 2^{-(m-j)\sigma}b_m .
+\]
+For \(\sigma>0\) the sequence
+\((2^{-k\sigma}\mathbf 1_{\{k\ge-4\}})_{k\in\Z}\) is summable.
+Young's convolution inequality on \(\Z\) gives the first assertion.
+When \(\sigma=0\) and \(r=1\), the right side is bounded by
+\(CA\|b\|_{\ell^1}\) uniformly in \(j\). In fact the tail
+\(\sum_{m\ge j-4}b_m\) tends to zero as \(j\to\infty\).
+\end{proof}
+
+\begin{corollary}[Tame product estimate]
+For \(s>0\) and \(f,g\in L^\infty\cap B^s_{p,r}\),
+\[
+ \|fg\|_{B^s_{p,r}}\le C_s
+ \big(\|f\|_\infty\|g\|_{B^s_{p,r}}
+     +\|g\|_\infty\|f\|_{B^s_{p,r}}\big).
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:lp-para} bounds the paraproducts. For the remainder use
+Theorem~\ref{thm:lp-rem} and \(L^\infty\hookrightarrow B^0_{\infty,\infty}\)
+to obtain
+\[
+ \|R(f,g)\|_{B^s_{p,r}}\le C_s
+ \|f\|_{B^0_{\infty,\infty}}\|g\|_{B^s_{p,r}}
+ \le C_s\|f\|_\infty\|g\|_{B^s_{p,r}} .
+\]
+The geometric sum in the proof gives \(C_s=O(1/s)\) as \(s\downarrow0\).
+\end{proof}
+
+Consequently, for \(s>0\), \(B^s_{p,r}\) is a Banach algebra whenever
+\(s>d/p\), or \(s=d/p\) and \(r=1\). This includes
+\(H^{d/2+\eps}\) for every \(\eps>0\). Compare the Kato--Ponce
+inequalities \cite{KP}.
+
+% Handwritten notes, pp. 175--176.
+\subsection{Failure of multiplication below the threshold}
+If \(s+t<0\), the product of general \(H^s\) and \(H^t\) distributions
+need not even be defined by smooth approximation. The obstruction
+comes from high frequencies that combine to produce low frequencies.
+
+\begin{example}[A divergent sequence of products]
+For \(j\ge1\) let \(\varphi_j(\xi)=\varphi(2^{-j}\xi)\) and define
+Schwartz functions by
+\[
+ \widehat f_n=\sum_{j=1}^n j^{-1}2^{-j(d/2+s)}\varphi_j,\qquad
+ \widehat g_n=\sum_{j=1}^n j^{-1}2^{-j(d/2+t)}\varphi_j .
+\]
+Finite overlap and \(\|\varphi_j\|_2=2^{jd/2}\|\varphi\|_2\) give
+\(\|f_n\|_{H^s}^2+\|g_n\|_{H^t}^2\le C\sum_{j=1}^n j^{-2}\).
+The same bound for the tails shows convergence in the respective
+Sobolev spaces.
+\end{example}
+
+All summands on the Fourier side are nonnegative. Keeping only equal
+indices in the convolution gives
+\[
+ \widehat{f_ng_n}(\xi)\ge c_d\sum_{j=1}^n
+     j^{-2}2^{-jd}2^{-j(s+t)}(\varphi_j*\varphi_j)(\xi),
+ \qquad c_d=(2\pi)^{-d}.
+\]
+A change of variables yields
+\begin{align*}
+ (\varphi_j*\varphi_j)(\xi)
+ &=\int\varphi(2^{-j}(\xi-\eta))\varphi(2^{-j}\eta)\,\dd\eta\\
+ &=2^{jd}(\varphi*\varphi)(2^{-j}\xi).
+\end{align*}
+Since \(\varphi\) is even and nonzero,
+\((\varphi*\varphi)(0)=\int\varphi^2>0\). By continuity there are
+a ball \(B\) about zero and \(\delta>0\) such that, on \(B\),
+\[
+ \widehat{f_ng_n}(\xi)\ge c_d\delta
+ \sum_{j=1}^n j^{-2}2^{-j(s+t)}\longrightarrow\infty .
+\]
+Thus \(\|f_ng_n\|_{H^{-m}}\to\infty\) for every integer \(m\).
+To see failure of convergence even in \(\D'\), take a real
+\(\psi\in C^\infty_c\) with nonzero integral and test against
+\(\psi*\widetilde\psi\), where \(\widetilde\psi(x)=\psi(-x)\).
+Its Fourier transform \(|\widehat\psi|^2\) is nonnegative everywhere
+and positive near zero, so the pairings diverge.
+
+% Handwritten notes, pp. 176--177.
+\Needspace{13\baselineskip}
+\section{Compactness, Fatou's property and duality}
+
+\begin{proposition}[Local compactness]
+If \(s<t\), \(1\le p\le\infty\) and \(\phi\in\mathcal S\), then
+\[
+  B^t_{p,\infty}\longrightarrow B^s_{p,1},\qquad f\longmapsto\phi f
+\]
+is compact.
+\end{proposition}
+The localization is essential on \(\R^d\). See \cite[Chapter~2]{BCD}.
+
+\begin{proposition}[Fatou's property]\label{prop:lp-fatou}
+Suppose \(s\in\R\), \(1\le p,r\le\infty\) and \(f_n\to f\) in
+\(\mathcal S'\) with \(\sup_n\|f_n\|_{B^s_{p,r}}<\infty\).
+Then \(f\in B^s_{p,r}\) and
+\[
+  \|f\|_{B^s_{p,r}}\le\liminf_{n\to\infty}\|f_n\|_{B^s_{p,r}}.
+\]
+\end{proposition}
+See \cite[Chapter~2]{BCD}.
+
+\begin{proposition}[Duality]
+Let \(s\in\R\) and \(1\le p,r<\infty\). With \(p',r'\) the
+conjugate exponents, the distributional pairing identifies
+\[
+ (B^s_{p,r})'=B^{-s}_{p',r'}
+\]
+up to equivalence of norms.
+\end{proposition}
+See \cite[Chapter~3, Theorem~12]{Peetre}.
+
+
+% Handwritten notes, pp. 177--178.
+\chapter{Transport Equations in Besov~Spaces}\label{ch:lp-transport}
+
+Let \(u\in L^1(0,T;W^{1,\infty}(\R^d))\) be divergence-free, and let
+\(\rho_0\in B^s_{p,r}\). For which \(s\) does the solution of
+\begin{equation}\label{eq:lp-transport}
+  \partial_t\rho+u\cdot\nabla\rho=0,\qquad \rho(0)=\rho_0
+\end{equation}
+remain bounded in \(B^s_{p,r}\)? For \(-1<s<1\), we interpret
+the transport term as \(\diver(u\rho)\), defining \(u\rho\) by
+Bony's decomposition when the density is a distribution.
+In this chapter \(L^\infty_T B^s_{p,r}\) means a distribution-valued
+map with essentially bounded Besov norm. At \(r=\infty\) this
+convention does not require strong measurability in the Besov norm.
+
+\section{A priori estimates}
+Applying \(\Delta_j\) to \eqref{eq:lp-transport} yields
+\[
+  \partial_t\Delta_j\rho+u\cdot\nabla\Delta_j\rho
+       =[u\cdot\nabla,\Delta_j]\rho .
+\]
+The flow preserves volume. Thus for \(1\le p\le\infty\),
+\begin{equation}\label{eq:lp-block}
+ \|\Delta_j\rho(t)\|_p\le\|\Delta_j\rho_0\|_p
+ +\int_0^t\|[u\cdot\nabla,\Delta_j]\rho(\tau)\|_p\,\dd\tau.
+\end{equation}
+The key point is to estimate the commutator without losing a derivative.
+
+\subsection{The five terms of the commutator}
+\begin{lemma}[Dyadic commutator estimate]\label{lem:lp-commutator}
+Let \(-1<s<1\), \(1\le p,r\le\infty\) and \(\diver u=0\). Then
+\[
+ \left\|\big(2^{js}\|[u\cdot\nabla,\Delta_j]\rho\|_p
+ \big)_{j\ge-1}\right\|_{\ell^r}
+ \le C\|u\|_{W^{1,\infty}}\|\rho\|_{B^s_{p,r}} .
+\]
+\end{lemma}
+
+\begin{proof}
+We first write the identities for smooth functions. Repeated spatial
+indices \(k\) are summed. Since \(\partial_k\) and \(\Delta_j\)
+commute, Bony's decomposition gives
+\begin{align*}
+ [u\cdot\nabla,\Delta_j]\rho
+ &= [T_{u_k},\Delta_j]\partial_k\rho\\
+ &\quad +T_{\partial_k\Delta_j\rho}u_k
+            -\Delta_j T_{\partial_k\rho}u_k\\
+ &\quad +R(\partial_k\Delta_j\rho,u_k)
+            -\Delta_j R(\partial_k\rho,u_k).
+\end{align*}
+Write \(U=\|u\|_{W^{1,\infty}}\) and \(A=\|\rho\|_{B^s_{p,r}}\).
+Choose \(c_j\ge0\), extended by zero for \(j<-1\), with
+\(\|c\|_{\ell^r}\le1\) and
+\(\|\Delta_j\rho\|_p\le2^{-js}c_j A\).
+Each estimate below gives a bound in \(\ell^r\) after multiplication
+by \(2^{js}\).
+
+% Handwritten notes, pp. 179--181.
+\medskip
+\textbf{1. The commutator of a paraproduct.}
+Frequency localization gives
+\[
+ [T_{u_k},\Delta_j]\partial_k\rho
+ =\sum_{|m-j|\le4}
+     [S_{m-1}u_k,\Delta_j]\Delta_m\partial_k\rho.
+\]
+If \(h_j\) is the convolution kernel of \(\Delta_j\), then
+\[
+ [a,\Delta_j]b(x)
+ =\int h_j(y)\big(a(x)-a(x-y)\big)b(x-y)\,\dd y .
+\]
+Since \(\int |y||h_j(y)|\,\dd y\le C2^{-j}\), including the low
+block, the Friedrichs commutator estimate yields
+\begin{align*}
+ \|[S_{m-1}u_k,\Delta_j]\Delta_m\partial_k\rho\|_p
+ &\le C2^{-j}\|\nabla S_{m-1}u_k\|_\infty
+                  \|\Delta_m\partial_k\rho\|_p\\
+ &\le C2^{m-j}U\|\Delta_m\rho\|_p .
+\end{align*}
+For \(|m-j|\le4\) this gives
+\[
+ 2^{js}\|[T_{u_k},\Delta_j]\partial_k\rho\|_p
+  \le C_s UA\sum_{|m-j|\le4}c_m .
+\]
+The finite sum has bounded \(\ell^r\) norm.
+
+\medskip
+\textbf{2. The paraproduct with a localized density.}
+In \(S_{m-1}\partial_k\Delta_j\rho\) only \(m\ge j-4\) can contribute.
+The uniform cutoff bounds and Bernstein's inequality give
+\begin{align*}
+ \|T_{\partial_k\Delta_j\rho}u_k\|_p
+ &\le\sum_{m\ge j-4}\|S_{m-1}\partial_k\Delta_j\rho\|_p
+                         \|\Delta_m u\|_\infty\\
+ &\le C2^j\|\Delta_j\rho\|_p
+               \sum_{m\ge\max(-1,j-4)}\|\Delta_m u\|_\infty.
+\end{align*}
+All block sums start at \(-1\) unless a larger lower bound is indicated.
+For \(m\ge0\), the annular Bernstein inequality implies
+\[
+ \|\Delta_m u\|_\infty
+   \le C2^{-m}\|\Delta_m\nabla u\|_\infty\le C2^{-m}U .
+\]
+This bound also holds at \(m=-1\) by the \(L^\infty\) estimate on the
+low block. In fact \(S_{m-1}=0\) for \(m\le0\). Summing the geometric
+series therefore gives
+\[
+  \|T_{\partial_k\Delta_j\rho}u_k\|_p
+      \le CU\|\Delta_j\rho\|_p\le C2^{-js}c_j UA .
+\]
+
+% Handwritten notes, pp. 182--183.
+\medskip
+\textbf{3. The localized paraproduct.}
+Here the output frequencies are confined to an annulus,
+\[
+ \|\Delta_j T_{\partial_k\rho}u_k\|_p
+ \le C\sum_{|m-j|\le4}\|S_{m-1}\nabla\rho\|_p\|\Delta_m u\|_\infty .
+\]
+For its low-frequency factor,
+\[
+ \|S_{m-1}\nabla\rho\|_p
+ \le C\sum_{n=-1}^{m-2}2^n\|\Delta_n\rho\|_p
+ \le CA\sum_{n=-1}^{m-2}2^{n(1-s)}c_n .
+\]
+Consequently,
+\begin{align*}
+ 2^{js}\|\Delta_j T_{\partial_k\rho}u_k\|_p
+ &\le CUA\sum_{|m-j|\le4}2^{js-m}
+              \sum_{n=-1}^{m-2}2^{n(1-s)}c_n\\
+ &\le CUA\sum_{n\le j+4}2^{-(j-n)(1-s)}c_n .
+\end{align*}
+The sequence \(2^{-\ell(1-s)}\mathbf 1_{\{\ell\ge-4\}}\) is in
+\(\ell^1(\Z)\) precisely when \(s<1\). Young's inequality for
+sequences gives the desired bound. This is the upper restriction on
+\(s\), consistent with the Lipschitz regularity of the inverse flow
+in \(\rho(t)=\rho_0\circ\Phi_t^{-1}\).
+
+\medskip
+\textbf{4. The remainder with a localized density.}
+In
+\[
+  R(\partial_k\Delta_j\rho,u_k)
+    =\sum_{|m-n|\le1}\Delta_m\partial_k\Delta_j\rho\,\Delta_n u_k
+\]
+we must have \(|m-j|\le1\), hence \(|n-j|\le2\). It follows that
+\begin{align*}
+ \|R(\partial_k\Delta_j\rho,u_k)\|_p
+ &\le C 2^j\|\Delta_j\rho\|_p
+                   \sum_{|n-j|\le2}2^{-n}U\\
+ &\le C2^{-js}c_j UA .
+\end{align*}
+
+% Handwritten notes, pp. 184--185.
+\medskip
+\textbf{5. The localized remainder.}
+Estimating \(R(\partial_k\rho,u_k)\) directly would combine regularities
+\(s-1\) and \(1\), requiring \(s>0\) in the general remainder estimate.
+Incompressibility gives a full derivative back. Indeed,
+\[
+ \sum_k R(\partial_k\rho,u_k)
+ =\sum_k\partial_k R(\rho,u_k)-R(\rho,\diver u)
+ =\diver R(\rho,u).
+\]
+For \(s>-1\), Theorem~\ref{thm:lp-rem} now gives
+\begin{align*}
+ \|\diver R(\rho,u)\|_{B^s_{p,r}}
+ &\le C\|R(\rho,u)\|_{B^{s+1}_{p,r}}\\
+ &\le C\|\rho\|_{B^s_{p,r}}\|u\|_{B^1_{\infty,\infty}}
+ \le C AU .
+\end{align*}
+For \(s\le0\) it is the sum over \(k\) in the last term that is
+defined this way. The identity holds for finite block sums, and the
+series for \(R(\rho,u)\) converges since \(s+1>0\). The other terms
+converge by their frequency localization or the summable bounds above.
+Thus the estimates apply also to rough inputs, including \(r=\infty\).
+\end{proof}
+
+\subsection{Propagation of regularity}
+Multiply \eqref{eq:lp-block} by \(2^{js}\). Minkowski's inequality
+for the \(\ell^r\) norm and Lemma~\ref{lem:lp-commutator} yield
+\[
+ \|\rho(t)\|_{B^s_{p,r}}
+ \le\|\rho_0\|_{B^s_{p,r}}
+   +C\int_0^t\|u(\tau)\|_{W^{1,\infty}}\|\rho(\tau)\|_{B^s_{p,r}}
+                 \,\dd\tau .
+\]
+Applying Gronwall's inequality gives
+\begin{equation}\label{eq:lp-apriori}
+ \|\rho(t)\|_{B^s_{p,r}}
+ \le\|\rho_0\|_{B^s_{p,r}}
+ \exp\left(C\int_0^t\|u(\tau)\|_{W^{1,\infty}}\,\dd\tau\right).
+\end{equation}
+
+% Handwritten notes, pp. 185--186.
+\begin{theorem}[Chemin, 1995]\label{thm:lp-transport}
+Let \(-1<s<1\), \(1\le p,r\le\infty\) and \(\diver u=0\).
+Suppose for some \(M\in\R\) and \(q>1\) that
+\[
+ u\in L^1_T W^{1,\infty}\cap L^q_T B^{-M}_{\infty,\infty}.
+\]
+For every \(\rho_0\in B^s_{p,r}\), equation \eqref{eq:lp-transport}
+admits a unique distributional solution bounded in
+\(L^\infty_T B^s_{p,r}\), and \eqref{eq:lp-apriori} holds.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For the approximation argument see \cite{Chemin}
+and \cite[Chapter~3]{BCD}. Set \(u_n=S_nu\) and solve
+\[
+ \partial_t\rho_n+u_n\cdot\nabla\rho_n=0,\qquad
+ \rho_n(0)=S_n\rho_0 .
+\]
+The estimate \eqref{eq:lp-apriori} bounds \(\rho_n\) uniformly in
+\(L^\infty_T B^s_{p,r}\). For compactness we need time regularity
+as well. Increase \(M\) to a nonnegative value if necessary. Choose
+\(0<\eta<1-|s|\) and put \(\alpha=1-\eta\), \(\theta=\eta/(1+M)\).
+Interpolating the two bounds on \(u_n\), using
+\(W^{1,\infty}\hookrightarrow B^1_{\infty,\infty}\), gives
+\[
+ \|u_n\|_{L^a_T B^\alpha_{\infty,\infty}}
+ \le C\|u\|_{L^1_T W^{1,\infty}}^{1-\theta}
+       \|u\|_{L^q_T B^{-M}_{\infty,\infty}}^\theta,
+ \qquad \frac1a=1-\theta+\frac{\theta}{q}<1 .
+\]
+For \(-\alpha<\sigma<\alpha\), multiplication by
+\(v\in B^\alpha_{\infty,\infty}\) is bounded on \(B^\sigma_{p,r}\).
+Indeed \(T_v f\) is controlled by \(\|v\|_\infty\), and the remainder
+uses \(\alpha+\sigma>0\). For \(T_fv\) the low-frequency sum gives
+\[
+ \|S_{m-1}f\|_p\le C(m+2)\,2^{m\max\{-\sigma,0\}}\|f\|_{B^\sigma_{p,r}}.
+\]
+Multiplying by \(2^{m\sigma}\|\Delta_m v\|_\infty\) gives a summable
+sequence since \(\max\{\sigma,0\}<\alpha\). With \(\sigma=s\) this shows
+that
+\[
+ \partial_t\rho_n=-\diver(\rho_nu_n)
+ \quad\text{is bounded in } L^a_T B^{s-1}_{p,r}.
+\]
+Thus the sequence is equicontinuous in \(B^{s-1}_{p,r}\).
+By interpolation, local compactness and Arzel\`a--Ascoli, we may
+extract a subsequence converging to \(\rho\), after multiplication by
+any compactly supported smooth cutoff, in \(C([0,T];B^{s'}_{p,1})\)
+for fixed \(-\alpha<s'<s\). The uniform global Besov bound controls
+pairings with the tails of Schwartz test functions, so the convergence
+also holds in \(\mathcal S'\) at each time. Fatou's property places the
+limit in \(L^\infty_T B^s_{p,r}\), with initial trace \(\rho_0\).
+Since \(S_nu\to u\) in \(L^1_T B^\alpha_{\infty,\infty}\), the same
+product estimate at \(\sigma=s'\), applied with a spatial cutoff on
+the density, gives \(\rho_nu_n\to\rho u\) in distributions.
+Applying the block
+estimate to this solution yields \eqref{eq:lp-apriori}, and applying it
+to a difference gives uniqueness.
+\end{proof}
+
+
+% Handwritten notes, pp. 186--188.
+\section{Application to the two-dimensional Euler equations}
+On \(\R^2\), recall the velocity and vorticity formulations
+\[
+ \begin{cases}
+  \partial_t u+(u\cdot\nabla)u+\nabla\Pi=0,\\
+  \diver u=0,
+ \end{cases}
+ \qquad
+ \begin{cases}
+  \partial_t\omega+u\cdot\nabla\omega=0,\\
+  u=\nabla^\perp\Delta^{-1}\omega,\quad\omega(0)=\omega_0.
+ \end{cases}
+\]
+For a vortex patch, for example, \(\omega_0=\mathbf 1_{\Omega_0}\)
+is transported to \(\mathbf 1_{\Omega(t)}\). The following argument
+uses a different class of data, with finite kinetic energy and
+\(\omega_0\in B^0_{\infty,1}\). A patch with a jump across its
+boundary need not satisfy these hypotheses.
+
+\subsection{Lipschitz velocities and uniqueness}
+For two solutions \(u_i\in L^\infty_T L^2\cap L^1_T W^{1,\infty}\)
+put \(w=u_2-u_1\). Then
+\[
+  \partial_t w+(u_1\cdot\nabla)w+(w\cdot\nabla)u_2
+       +\nabla(\Pi_2-\Pi_1)=0 .
+\]
+Both convection terms belong to \(L^1_T L^2\). The Leray projection
+therefore gives \(\partial_t w\in L^1_T L^2\), so testing against
+\(w\) is legitimate. Incompressibility gives
+\[
+ \frac12\frac{\dd}{\dd t}\|w\|_2^2
+  \le \int |w|^2|\nabla u_2|
+  \le\|\nabla u_2\|_\infty\|w\|_2^2 .
+\]
+Consequently,
+\[
+ \|w(t)\|_2^2\le\|w(0)\|_2^2
+ \exp\left(2\int_0^t\|\nabla u_2(\tau)\|_\infty\,\dd\tau\right).
+\]
+Thus solutions in this class with the same initial velocity coincide.
+
+Can one control the Lipschitz norm globally? With only bounded
+vorticity the Riesz transforms give a \(\mathrm{BMO}\) bound on
+\(\nabla u\). Replacing \(L^\infty\) by \(B^0_{\infty,1}\) allows
+summation over the high frequencies. Indeed the Biot--Savart
+multiplier has order \(-1\), so
+\[
+ 2^j\|\Delta_j u\|_\infty\le C\|\Delta_j\omega\|_\infty
+ \quad(j\ge0),\qquad \|\Delta_{-1}u\|_\infty\le C\|u\|_2 .
+\]
+It follows that
+\begin{equation}\label{eq:lp-velocity}
+ \|u\|_{W^{1,\infty}}\le C\|u\|_{B^1_{\infty,1}}
+       \le C\big(\|u\|_2+\|\omega\|_{B^0_{\infty,1}}\big).
+\end{equation}
+Energy conservation controls \(\|u(t)\|_2=\|u_0\|_2\).
+A direct use of \eqref{eq:lp-apriori} for the vorticity leads to an
+exponential in the integral of the very norm we want to bound.
+At order zero we can improve the estimate using conservation of
+\(\|\omega(t)\|_\infty\).
+
+% Handwritten notes, pp. 188--190.
+\subsection{A logarithmic estimate at regularity zero}
+The argument goes back to Vishik \cite{Vishik} and was developed
+further by Hmidi and Keraani \cite{HK05,HK08}. Its key feature is
+linear growth in the time integral of the Lipschitz norm.
+
+\begin{proposition}[Transport at the critical index]\label{prop:lp-log}
+For a divergence-free \(u\in L^1_T W^{1,\infty}\), a transported
+vorticity with \(\omega_0\in B^0_{\infty,1}\) satisfies
+\[
+ \|\omega(t)\|_{B^0_{\infty,1}}
+ \le C\|\omega_0\|_{B^0_{\infty,1}}
+     \left(1+\int_0^t\|u(\tau)\|_{W^{1,\infty}}\,\dd\tau\right).
+\]
+\end{proposition}
+\begin{proof}
+Fix \(u\). By linearity in the transported scalar,
+\(\omega=\sum_{k\ge-1}\omega_k\), where
+\[
+ \partial_t\omega_k+u\cdot\nabla\omega_k=0,\qquad
+ \omega_k(0)=\Delta_k\omega_0 .
+\]
+Each \(\omega_k\) is the evolution of an initial block. It need not
+equal \(\Delta_k\omega(t)\). Since
+\(\|\omega_k(t)\|_\infty=\|\Delta_k\omega_0\|_\infty\), the sum
+converges absolutely in \(L^\infty\).
+
+For an integer \(N\ge1\) split the double sum according to the
+distance between the initial and output frequencies,
+\[
+ \|\omega(t)\|_{B^0_{\infty,1}}
+ \le\sum_{|j-k|<N}\|\Delta_j\omega_k(t)\|_\infty
+     +\sum_{|j-k|\ge N}\|\Delta_j\omega_k(t)\|_\infty.
+\]
+There are at most \(2N-1\) near-diagonal terms for each \(k\).
+By the uniform block estimates and conservation,
+\begin{align*}
+ \sum_{|j-k|<N}\|\Delta_j\omega_k(t)\|_\infty
+ &\le CN\sum_{k\ge-1}\|\omega_k(t)\|_\infty\\
+ &=CN\|\omega_0\|_{B^0_{\infty,1}} .
+\end{align*}
+
+To estimate the remaining terms, fix \(0<\eps<1\) and set
+\[
+ V(t)=\int_0^t\|u(\tau)\|_{W^{1,\infty}}\,\dd\tau,\qquad
+ E(t)=\exp(C_\eps V(t)).
+\]
+For either \(\sigma=\eps\) or \(\sigma=-\eps\), finite overlap gives
+\begin{align*}
+ \|\Delta_k\omega_0\|_{B^\sigma_{\infty,1}}
+ &=\sum_{|j-k|\le1}2^{j\sigma}
+         \|\Delta_j\Delta_k\omega_0\|_\infty\\
+ &\le C_\eps 2^{k\sigma}\|\Delta_k\omega_0\|_\infty .
+\end{align*}
+Each initial block is bounded and Lipschitz, and so is its composition
+with the inverse Lipschitz flow. Thus \(\omega_k\) already belongs to
+\(L^\infty_T B^\sigma_{\infty,1}\) for both signs of \(\sigma\).
+We may apply the a priori estimate \eqref{eq:lp-apriori} directly,
+without the additional time integrability used in the existence proof.
+This yields
+\begin{align*}
+ \|\Delta_j\omega_k(t)\|_\infty
+ &\le 2^{-j\sigma}\|\omega_k(t)\|_{B^\sigma_{\infty,1}}\\
+ &\le C_\eps 2^{-(j-k)\sigma}E(t)\|\Delta_k\omega_0\|_\infty .
+\end{align*}
+Use \(\sigma=\eps\) for \(j>k\) and \(\sigma=-\eps\) for \(j<k\).
+The resulting factor is \(2^{-\eps|j-k|}\). Its geometric tail gives
+\[
+ \sum_{|j-k|\ge N}\|\Delta_j\omega_k(t)\|_\infty
+ \le C_\eps 2^{-N\eps}E(t)\|\omega_0\|_{B^0_{\infty,1}} .
+\]
+Combining both parts,
+\[
+ \|\omega(t)\|_{B^0_{\infty,1}}\le C_\eps
+       \big(N+2^{-N\eps}E(t)\big)\|\omega_0\|_{B^0_{\infty,1}} .
+\]
+Choose \(N=1+\lceil\eps^{-1}\log_2 E(t)\rceil\).
+Then \(2^{-N\eps}E(t)\le1\) and \(N\le C_\eps(1+V(t))\).
+Fixing, for instance, \(\eps=1/2\) proves the estimate.
+\end{proof}
+
+\subsection{Closing the global estimate}
+Let \(A(t)=\|\omega(t)\|_{B^0_{\infty,1}}\) and \(E_0=\|u_0\|_2\).
+By Proposition~\ref{prop:lp-log}, \eqref{eq:lp-velocity} and energy
+conservation,
+\[
+ A(t)\le C A(0)\left(1+tE_0+\int_0^t A(\tau)\,\dd\tau\right).
+\]
+The term \(1+tE_0\) is nondecreasing. Gronwall's inequality gives
+\[
+ \boxed{\displaystyle
+ A(t)\le C A(0)(1+tE_0)\exp\big(Ct A(0)\big).}
+\]
+In particular the Lipschitz norm stays bounded on each finite time
+interval of existence. The local existence and continuation theory
+for the critical Besov class \cite{HK05,HK08} therefore gives a
+global solution with
+\[
+ u\in L^\infty_{\loc}([0,\infty);B^1_{\infty,1})
+       \hookrightarrow L^\infty_{\loc}([0,\infty);W^{1,\infty}).
+\]
+% Handwritten p. 191 is blank.
+\backmatter
+% ===== references =====
+% Standalone bibliography, no BibTeX or Biber step needed.
+\renewcommand{\bibname}{References}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begingroup
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{.65em}
+\bibitem{Ambrosio}
+L. Ambrosio.
+\href{https://doi.org/10.1007/s00222-004-0367-2}{Transport equation and Cauchy problem for BV vector fields}.
+\emph{Invent. Math.} \textbf{158} (2004), 227--260.
+
+\bibitem{BCD}
+H. Bahouri, J.-Y. Chemin and R. Danchin.
+\href{https://doi.org/10.1007/978-3-642-16830-7}{\emph{Fourier Analysis and Nonlinear Partial Differential Equations}}.
+Grundlehren der mathematischen Wissenschaften, vol.~343. Springer, 2011.
+
+\bibitem{Bony}
+J.-M. Bony.
+\href{https://www.numdam.org/item/ASENS_1981_4_14_2_209_0/}{Calcul symbolique et propagation des singularit\'es pour les
+\'equations aux d\'eriv\'ees partielles non lin\'eaires}.
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{14} (1981), 209--246.
+
+\bibitem{Brezis}
+H. Brezis.
+\href{https://doi.org/10.1007/978-0-387-70914-7}{\emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations}}.
+Universitext. Springer, 2011.
+
+\bibitem{Chemin}
+J.-Y. Chemin.
+\href{https://smf.emath.fr/publications/fluides-parfaits-incompressibles}{\emph{Fluides parfaits incompressibles}}.
+Ast\'erisque, no.~230, 1995. English translation,
+\emph{Perfect Incompressible Fluids}. Oxford University Press, 1998.
+
+\bibitem{CobbWeak}
+D. Cobb.
+\href{https://www.math.uni-bonn.de/ag/ana/SoSe2025/V5B1/WeakTopology.pdf}{\emph{Survival Kit on Weak Convergence}}.
+Course handout for
+\href{https://www.math.uni-bonn.de/ag/ana/SoSe2025/V5B1/index.htmpl?language=en}{\emph{Transport Equations and Fluid Dynamics}},
+University of Bonn, 2025.
+
+\bibitem{CobbLacour}
+D. Cobb and G. Lacour.
+Weak solutions for a non-Newtonian Stokes--transport system.
+\href{https://arxiv.org/abs/2401.02599}{arXiv:2401.02599}, 2024.
+
+\bibitem{CFL}
+R. Courant, K. Friedrichs and H. Lewy.
+\href{https://doi.org/10.1007/BF01448839}{\"Uber die partiellen Differenzengleichungen der mathematischen Physik}.
+\emph{Math. Ann.} \textbf{100} (1928), 32--74.
+
+\bibitem{CrankNicolson}
+J. Crank and P. Nicolson.
+\href{https://doi.org/10.1017/S0305004100023197}{A practical method for numerical evaluation of solutions of partial
+differential equations of the heat-conduction type}.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{43} (1947), 50--67.
+
+\bibitem{DiPernaLions}
+R. J. DiPerna and P.-L. Lions.
+\href{https://doi.org/10.1007/BF01393835}{Ordinary differential equations, transport theory and Sobolev spaces}.
+\emph{Invent. Math.} \textbf{98} (1989), 511--547.
+
+\bibitem{EG}
+L. C. Evans and R. F. Gariepy.
+\emph{Measure Theory and Fine Properties of Functions}.
+Revised edition. CRC Press, 2015.
+
+\bibitem{HK05}
+T. Hmidi and S. Keraani.
+\href{https://doi.org/10.1016/j.crma.2005.09.045}{Existence globale pour le syst\`eme d'Euler incompressible 2-D dans
+\(B^1_{\infty,1}\)}.
+\emph{C. R. Math. Acad. Sci. Paris} \textbf{341} (2005), 655--658.
+
+\bibitem{HK08}
+T. Hmidi and S. Keraani.
+\href{https://doi.org/10.1007/s00205-008-0115-7}{Incompressible viscous flows in borderline Besov spaces}.
+\emph{Arch. Ration. Mech. Anal.} \textbf{189} (2008), 283--300.
+
+\bibitem{Hofer}
+R. M. H\"ofer.
+\href{https://doi.org/10.1007/s00220-018-3131-y}{Sedimentation of inertialess particles in Stokes flows}.
+\emph{Comm. Math. Phys.} \textbf{360} (2018), 55--101.
+
+\bibitem{HoferSchubert}
+R. M. H\"ofer and R. Schubert.
+\href{https://doi.org/10.1016/j.anihpc.2021.02.001}{The influence of Einstein's effective viscosity on sedimentation at
+very small particle volume fraction}.
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{38} (2021), 1897--1927.
+
+\bibitem{KP}
+T. Kato and G. Ponce.
+\href{https://doi.org/10.1002/cpa.3160410704}{Commutator estimates and the Euler and Navier--Stokes equations}.
+\emph{Comm. Pure Appl. Math.} \textbf{41} (1988), 891--907.
+
+\bibitem{LaxRichtmyer}
+P. D. Lax and R. D. Richtmyer.
+\href{https://doi.org/10.1002/cpa.3160090206}{Survey of the stability of linear finite difference equations}.
+\emph{Comm. Pure Appl. Math.} \textbf{9} (1956), 267--293.
+
+\bibitem{Mecherbet}
+A. Mecherbet.
+\href{https://doi.org/10.3934/krm.2019038}{Sedimentation of particles in Stokes flow}.
+\emph{Kinet. Relat. Models} \textbf{12} (2019), 995--1044.
+
+\bibitem{Peetre}
+J. Peetre.
+\emph{New Thoughts on Besov Spaces}.
+Duke University Mathematics Series, no.~1. Duke University, Durham, 1976.
+
+\bibitem{SteinHA}
+E. M. Stein.
+\emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}.
+Princeton Mathematical Series, vol.~43. Princeton University Press, 1993.
+
+\bibitem{Vishik}
+M. Vishik.
+\href{https://doi.org/10.1007/s002050050128}{Hydrodynamics in Besov spaces}.
+\emph{Arch. Ration. Mech. Anal.} \textbf{145} (1998), 197--214.
+
+\bibitem{Yudovich}
+V. I. Yudovich.
+\href{https://www.mathnet.ru/eng/zvmmf7821}{Non-stationary flows of an ideal incompressible fluid}.
+\emph{U.S.S.R. Comput. Math. Math. Phys.} \textbf{3} (1963), 1407--1456.
+
+\bibitem{Zheng}
+S. Zheng.
+\emph{Nonlinear Evolution Equations}.
+Monographs and Surveys in Pure and Applied Mathematics, vol.~133.
+Chapman \& Hall/CRC, 2004.
+\end{thebibliography}
+\endgroup
+\end{document}
